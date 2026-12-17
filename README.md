@@ -207,7 +207,7 @@ TSV is 1-based and inclusive, as genome browsers display positions.
 ## 🌐 REST API v3: indexed genomes
 
 ```bash
-scripts/fetch-genomes.sh && make indexes          # data/indexes/ecoli/NC_000913.3.fmi
+scripts/fetch-genomes.sh && make indexes          # data/indexes/{ecoli,chr21}/*.fmi
 GENOMESCAN_GENOMES_DIR=data/indexes ./gradlew :api:bootRun
 # or: docker compose up   (mounts data/indexes read-only; API docs at localhost:8080/swagger-ui.html)
 ```
@@ -274,6 +274,7 @@ algorithms) regenerate with `make results`; tables, machine and caveats are in
 | `FmIndexFileTest` (core) | 3 | jqwik | Save → memory-map → query equals the in-memory index; bad magic, version, truncation rejected |
 | `FmIndexProperties` (core) | 7 | jqwik | Count and locate vs an `indexOf` oracle, across Occ/SA-sample boundaries; no hits across N runs; both strands vs online search |
 | `EcoliValidationTest` (core) | 1 | JUnit 5 | FM-index vs Naive on the real E. coli K-12 genome (NC_000913.3), 204 patterns, both strands. Skipped unless `scripts/fetch-genomes.sh` has run |
+| `Chr21ValidationTest` (core) | 1 | JUnit 5 | Human chr21 (46.7 Mb, 6.6 M N in 49 runs): exact search next to N-run edges vs `indexOf`, CRISPR k ≤ 4 vs brute force. Skipped unless the genome is fetched |
 | `StrandedSearchProperties` (core) | 3 | jqwik | Both-strand hits vs brute force, palindromes, coordinates |
 | `MatcherServiceTest` (api) | 23 | Mockito | Service dispatch, DNA utilities, history persistence |
 | `ApiControllerIntegrationTest` (api) | 20 | MockMvc + SpringBootTest | All endpoints, validation, FASTA upload |

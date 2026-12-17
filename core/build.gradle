@@ -16,6 +16,7 @@ dependencies {
 tasks.named('test') {
     // Where scripts/fetch-genomes.sh puts reference genomes; tests that need one skip if it's absent.
     systemProperty 'genomescan.data', rootProject.file('data').path
+    maxHeapSize = '2g' // Chr21ValidationTest builds a 46 Mb index (~1 GB while building)
 }
 
 // Benchmarks: ./gradlew :core:jmh (needs scripts/fetch-genomes.sh first). Results go to results/.

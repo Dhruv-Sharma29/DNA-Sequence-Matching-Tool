@@ -59,6 +59,7 @@ python3 validation/compare_casoffinder.py compare data/guides/ecoli-validation.t
 ## Not covered
 
 - DNA/RNA bulges (Cas-OFFinder 3 can search them; GenomeScan cannot yet).
-- Genomes with N runs: E. coli has none, so N handling is covered by the property
-  tests only until a genome like human chr21 is compared.
+- Cas-OFFinder on a genome with N runs. GenomeScan's own N handling is checked on human
+  chr21 (6.6 M N in 49 runs) against brute force by `Chr21ValidationTest`, not against
+  Cas-OFFinder.
 - One genome and one PAM. Other PAMs (e.g. `NRG`) and larger genomes are not yet compared.

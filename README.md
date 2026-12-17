@@ -82,8 +82,10 @@ GenomeScan/
 ├── cli/                          # `genomescan` command line (picocli): index, search, crispr
 ├── api/                          # Spring Boot REST API, depends on core
 │   └── src/main/java/com/example/dna/
-│       ├── config/AlgorithmConfig.java   # Registers core algorithms as beans
-│       ├── controller/                   # ApiController, FileController (FASTA upload)
+│       ├── config/                       # AlgorithmConfig (core algorithms as beans), RequestLimitFilter
+│       ├── genome/GenomeRegistry.java    # Loads data/indexes/<genome>/*.fmi (memory-mapped)
+│       ├── job/JobService.java           # Sync/async search jobs, SSE progress
+│       ├── controller/                   # SearchController (v3), ApiController + FileController (v2)
 │       ├── dto/                          # Validated request DTOs + input limits
 │       ├── exception/                    # GlobalExceptionHandler
 │       ├── model/ · repository/          # SearchHistory (JPA, in-memory H2)
@@ -202,6 +204,39 @@ TSV is 1-based and inclusive, as genome browsers display positions.
 
 ---
 
+## 🌐 REST API v3: indexed genomes
+
+```bash
+scripts/fetch-genomes.sh && make indexes          # data/indexes/ecoli/NC_000913.3.fmi
+GENOMESCAN_GENOMES_DIR=data/indexes ./gradlew :api:bootRun
+# or: docker compose up   (mounts data/indexes read-only; API docs at localhost:8080/swagger-ui.html)
+```
+
+| Endpoint | What it does |
+|---|---|
+| `GET /api/genomes` | Indexed genomes, their sequences and index sizes |
+| `POST /api/search` | `{genome, patterns[], maxMismatches 0-4, strands: both\|+\|-}` |
+| `POST /api/crispr` | `{genome, guides: [{id, spacer}], pam: "NGG", maxMismatches 0-4}` |
+| `GET /api/jobs/{id}` | Job status and progress |
+| `GET /api/jobs/{id}/events` | Server-sent events: `progress` while running, then `done` |
+| `GET /api/jobs/{id}/results` | `?page&size` (JSON, ≤1000 rows/page), or `?format=tsv\|bed` download |
+
+Small requests (patterns × 10^k ≤ 100) run immediately and return **200** with the
+first page of results. Larger ones return **202** with a job ID and a `Location`
+header; follow the SSE stream or poll, then fetch results.
+
+```bash
+curl -s localhost:8080/api/crispr -H 'Content-Type: application/json' \
+  -d '{"genome":"ecoli","guides":[{"id":"g1","spacer":"GTTCAGGCTCGCGGGTAGCC"}],"maxMismatches":2}'
+```
+
+Limits: up to 100 patterns (8–64 bases, k ≤ length/5) or 100 guides per request,
+100,000 result rows per job, POST bodies up to 12 MB, 60 searches per minute per
+client. Jobs are kept in memory (the latest 200) and are lost on restart. JSON
+coordinates are 0-based with an exclusive end; TSV is 1-based; BED is 0-based.
+
+---
+
 ## ⚡ Index performance (JMH)
 
 ![Queries until the index pays for itself](results/plots/crossover.png)
@@ -234,6 +269,7 @@ algorithms) regenerate with `make results`; tables, machine and caveats are in
 | `MismatchSearchProperties` (core) | 6 | jqwik | k-mismatch search vs scoring every window, both strands: plain patterns, periodic text, spacer + IUPAC PAM, k = 0 equals exact search |
 | `CrisprSearchTest` / `EcoliCrisprValidationTest` (core) | 3 + 1 | JUnit 5 | Strand, coordinates, lower-case mismatches, BED/TSV; all 30 E. coli guides (NGG, ≤4 mismatches) identical to an independent brute-force scan |
 | Cas-OFFinder 2.4.1 comparison | 30 guides | `validation/` | E. coli, NGG, ≤4 mismatches: 49/49 sites identical, 0 only in one tool ([validation/README.md](validation/README.md)) |
+| `SearchApiTest` / `RequestLimitFilterTest` (api) | 5 + 2 | MockMvc | v3 search and CRISPR on a planted test genome: 200 vs 202 job, polling, paging, TSV/BED, SSE, validation errors; rate and body limits |
 | `GenomeScanTest` (cli) | 2 | JUnit 5 | FASTA → index directory → search / crispr output, error messages |
 | `FmIndexFileTest` (core) | 3 | jqwik | Save → memory-map → query equals the in-memory index; bad magic, version, truncation rejected |
 | `FmIndexProperties` (core) | 7 | jqwik | Count and locate vs an `indexOf` oracle, across Occ/SA-sample boundaries; no hits across N runs; both strands vs online search |

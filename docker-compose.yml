@@ -2,9 +2,12 @@ services:
   backend:
     build: .
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"   # localhost only: the public entry point is nginx on :3000
     environment:
       - SPRING_PROFILES_ACTIVE=default
+      - GENOMESCAN_GENOMES_DIR=/data/indexes
+    volumes:
+      - ./data/indexes:/data/indexes:ro   # built outside the container: make indexes
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8080/api/health"]
       interval: 10s

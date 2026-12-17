@@ -120,7 +120,7 @@ class ApiControllerIntegrationTest {
         mvc.perform(get("/api/health"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("UP"))
-                .andExpect(jsonPath("$.version").value("2.0"));
+                .andExpect(jsonPath("$.version").value("3.0"));
     }
 
     // ─── GET /api/history ────────────────────────────────────

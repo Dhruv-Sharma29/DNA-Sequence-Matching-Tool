@@ -3,8 +3,10 @@
 # NCBI into data/genomes/<accession>.fasta and checks the sha256 below.
 # The checksum was recorded from the first download (2026-12-17); NCBI's FASTA
 # line format could change, in which case re-check the length and update it.
+# id: the genome's name in the API (make indexes writes data/indexes/<id>/).
 genomes:
-  - accession: NC_000913.3
+  - id: ecoli
+    accession: NC_000913.3
     name: Escherichia coli str. K-12 substr. MG1655, complete genome
     length: 4641652
     sha256: 6b195feda4c66140f6762742eb8b30c2652f02b45878b174f5b00ef85ecc95d7

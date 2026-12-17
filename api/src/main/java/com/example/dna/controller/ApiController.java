@@ -88,7 +88,7 @@ public class ApiController {
     @GetMapping("/health")
     @Operation(summary = "Health check", description = "Returns API status")
     public ResponseEntity<Map<String, String>> health() {
-        return ResponseEntity.ok(Map.of("status", "UP", "service", "GenomeScan API", "version", "2.0"));
+        return ResponseEntity.ok(Map.of("status", "UP", "service", "GenomeScan API", "version", "3.0"));
     }
 
     // ─── GET /api/history ────────────────────────────────────

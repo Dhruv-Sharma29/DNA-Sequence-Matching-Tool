@@ -32,3 +32,6 @@ out/
 
 # Downloaded reference genomes (see data/genomes.yaml)
 data/genomes/
+
+# FM-indexes built from data/genomes (make indexes)
+data/indexes/

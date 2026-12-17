@@ -1,0 +1,409 @@
+GTTCAGGCTCGCGGGTAGCCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	1156186	GTTCAGGCTCGCGGGTAGCCAGG	-	0
+GTTCAGGCTCGCGGGTAGCCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	tTTttc              	+	0
+GTTCAGGCTCGCGGGTAGCCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	tTTtc               	+	0
+GTTCAGGCTCGCGGGTAGCCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	tTTC                	+	0
+GTTCAGGCTCGCGGGTAGCCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	tTc                 	+	0
+GTTCAGGCTCGCGGGTAGCCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	tc                  	+	0
+GTTCAGGCTCGCGGGTAGCCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	c                   	+	0
+GTTCAGGCTCGCGGGTAGCCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	                 GaaAAA	-	0
+GTTCAGGCTCGCGGGTAGCCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	                  gaAAA	-	0
+GTTCAGGCTCGCGGGTAGCCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	                   gAAA	-	0
+GTTCAGGCTCGCGGGTAGCCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	                    GAA	-	0
+GTTCAGGCTCGCGGGTAGCCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	                    	-	0
+GTTCAGGCTCGCGGGTAGCCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	                    	-	0
+GCGGCGTGGCGATAATCGACNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	1171626	GCGGCGTGGCGATAATCGACAGG	+	0
+GCGGCGTGGCGATAATCGACNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	3967351	GCGcCGTcGCGATAATgGtCAGG	-	4
+GCGGCGTGGCGATAATCGACNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	tttttc              	+	0
+GCGGCGTGGCGATAATCGACNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	ttttC               	+	0
+GCGGCGTGGCGATAATCGACNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	tttc                	+	0
+GCGGCGTGGCGATAATCGACNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	ttc                 	+	0
+GCGGCGTGGCGATAATCGACNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	tC                  	+	0
+GCGGCGTGGCGATAATCGACNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	c                   	+	0
+GCGGCGTGGCGATAATCGACNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	                 GAaAAA	-	0
+GCGGCGTGGCGATAATCGACNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	                  gaAAA	-	0
+GCGGCGTGGCGATAATCGACNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	                   gAAA	-	0
+GCGGCGTGGCGATAATCGACNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	                    GAA	-	0
+GCGGCGTGGCGATAATCGACNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	                    	-	0
+GCGGCGTGGCGATAATCGACNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	                    	-	0
+GTTTAAGATACTTTTCGCTGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	143122	GTTTAAGATACTTTTCGCTGCGG	-	0
+GTTTAAGATACTTTTCGCTGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	tTTTtc              	+	0
+GTTTAAGATACTTTTCGCTGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	tTTTc               	+	0
+GTTTAAGATACTTTTCGCTGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	tTTc                	+	0
+GTTTAAGATACTTTTCGCTGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	tTc                 	+	0
+GTTTAAGATACTTTTCGCTGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	tc                  	+	0
+GTTTAAGATACTTTTCGCTGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	c                   	+	0
+GTTTAAGATACTTTTCGCTGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	                 gaaAAA	-	0
+GTTTAAGATACTTTTCGCTGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	                  gaAAA	-	0
+GTTTAAGATACTTTTCGCTGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	                   GAAA	-	0
+GTTTAAGATACTTTTCGCTGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	                    GAA	-	0
+GTTTAAGATACTTTTCGCTGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	                    	-	0
+GTTTAAGATACTTTTCGCTGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	                    	-	0
+GCACTGGCTGCGCTGCGTGANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	942326	GaAaTGaCgGCGCTGCGTGATGG	+	4
+GCACTGGCTGCGCTGCGTGANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	2896311	GCACTGGCTGCGCTatcTcATGG	-	4
+GCACTGGCTGCGCTGCGTGANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	3044558	GatCTGGaTGtGCTGCGTGAAGG	+	4
+GCACTGGCTGCGCTGCGTGANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	3184389	GCACTGGCTGCGCTGCGTGAAGG	-	0
+GCACTGGCTGCGCTGCGTGANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	3809200	cCACTGGCgGCGCaGCGTcACGG	-	4
+GCACTGGCTGCGCTGCGTGANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	3848079	GCAgcGGCTGCGCTGCaTtACGG	-	4
+GCACTGGCTGCGCTGCGTGANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	ttttTc              	+	0
+GCACTGGCTGCGCTGCGTGANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	ttttc               	+	0
+GCACTGGCTGCGCTGCGTGANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	tttC                	+	0
+GCACTGGCTGCGCTGCGTGANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	ttc                 	+	0
+GCACTGGCTGCGCTGCGTGANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	tC                  	+	0
+GCACTGGCTGCGCTGCGTGANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	c                   	+	0
+GCACTGGCTGCGCTGCGTGANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	                 gaAAAA	-	0
+GCACTGGCTGCGCTGCGTGANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	                  GAAAA	-	0
+GCACTGGCTGCGCTGCGTGANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	                   gAAA	-	0
+GCACTGGCTGCGCTGCGTGANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	                    GAA	-	0
+GCACTGGCTGCGCTGCGTGANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	                    	-	0
+GCACTGGCTGCGCTGCGTGANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	                    	-	0
+AGCGGGTCGACCGCCAATGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	2931254	AGCGGGTCGACCGCCAATGCCGG	+	0
+AGCGGGTCGACCGCCAATGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	tttttc              	+	0
+AGCGGGTCGACCGCCAATGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	ttttc               	+	0
+AGCGGGTCGACCGCCAATGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	tttc                	+	0
+AGCGGGTCGACCGCCAATGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	ttC                 	+	0
+AGCGGGTCGACCGCCAATGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	tc                  	+	0
+AGCGGGTCGACCGCCAATGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	c                   	+	0
+AGCGGGTCGACCGCCAATGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	                 gaaAAA	-	0
+AGCGGGTCGACCGCCAATGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	                  GaAAA	-	0
+AGCGGGTCGACCGCCAATGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	                   gAAA	-	0
+AGCGGGTCGACCGCCAATGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	                    GAA	-	0
+AGCGGGTCGACCGCCAATGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	                    	-	0
+AGCGGGTCGACCGCCAATGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	                    	-	0
+GGCGCAATGTGGTGTTCCGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	2899039	GGCGCAATGTGGTGTTCCGCTGG	-	0
+GGCGCAATGTGGTGTTCCGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	3132827	GGCGCAAaGTGGcGTTCtGgTGG	-	4
+GGCGCAATGTGGTGTTCCGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4596657	GGCGCAgTtTGGTGgTtCGCTGG	+	4
+GGCGCAATGTGGTGTTCCGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	tttttc              	+	0
+GGCGCAATGTGGTGTTCCGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	ttttC               	+	0
+GGCGCAATGTGGTGTTCCGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	tttc                	+	0
+GGCGCAATGTGGTGTTCCGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	ttC                 	+	0
+GGCGCAATGTGGTGTTCCGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	tc                  	+	0
+GGCGCAATGTGGTGTTCCGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	c                   	+	0
+GGCGCAATGTGGTGTTCCGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	                 gaaAAA	-	0
+GGCGCAATGTGGTGTTCCGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	                  GaAAA	-	0
+GGCGCAATGTGGTGTTCCGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	                   gAAA	-	0
+GGCGCAATGTGGTGTTCCGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	                    GAA	-	0
+GGCGCAATGTGGTGTTCCGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	                    	-	0
+GGCGCAATGTGGTGTTCCGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	                    	-	0
+AGCCGACTCGCTTTTGCGCCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	3977913	AGCCGACTCGCTTTTGCGCCAGG	-	0
+AGCCGACTCGCTTTTGCGCCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	tttttc              	+	0
+AGCCGACTCGCTTTTGCGCCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	ttttc               	+	0
+AGCCGACTCGCTTTTGCGCCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	tttC                	+	0
+AGCCGACTCGCTTTTGCGCCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	ttC                 	+	0
+AGCCGACTCGCTTTTGCGCCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	tc                  	+	0
+AGCCGACTCGCTTTTGCGCCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	c                   	+	0
+AGCCGACTCGCTTTTGCGCCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	                 GaaAAA	-	0
+AGCCGACTCGCTTTTGCGCCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	                  gaAAA	-	0
+AGCCGACTCGCTTTTGCGCCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	                   gAAA	-	0
+AGCCGACTCGCTTTTGCGCCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	                    GAA	-	0
+AGCCGACTCGCTTTTGCGCCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	                    	-	0
+AGCCGACTCGCTTTTGCGCCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	                    	-	0
+CGCAATGCTCAATATTAAATNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	3293351	CGCAATGCTCAATATTAAATCGG	-	0
+CGCAATGCTCAATATTAAATNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	3404786	gaCAATGCTCAgcATTAAATAGG	-	4
+CGCAATGCTCAATATTAAATNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	tttttc              	+	0
+CGCAATGCTCAATATTAAATNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	ttttc               	+	0
+CGCAATGCTCAATATTAAATNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	tttc                	+	0
+CGCAATGCTCAATATTAAATNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	ttC                 	+	0
+CGCAATGCTCAATATTAAATNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	tc                  	+	0
+CGCAATGCTCAATATTAAATNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	C                   	+	0
+CGCAATGCTCAATATTAAATNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	                 gAaAAA	-	0
+CGCAATGCTCAATATTAAATNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	                  gaAAA	-	0
+CGCAATGCTCAATATTAAATNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	                   gAAA	-	0
+CGCAATGCTCAATATTAAATNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	                    GAA	-	0
+CGCAATGCTCAATATTAAATNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	                    	-	0
+CGCAATGCTCAATATTAAATNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	                    	-	0
+AGAATGCACTCAGCCACATGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	572604	AGAATGCACTCAGCCACATGTGG	+	0
+AGAATGCACTCAGCCACATGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4320774	AGAATGCACTCcGgCAgcTGCGG	+	4
+AGAATGCACTCAGCCACATGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	ttttTc              	+	0
+AGAATGCACTCAGCCACATGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	ttttc               	+	0
+AGAATGCACTCAGCCACATGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	tttc                	+	0
+AGAATGCACTCAGCCACATGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	ttc                 	+	0
+AGAATGCACTCAGCCACATGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	tc                  	+	0
+AGAATGCACTCAGCCACATGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	c                   	+	0
+AGAATGCACTCAGCCACATGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	                 gaaAAA	-	0
+AGAATGCACTCAGCCACATGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	                  gaAAA	-	0
+AGAATGCACTCAGCCACATGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	                   GAAA	-	0
+AGAATGCACTCAGCCACATGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	                    GAA	-	0
+AGAATGCACTCAGCCACATGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	                    	-	0
+AGAATGCACTCAGCCACATGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	                    	-	0
+CCCTCTACCCTTCGGGCTGANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	183656	CCCTCTACCCTTCGGGCTGAGGG	-	0
+CCCTCTACCCTTCGGGCTGANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	3020499	CCCTCTtCCCTgCGGGaaGAGGG	-	4
+CCCTCTACCCTTCGGGCTGANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	3390506	CCCTCgcCCCTTtGGGgTGAGGG	-	4
+CCCTCTACCCTTCGGGCTGANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4314221	CCCTCTcCCCaTtGGGgTGAGGG	-	4
+CCCTCTACCCTTCGGGCTGANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	tttTtc              	+	0
+CCCTCTACCCTTCGGGCTGANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	tttTC               	+	0
+CCCTCTACCCTTCGGGCTGANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	tttc                	+	0
+CCCTCTACCCTTCGGGCTGANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	ttC                 	+	0
+CCCTCTACCCTTCGGGCTGANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	tC                  	+	0
+CCCTCTACCCTTCGGGCTGANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	C                   	+	0
+CCCTCTACCCTTCGGGCTGANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	                 gaAAAA	-	0
+CCCTCTACCCTTCGGGCTGANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	                  GAAAA	-	0
+CCCTCTACCCTTCGGGCTGANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	                   gAAA	-	0
+CCCTCTACCCTTCGGGCTGANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	                    GAA	-	0
+CCCTCTACCCTTCGGGCTGANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	                    	-	0
+CCCTCTACCCTTCGGGCTGANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	                    	-	0
+AGGGTAGCGAGGCGAGGGATNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	158416	AGGGTAGCGAGGCGAGGGATCGG	+	0
+AGGGTAGCGAGGCGAGGGATNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	ttttTc              	+	0
+AGGGTAGCGAGGCGAGGGATNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	ttttc               	+	0
+AGGGTAGCGAGGCGAGGGATNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	tttc                	+	0
+AGGGTAGCGAGGCGAGGGATNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	ttc                 	+	0
+AGGGTAGCGAGGCGAGGGATNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	tc                  	+	0
+AGGGTAGCGAGGCGAGGGATNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	c                   	+	0
+AGGGTAGCGAGGCGAGGGATNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	                 GAaAAA	-	0
+AGGGTAGCGAGGCGAGGGATNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	                  gaAAA	-	0
+AGGGTAGCGAGGCGAGGGATNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	                   gAAA	-	0
+AGGGTAGCGAGGCGAGGGATNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	                    GAA	-	0
+AGGGTAGCGAGGCGAGGGATNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	                    	-	0
+AGGGTAGCGAGGCGAGGGATNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	                    	-	0
+TCTGGTAGGCGATGATTAGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	2156014	TCTGGTAGGCGATGATTAGCTGG	-	0
+TCTGGTAGGCGATGATTAGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	3790840	TCTGGTgGGCGAaGATgtGCTGG	-	4
+TCTGGTAGGCGATGATTAGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	TtTttc              	+	0
+TCTGGTAGGCGATGATTAGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	TtTtc               	+	0
+TCTGGTAGGCGATGATTAGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	TtTc                	+	0
+TCTGGTAGGCGATGATTAGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	Ttc                 	+	0
+TCTGGTAGGCGATGATTAGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	TC                  	+	0
+TCTGGTAGGCGATGATTAGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	c                   	+	0
+TCTGGTAGGCGATGATTAGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	                 gaaAAA	-	0
+TCTGGTAGGCGATGATTAGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	                  GaAAA	-	0
+TCTGGTAGGCGATGATTAGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	                   gAAA	-	0
+TCTGGTAGGCGATGATTAGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	                    GAA	-	0
+TCTGGTAGGCGATGATTAGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	                    	-	0
+TCTGGTAGGCGATGATTAGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	                    	-	0
+CTGTTAAATGCAGATGAGTTNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	3168437	CTGTTAAATGCAGATGAGTTAGG	-	0
+CTGTTAAATGCAGATGAGTTNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	tTtTTc              	+	0
+CTGTTAAATGCAGATGAGTTNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	tTtTc               	+	0
+CTGTTAAATGCAGATGAGTTNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	tTtc                	+	0
+CTGTTAAATGCAGATGAGTTNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	tTc                 	+	0
+CTGTTAAATGCAGATGAGTTNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	tc                  	+	0
+CTGTTAAATGCAGATGAGTTNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	C                   	+	0
+CTGTTAAATGCAGATGAGTTNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	                 GaaAAA	-	0
+CTGTTAAATGCAGATGAGTTNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	                  gaAAA	-	0
+CTGTTAAATGCAGATGAGTTNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	                   gAAA	-	0
+CTGTTAAATGCAGATGAGTTNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	                    GAA	-	0
+CTGTTAAATGCAGATGAGTTNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	                    	-	0
+CTGTTAAATGCAGATGAGTTNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	                    	-	0
+GACAGCCACGGCTTAAGCTANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	1767333	GACAGCCACGGCTTAAGCTACGG	-	0
+GACAGCCACGGCTTAAGCTANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	tttttC              	+	0
+GACAGCCACGGCTTAAGCTANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	ttttc               	+	0
+GACAGCCACGGCTTAAGCTANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	tttc                	+	0
+GACAGCCACGGCTTAAGCTANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	ttC                 	+	0
+GACAGCCACGGCTTAAGCTANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	tc                  	+	0
+GACAGCCACGGCTTAAGCTANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	c                   	+	0
+GACAGCCACGGCTTAAGCTANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	                 gaAAAA	-	0
+GACAGCCACGGCTTAAGCTANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	                  gAAAA	-	0
+GACAGCCACGGCTTAAGCTANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	                   gAAA	-	0
+GACAGCCACGGCTTAAGCTANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	                    GAA	-	0
+GACAGCCACGGCTTAAGCTANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	                    	-	0
+GACAGCCACGGCTTAAGCTANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	                    	-	0
+GAAATGCTCGATGCCCACGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	2690790	GAAATGCTCGATGCCCACGCAGG	-	0
+GAAATGCTCGATGCCCACGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4324730	aAAATGCaCcATGCCaACGCGGG	+	4
+GAAATGCTCGATGCCCACGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	ttttTc              	+	0
+GAAATGCTCGATGCCCACGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	ttttc               	+	0
+GAAATGCTCGATGCCCACGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	tttc                	+	0
+GAAATGCTCGATGCCCACGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	ttc                 	+	0
+GAAATGCTCGATGCCCACGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	tc                  	+	0
+GAAATGCTCGATGCCCACGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	c                   	+	0
+GAAATGCTCGATGCCCACGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	                 gaaAAA	-	0
+GAAATGCTCGATGCCCACGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	                  GaAAA	-	0
+GAAATGCTCGATGCCCACGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	                   gAAA	-	0
+GAAATGCTCGATGCCCACGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	                    GAA	-	0
+GAAATGCTCGATGCCCACGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	                    	-	0
+GAAATGCTCGATGCCCACGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	                    	-	0
+AGGTGAATTGGCGTGGTGTTNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	3868151	AGGTGAATTGGCGTGGTGTTCGG	+	0
+AGGTGAATTGGCGTGGTGTTNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4077886	tGGcGAATcGGCGTGGTGgTTGG	-	4
+AGGTGAATTGGCGTGGTGTTNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	tttTtc              	+	0
+AGGTGAATTGGCGTGGTGTTNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	tttTc               	+	0
+AGGTGAATTGGCGTGGTGTTNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	tttc                	+	0
+AGGTGAATTGGCGTGGTGTTNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	ttc                 	+	0
+AGGTGAATTGGCGTGGTGTTNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	tc                  	+	0
+AGGTGAATTGGCGTGGTGTTNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	c                   	+	0
+AGGTGAATTGGCGTGGTGTTNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	                 GaaAAA	-	0
+AGGTGAATTGGCGTGGTGTTNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	                  gaAAA	-	0
+AGGTGAATTGGCGTGGTGTTNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	                   gAAA	-	0
+AGGTGAATTGGCGTGGTGTTNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	                    GAA	-	0
+AGGTGAATTGGCGTGGTGTTNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	                    	-	0
+AGGTGAATTGGCGTGGTGTTNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	                    	-	0
+ATTGTCATTGCTCTGACGGGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	1260573	ATTGTCATTGCTCTGACGGGTGG	-	0
+ATTGTCATTGCTCTGACGGGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	tTTtTC              	+	0
+ATTGTCATTGCTCTGACGGGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	tTTtc               	+	0
+ATTGTCATTGCTCTGACGGGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	tTTc                	+	0
+ATTGTCATTGCTCTGACGGGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	tTc                 	+	0
+ATTGTCATTGCTCTGACGGGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	tc                  	+	0
+ATTGTCATTGCTCTGACGGGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	c                   	+	0
+ATTGTCATTGCTCTGACGGGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	                 GaaAAA	-	0
+ATTGTCATTGCTCTGACGGGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	                  GaAAA	-	0
+ATTGTCATTGCTCTGACGGGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	                   GAAA	-	0
+ATTGTCATTGCTCTGACGGGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	                    GAA	-	0
+ATTGTCATTGCTCTGACGGGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	                    	-	0
+ATTGTCATTGCTCTGACGGGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	                    	-	0
+GACGCCCTCTGGATTTTCCGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	3499654	GACGCCCTCTGGATTTTCCGAGG	+	0
+GACGCCCTCTGGATTTTCCGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	tttttC              	+	0
+GACGCCCTCTGGATTTTCCGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	ttttC               	+	0
+GACGCCCTCTGGATTTTCCGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	tttc                	+	0
+GACGCCCTCTGGATTTTCCGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	ttC                 	+	0
+GACGCCCTCTGGATTTTCCGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	tc                  	+	0
+GACGCCCTCTGGATTTTCCGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	c                   	+	0
+GACGCCCTCTGGATTTTCCGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	                 gaaAAA	-	0
+GACGCCCTCTGGATTTTCCGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	                  gaAAA	-	0
+GACGCCCTCTGGATTTTCCGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	                   GAAA	-	0
+GACGCCCTCTGGATTTTCCGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	                    GAA	-	0
+GACGCCCTCTGGATTTTCCGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	                    	-	0
+GACGCCCTCTGGATTTTCCGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	                    	-	0
+TGGGCAAACCGGTATTTGCCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	3259999	TGGGCAAACCGGTATTTGCCCGG	+	0
+TGGGCAAACCGGTATTTGCCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	3240551	TGGagAAACCGGTggTTGCCAGG	-	4
+TGGGCAAACCGGTATTTGCCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	Tttttc              	+	0
+TGGGCAAACCGGTATTTGCCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	TtttC               	+	0
+TGGGCAAACCGGTATTTGCCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	Tttc                	+	0
+TGGGCAAACCGGTATTTGCCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	Ttc                 	+	0
+TGGGCAAACCGGTATTTGCCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	Tc                  	+	0
+TGGGCAAACCGGTATTTGCCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	c                   	+	0
+TGGGCAAACCGGTATTTGCCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	                 GaaAAA	-	0
+TGGGCAAACCGGTATTTGCCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	                  gaAAA	-	0
+TGGGCAAACCGGTATTTGCCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	                   gAAA	-	0
+TGGGCAAACCGGTATTTGCCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	                    GAA	-	0
+TGGGCAAACCGGTATTTGCCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	                    	-	0
+TGGGCAAACCGGTATTTGCCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	                    	-	0
+TTGCTACCTGAATATTGTTANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	1245428	TTGCTACCTGAATATTGTTACGG	-	0
+TTGCTACCTGAATATTGTTANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	TTttTc              	+	0
+TTGCTACCTGAATATTGTTANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	TTttc               	+	0
+TTGCTACCTGAATATTGTTANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	TTtC                	+	0
+TTGCTACCTGAATATTGTTANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	TTc                 	+	0
+TTGCTACCTGAATATTGTTANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	Tc                  	+	0
+TTGCTACCTGAATATTGTTANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	c                   	+	0
+TTGCTACCTGAATATTGTTANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	                 gaAAAA	-	0
+TTGCTACCTGAATATTGTTANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	                  gAAAA	-	0
+TTGCTACCTGAATATTGTTANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	                   gAAA	-	0
+TTGCTACCTGAATATTGTTANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	                    GAA	-	0
+TTGCTACCTGAATATTGTTANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	                    	-	0
+TTGCTACCTGAATATTGTTANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	                    	-	0
+TCGCGTCTTATTGCCGGATGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	411257	TCattaCTTATTGCCGGATGCGG	-	4
+TCGCGTCTTATTGCCGGATGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	1954416	TCtgGTaTTAcTGCCGGATGCGG	+	4
+TCGCGTCTTATTGCCGGATGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	2097255	gCcCGTtTTtTTGCCGGATGCGG	-	4
+TCGCGTCTTATTGCCGGATGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	3093953	TCGCGTCTTATTGCCGGATGCGG	+	0
+TCGCGTCTTATTGCCGGATGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4488899	TCGCGcCTTgTTcgCGGATGGGG	-	4
+TCGCGTCTTATTGCCGGATGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	Tttttc              	+	0
+TCGCGTCTTATTGCCGGATGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	Ttttc               	+	0
+TCGCGTCTTATTGCCGGATGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	TttC                	+	0
+TCGCGTCTTATTGCCGGATGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	Ttc                 	+	0
+TCGCGTCTTATTGCCGGATGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	TC                  	+	0
+TCGCGTCTTATTGCCGGATGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	c                   	+	0
+TCGCGTCTTATTGCCGGATGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	                 gaaAAA	-	0
+TCGCGTCTTATTGCCGGATGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	                  gaAAA	-	0
+TCGCGTCTTATTGCCGGATGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	                   GAAA	-	0
+TCGCGTCTTATTGCCGGATGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	                    GAA	-	0
+TCGCGTCTTATTGCCGGATGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	                    	-	0
+TCGCGTCTTATTGCCGGATGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	                    	-	0
+TCTGGTGCGCGAATCCGATCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	2706040	TCTGGaaCGtGAATaCGATCTGG	-	4
+TCTGGTGCGCGAATCCGATCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	3912503	TCTGGTGCGCGAATCCGATCTGG	-	0
+TCTGGTGCGCGAATCCGATCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	TtTttc              	+	0
+TCTGGTGCGCGAATCCGATCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	TtTtc               	+	0
+TCTGGTGCGCGAATCCGATCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	TtTc                	+	0
+TCTGGTGCGCGAATCCGATCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	Ttc                 	+	0
+TCTGGTGCGCGAATCCGATCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	TC                  	+	0
+TCTGGTGCGCGAATCCGATCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	c                   	+	0
+TCTGGTGCGCGAATCCGATCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	                 gaaAAA	-	0
+TCTGGTGCGCGAATCCGATCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	                  gaAAA	-	0
+TCTGGTGCGCGAATCCGATCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	                   gAAA	-	0
+TCTGGTGCGCGAATCCGATCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	                    GAA	-	0
+TCTGGTGCGCGAATCCGATCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	                    	-	0
+TCTGGTGCGCGAATCCGATCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	                    	-	0
+ACCGGCTGCTCTTCTTCTGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	1038070	tCgGGCTGtTCTTCTTCgGCTGG	+	4
+ACCGGCTGCTCTTCTTCTGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	3603704	ACCGGCTGCTCTTCTTCTGCCGG	+	0
+ACCGGCTGCTCTTCTTCTGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	tttttC              	+	0
+ACCGGCTGCTCTTCTTCTGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	ttttc               	+	0
+ACCGGCTGCTCTTCTTCTGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	tttc                	+	0
+ACCGGCTGCTCTTCTTCTGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	ttC                 	+	0
+ACCGGCTGCTCTTCTTCTGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	tC                  	+	0
+ACCGGCTGCTCTTCTTCTGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	c                   	+	0
+ACCGGCTGCTCTTCTTCTGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	                 gaaAAA	-	0
+ACCGGCTGCTCTTCTTCTGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	                  GaAAA	-	0
+ACCGGCTGCTCTTCTTCTGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	                   gAAA	-	0
+ACCGGCTGCTCTTCTTCTGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	                    GAA	-	0
+ACCGGCTGCTCTTCTTCTGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	                    	-	0
+ACCGGCTGCTCTTCTTCTGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	                    	-	0
+TTTAGCCTTTTTTCACATGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	2211724	TTTAGCCTTTTTTCACATGCTGG	+	0
+TTTAGCCTTTTTTCACATGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	TTTttC              	+	0
+TTTAGCCTTTTTTCACATGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	TTTtc               	+	0
+TTTAGCCTTTTTTCACATGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	TTTc                	+	0
+TTTAGCCTTTTTTCACATGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	TTc                 	+	0
+TTTAGCCTTTTTTCACATGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	Tc                  	+	0
+TTTAGCCTTTTTTCACATGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	c                   	+	0
+TTTAGCCTTTTTTCACATGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	                 gaaAAA	-	0
+TTTAGCCTTTTTTCACATGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	                  GaAAA	-	0
+TTTAGCCTTTTTTCACATGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	                   gAAA	-	0
+TTTAGCCTTTTTTCACATGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	                    GAA	-	0
+TTTAGCCTTTTTTCACATGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	                    	-	0
+TTTAGCCTTTTTTCACATGCNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	                    	-	0
+CACGTTGTAGAAATGGCTGGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	1130868	CACGTTGTAGAAATGGCTGGGGG	-	0
+CACGTTGTAGAAATGGCTGGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	ttttTc              	+	0
+CACGTTGTAGAAATGGCTGGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	ttttc               	+	0
+CACGTTGTAGAAATGGCTGGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	tttc                	+	0
+CACGTTGTAGAAATGGCTGGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	ttC                 	+	0
+CACGTTGTAGAAATGGCTGGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	tc                  	+	0
+CACGTTGTAGAAATGGCTGGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	C                   	+	0
+CACGTTGTAGAAATGGCTGGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	                 gaaAAA	-	0
+CACGTTGTAGAAATGGCTGGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	                  GaAAA	-	0
+CACGTTGTAGAAATGGCTGGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	                   GAAA	-	0
+CACGTTGTAGAAATGGCTGGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	                    GAA	-	0
+CACGTTGTAGAAATGGCTGGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	                    	-	0
+CACGTTGTAGAAATGGCTGGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	                    	-	0
+GAATGAAATTTATTTCCTCTNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	tttTtc              	+	0
+GAATGAAATTTATTTCCTCTNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	tttTc               	+	0
+GAATGAAATTTATTTCCTCTNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	tttc                	+	0
+GAATGAAATTTATTTCCTCTNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	ttc                 	+	0
+GAATGAAATTTATTTCCTCTNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	tc                  	+	0
+GAATGAAATTTATTTCCTCTNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	c                   	+	0
+GAATGAAATTTATTTCCTCTNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	                 gaaAAA	-	0
+GAATGAAATTTATTTCCTCTNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	                  gaAAA	-	0
+GAATGAAATTTATTTCCTCTNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	                   gAAA	-	0
+GAATGAAATTTATTTCCTCTNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	                    GAA	-	0
+GAATGAAATTTATTTCCTCTNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	                    	-	0
+GAATGAAATTTATTTCCTCTNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	                    	-	0
+CCCTTTGGCTGTATTACTCGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	tttTTc              	+	0
+CCCTTTGGCTGTATTACTCGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	tttTc               	+	0
+CCCTTTGGCTGTATTACTCGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	tttc                	+	0
+CCCTTTGGCTGTATTACTCGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	ttC                 	+	0
+CCCTTTGGCTGTATTACTCGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	tC                  	+	0
+CCCTTTGGCTGTATTACTCGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	C                   	+	0
+CCCTTTGGCTGTATTACTCGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	                 gaaAAA	-	0
+CCCTTTGGCTGTATTACTCGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	                  gaAAA	-	0
+CCCTTTGGCTGTATTACTCGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	                   GAAA	-	0
+CCCTTTGGCTGTATTACTCGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	                    GAA	-	0
+CCCTTTGGCTGTATTACTCGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	                    	-	0
+CCCTTTGGCTGTATTACTCGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	                    	-	0
+CCCGCTTCCCTCTTGGTTTGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	536435	CCgGCTTCCgTggTGGTTTGGGG	-	4
+CCCGCTTCCCTCTTGGTTTGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	tttttc              	+	0
+CCCGCTTCCCTCTTGGTTTGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	ttttC               	+	0
+CCCGCTTCCCTCTTGGTTTGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	tttc                	+	0
+CCCGCTTCCCTCTTGGTTTGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	ttC                 	+	0
+CCCGCTTCCCTCTTGGTTTGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	tC                  	+	0
+CCCGCTTCCCTCTTGGTTTGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	C                   	+	0
+CCCGCTTCCCTCTTGGTTTGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	                 gaaAAA	-	0
+CCCGCTTCCCTCTTGGTTTGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	                  gaAAA	-	0
+CCCGCTTCCCTCTTGGTTTGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	                   GAAA	-	0
+CCCGCTTCCCTCTTGGTTTGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	                    GAA	-	0
+CCCGCTTCCCTCTTGGTTTGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	                    	-	0
+CCCGCTTCCCTCTTGGTTTGNNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	                    	-	0
+ACTTGGATGCCATGTCTGCANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	ttTTtc              	+	0
+ACTTGGATGCCATGTCTGCANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	ttTTc               	+	0
+ACTTGGATGCCATGTCTGCANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	ttTc                	+	0
+ACTTGGATGCCATGTCTGCANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	ttc                 	+	0
+ACTTGGATGCCATGTCTGCANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	tC                  	+	0
+ACTTGGATGCCATGTCTGCANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	c                   	+	0
+ACTTGGATGCCATGTCTGCANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	                 GaAAAA	-	0
+ACTTGGATGCCATGTCTGCANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	                  gAAAA	-	0
+ACTTGGATGCCATGTCTGCANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	                   gAAA	-	0
+ACTTGGATGCCATGTCTGCANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	                    GAA	-	0
+ACTTGGATGCCATGTCTGCANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	                    	-	0
+ACTTGGATGCCATGTCTGCANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	                    	-	0
+CAGGGAAAACCGTGCTCACANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	tttttc              	+	0
+CAGGGAAAACCGTGCTCACANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	ttttc               	+	0
+CAGGGAAAACCGTGCTCACANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	tttc                	+	0
+CAGGGAAAACCGTGCTCACANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	ttc                 	+	0
+CAGGGAAAACCGTGCTCACANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	tc                  	+	0
+CAGGGAAAACCGTGCTCACANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	C                   	+	0
+CAGGGAAAACCGTGCTCACANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641646	                 gaAAAA	-	0
+CAGGGAAAACCGTGCTCACANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641647	                  gAAAA	-	0
+CAGGGAAAACCGTGCTCACANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641648	                   gAAA	-	0
+CAGGGAAAACCGTGCTCACANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641649	                    GAA	-	0
+CAGGGAAAACCGTGCTCACANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641650	                    	-	0
+CAGGGAAAACCGTGCTCACANNN	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome	4641651	                    	-	0

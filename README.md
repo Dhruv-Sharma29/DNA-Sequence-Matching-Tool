@@ -92,7 +92,8 @@ GenomeScan/
 ├── data/genomes.yaml             # Reference genome accessions + sha256 (FASTA not committed)
 ├── data/guides/                  # CRISPR guide sets used for validation
 ├── scripts/fetch-genomes.sh      # Download from NCBI and verify checksums
-├── results/                      # JMH output + machine specs (results/README.md)
+├── results/                      # JMH output + machine specs; Cas-OFFinder comparison outputs
+├── validation/                   # Cas-OFFinder comparison script + procedure
 ├── frontend/                     # index.html, script.js, style.css (served by api)
 ├── Dockerfile                    # Multi-stage build of :api
 ├── docker-compose.yml            # Backend + nginx frontend
@@ -223,6 +224,7 @@ intervals, machine specs and how to reproduce: [results/README.md](results/READM
 | `SuffixArrayProperties` (core) | 7 | jqwik | SA-IS and prefix doubling vs sorting every suffix directly and vs each other, incl. long repeats and no-sentinel input |
 | `MismatchSearchProperties` (core) | 6 | jqwik | k-mismatch search vs scoring every window, both strands: plain patterns, periodic text, spacer + IUPAC PAM, k = 0 equals exact search |
 | `CrisprSearchTest` / `EcoliCrisprValidationTest` (core) | 3 + 1 | JUnit 5 | Strand, coordinates, lower-case mismatches, BED/TSV; all 30 E. coli guides (NGG, ≤4 mismatches) identical to an independent brute-force scan |
+| Cas-OFFinder 2.4.1 comparison | 30 guides | `validation/` | E. coli, NGG, ≤4 mismatches: 49/49 sites identical, 0 only in one tool ([validation/README.md](validation/README.md)) |
 | `GenomeScanTest` (cli) | 2 | JUnit 5 | FASTA → index directory → search / crispr output, error messages |
 | `FmIndexFileTest` (core) | 3 | jqwik | Save → memory-map → query equals the in-memory index; bad magic, version, truncation rejected |
 | `FmIndexProperties` (core) | 7 | jqwik | Count and locate vs an `indexOf` oracle, across Occ/SA-sample boundaries; no hits across N runs; both strands vs online search |

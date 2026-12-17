@@ -1,0 +1,6 @@
+GenomeScan sites:   49
+Cas-OFFinder sites: 49 (plus 360 rows running past a chromosome end, at starts [4641646, 4641647, 4641648, 4641649, 4641650, 4641651], ignored)
+In both:            49
+Only GenomeScan: 0
+Only Cas-OFFinder: 0
+Same site, different target string: 0

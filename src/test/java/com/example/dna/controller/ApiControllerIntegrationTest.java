@@ -199,4 +199,52 @@ class ApiControllerIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.matches").value(1));
     }
+
+    // ─── v2 bug regressions (API level) ──────────────────────
+
+    @Test
+    void bug1_nRunDoesNotShiftCoordinates() throws Exception {
+        mvc.perform(post("/api/match")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"text\":\"NNNNNATGCC\",\"pattern\":\"ATG\",\"algo\":\"KMP\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.positions[0]").value(5));
+    }
+
+    @Test
+    void bug1_fastaKeepsNonAcgtSymbolsInPlace() throws Exception {
+        MockMultipartFile file = new MockMultipartFile(
+                "file", "t.fasta", "text/plain", ">s\nNNry\nATG\n".getBytes());
+        mvc.perform(multipart("/api/upload/fasta").file(file))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.sequences[0].sequence").value("NNNNATG"))
+                .andExpect(jsonPath("$.sequences[0].length").value("7"));
+    }
+
+    @Test
+    void bug2_multiplePatternsThroughApi() throws Exception {
+        mvc.perform(post("/api/match")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"text\":\"ATGCACGTTATG\",\"patterns\":[\"ATG\",\"ACG\"],\"algo\":\"AHO-CORASICK\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.positions", contains(0, 4, 9)));
+    }
+
+    @Test
+    void bug2_commaPatternIsRejectedNotMerged() throws Exception {
+        mvc.perform(post("/api/match")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"text\":\"ATGCACGTTATG\",\"pattern\":\"ATG,ACG\",\"algo\":\"AHO-CORASICK\"}"))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void bug5_oversizedUtilsInputIsRejected() throws Exception {
+        String big = "A".repeat(10_001);
+        mvc.perform(post("/api/dna/utils")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"op\":\"edit\",\"seq\":\"" + big + "\",\"seq2\":\"" + big + "\",\"k\":3}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.success").value(false));
+    }
 }

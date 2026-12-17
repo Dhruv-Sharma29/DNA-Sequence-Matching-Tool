@@ -195,4 +195,41 @@ class MatcherServiceTest {
         service.runAll("ATGCATGC", "ATGC");
         verify(historyRepository, times(6)).save(any(SearchHistory.class));
     }
+
+    // ─── v2 bug regressions ──────────────────────────────────
+
+    @Test
+    @DisplayName("Bug #1: N and IUPAC codes stay in place, so coordinates don't shift")
+    void nRunsKeepCoordinates() {
+        service.runSelected("NNNNNATGCC", "ATG", "ALL")
+                .forEach(r -> assertEquals(List.of(5), r.getPositions(), r.getName()));
+        assertEquals(List.of(4), service.runSelected("nRy-ATG", "ATG", "KMP").get(0).getPositions());
+    }
+
+    @Test
+    @DisplayName("Bug #2: multiple patterns reach Aho-Corasick as a list")
+    void multiplePatternsUseAhoCorasick() {
+        List<MatchResult> r = service.runSelected("ATGCACGTTATG", List.of("ATG", "ACG"), "AHO-CORASICK");
+        assertEquals(List.of(0, 4, 9), r.get(0).getPositions());
+        assertThrows(IllegalArgumentException.class,
+                () -> service.runSelected("ATGCACGTTATG", List.of("ATG", "ACG"), "KMP"));
+        assertThrows(IllegalArgumentException.class,
+                () -> service.runSelected("ATGCACGTTATG", "ATG,ACG", "AHO-CORASICK"));
+    }
+
+    @Test
+    @DisplayName("Bug #4: ALL saves each result to history exactly once")
+    void allSavesHistoryOnce() {
+        service.runSelected("ATGCATGC", "ATGC", "ALL");
+        verify(historyRepository, times(6)).save(any(SearchHistory.class));
+    }
+
+    @Test
+    @DisplayName("Bug #5: two-row edit distance matches the full table")
+    void editDistanceTwoRow() {
+        assertEquals(3, service.editDistance("", "ACG"));
+        assertEquals(3, service.editDistance("ACG", ""));
+        assertEquals(4, service.editDistance("GATTACA", "GCATGCT"));
+        assertEquals(service.editDistance("GATTACA", "GCATGCT"), service.editDistance("GCATGCT", "GATTACA"));
+    }
 }

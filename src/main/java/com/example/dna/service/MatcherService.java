@@ -1,5 +1,6 @@
 package com.example.dna.service;
 
+import com.example.dna.algorithms.AhoCorasickStrategy;
 import com.example.dna.algorithms.KmpStrategy;
 import com.example.dna.algorithms.StringMatchingStrategy;
 import com.example.dna.model.MatchResult;
@@ -34,49 +35,54 @@ public class MatcherService {
         this.historyRepository = historyRepository;
     }
 
-    /**
-     * Run the selected algorithm on sanitized input.
-     * If algo = "ALL", runs all registered algorithms.
-     */
+    /** Single-pattern convenience overload. */
     public List<MatchResult> runSelected(String text, String pattern, String algo) {
-        text = sanitize(text);
-        pattern = sanitize(pattern);
+        return runSelected(text, List.of(pattern), algo);
+    }
 
-        if (text.isEmpty() || pattern.isEmpty())
-            throw new IllegalArgumentException("Text and pattern must contain valid DNA bases (A, T, C, G)");
+    /**
+     * Run the selected algorithm. If algo = "ALL", runs all registered algorithms.
+     * More than one pattern is only supported by AHO-CORASICK.
+     */
+    public List<MatchResult> runSelected(String text, List<String> patterns, String algo) {
+        if (patterns.size() == 1 && "ALL".equalsIgnoreCase(algo))
+            return runAll(text, patterns.get(0));
 
-        List<MatchResult> results;
-        if ("ALL".equalsIgnoreCase(algo)) {
-            results = runAll(text, pattern);
+        String cleanText = cleanSequence(text);
+        List<String> cleanPatterns = patterns.stream().map(MatcherService::cleanPattern).toList();
+        requireNonEmpty(cleanText, cleanPatterns);
+
+        MatchResult result;
+        if (cleanPatterns.size() > 1) {
+            if (!"AHO-CORASICK".equalsIgnoreCase(algo))
+                throw new IllegalArgumentException("Multiple patterns are only supported by AHO-CORASICK");
+            result = ((AhoCorasickStrategy) strategies.get("AHO-CORASICK"))
+                    .searchMultiple(cleanText, cleanPatterns.toArray(String[]::new));
         } else {
             StringMatchingStrategy strategy = strategies.get(algo.toUpperCase());
             if (strategy == null)
                 throw new IllegalArgumentException("Unknown algorithm: " + algo
                         + ". Available: " + strategies.keySet());
-            results = List.of(strategy.search(text, pattern));
+            result = strategy.search(cleanText, cleanPatterns.get(0));
         }
 
-        // Save to history
-        String finalText = text;
-        String finalPattern = pattern;
-        results.forEach(r -> saveHistory(r, finalText.length(), finalPattern.length()));
-
-        return results;
+        int patternLength = cleanPatterns.stream().mapToInt(String::length).max().orElse(0);
+        saveHistory(result, cleanText.length(), patternLength);
+        return List.of(result);
     }
 
     /** Run all registered algorithms for benchmarking */
     public List<MatchResult> runAll(String text, String pattern) {
-        text = sanitize(text);
-        pattern = sanitize(pattern);
+        String cleanText = cleanSequence(text);
+        String cleanPattern = cleanPattern(pattern);
+        requireNonEmpty(cleanText, List.of(cleanPattern));
 
-        String finalText = text;
-        String finalPattern = pattern;
         List<MatchResult> results = strategies.values().stream()
                 .sorted(Comparator.comparing(StringMatchingStrategy::getName))
-                .map(s -> s.search(finalText, finalPattern))
+                .map(s -> s.search(cleanText, cleanPattern))
                 .toList();
 
-        results.forEach(r -> saveHistory(r, finalText.length(), finalPattern.length()));
+        results.forEach(r -> saveHistory(r, cleanText.length(), cleanPattern.length()));
         return results;
     }
 
@@ -112,17 +118,21 @@ public class MatcherService {
         return dist;
     }
 
+    /** Levenshtein distance with two rolling rows: O(n·m) time, O(min(n, m)) memory. */
     public int editDistance(String s1, String s2) {
-        int n = s1.length(), m = s2.length();
-        int[][] dp = new int[n + 1][m + 1];
-        for (int i = 0; i <= n; i++) dp[i][0] = i;
-        for (int j = 0; j <= m; j++) dp[0][j] = j;
-        for (int i = 1; i <= n; i++)
+        if (s1.length() < s2.length()) { String t = s1; s1 = s2; s2 = t; }
+        int m = s2.length();
+        int[] prev = new int[m + 1], cur = new int[m + 1];
+        for (int j = 0; j <= m; j++) prev[j] = j;
+        for (int i = 1; i <= s1.length(); i++) {
+            cur[0] = i;
             for (int j = 1; j <= m; j++)
-                dp[i][j] = s1.charAt(i - 1) == s2.charAt(j - 1)
-                        ? dp[i - 1][j - 1]
-                        : 1 + Math.min(dp[i - 1][j - 1], Math.min(dp[i - 1][j], dp[i][j - 1]));
-        return dp[n][m];
+                cur[j] = s1.charAt(i - 1) == s2.charAt(j - 1)
+                        ? prev[j - 1]
+                        : 1 + Math.min(prev[j - 1], Math.min(prev[j], cur[j - 1]));
+            int[] t = prev; prev = cur; cur = t;
+        }
+        return prev[m];
     }
 
     public int[] getLPS(String pattern) {
@@ -150,8 +160,26 @@ public class MatcherService {
 
     // ─── Helpers ─────────────────────────────────────────────
 
-    private String sanitize(String input) {
-        return input.toUpperCase().replaceAll("[^ATCG]", "");
+    /**
+     * Normalise a sequence without shifting coordinates: drop only formatting
+     * (whitespace, digits), upper-case soft-masked bases, and turn every other
+     * symbol (N, IUPAC codes, gaps) into N so it stays in place and never matches.
+     */
+    public static String cleanSequence(String input) {
+        return input.toUpperCase().replaceAll("[\\s\\d]", "").replaceAll("[^ACGT]", "N");
+    }
+
+    private static String cleanPattern(String input) {
+        String p = input.toUpperCase().replaceAll("[\\s\\d]", "");
+        if (!p.matches("[ACGT]*"))
+            throw new IllegalArgumentException(
+                    "Pattern may only contain A, C, G, T (send \"patterns\" as a list for multiple patterns)");
+        return p;
+    }
+
+    private static void requireNonEmpty(String text, List<String> patterns) {
+        if (text.isEmpty() || patterns.isEmpty() || patterns.stream().anyMatch(String::isEmpty))
+            throw new IllegalArgumentException("Text and pattern must contain valid DNA bases (A, T, C, G)");
     }
 
     private void saveHistory(MatchResult result, int textLength, int patternLength) {

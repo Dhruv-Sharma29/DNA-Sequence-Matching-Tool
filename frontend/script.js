@@ -47,7 +47,7 @@ function pickAlgo(el, name) {
 
 // ─── Matcher ───────────────────────────────────────────────
 async function doMatch() {
-  const text = document.getElementById('m-text').value.toUpperCase().replace(/[^ATCG]/g, '');
+  const text = document.getElementById('m-text').value.toUpperCase().replace(/[\s\d]/g, '').replace(/[^ACGT]/g, 'N');
   const pat = document.getElementById('m-pattern').value.toUpperCase().replace(/[^ATCG]/g, '');
   if (!text || !pat) { showToast('Enter a sequence and pattern.'); return; }
   const btn = document.getElementById('btn-match'); btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Searching…';
@@ -63,7 +63,7 @@ async function doMatch() {
 
 // ─── Benchmark ─────────────────────────────────────────────
 async function doBenchmark() {
-  const text = document.getElementById('b-text').value.toUpperCase().replace(/[^ATCG]/g, '');
+  const text = document.getElementById('b-text').value.toUpperCase().replace(/[\s\d]/g, '').replace(/[^ACGT]/g, 'N');
   const pat = document.getElementById('b-pattern').value.toUpperCase().replace(/[^ATCG]/g, '');
   if (!text || !pat) { showToast('Enter genome and pattern.'); return; }
   const btn = document.getElementById('btn-bench'); btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Running…';
@@ -199,7 +199,7 @@ function visReset() {
   if (visTimer) clearInterval(visTimer);
   visPlaying = false;
   document.getElementById('vis-play').textContent = '▶ Play';
-  const text = document.getElementById('v-text').value.toUpperCase().replace(/[^ATCG]/g, '');
+  const text = document.getElementById('v-text').value.toUpperCase().replace(/[\s\d]/g, '').replace(/[^ACGT]/g, 'N');
   const pat = document.getElementById('v-pattern').value.toUpperCase().replace(/[^ATCG]/g, '');
   visState = { text, pat, i: 0, j: 0, cmp: 0, matches: [], steps: 0, done: false, log: [], lps: visAlgo === 'kmp' ? lBuildLPS(pat) : null };
   renderVisState();

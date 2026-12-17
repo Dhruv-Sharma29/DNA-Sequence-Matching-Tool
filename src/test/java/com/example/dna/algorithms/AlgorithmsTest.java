@@ -183,4 +183,14 @@ class AlgorithmsTest {
             assertNotNull(s.getComplexity(), s.getClass().getSimpleName() + " complexity is null");
         });
     }
+
+    // ─── v2 bug #3 regression: one comparison counter ────────
+
+    @Test
+    @DisplayName("Z-Algorithm counts mismatching comparisons too")
+    void zAlgorithmCountsMismatches() {
+        // concat = "A$CCCC": each of the 5 positions makes one failing comparison
+        assertEquals(5, ZALG.search("CCCC", "A").getComparisons());
+        assertEquals(4, NAIVE.search("CCCC", "A").getComparisons());
+    }
 }

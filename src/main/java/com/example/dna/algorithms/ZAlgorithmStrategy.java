@@ -32,9 +32,10 @@ public class ZAlgorithmStrategy implements StringMatchingStrategy {
 
         for (int i = 1; i < n; i++) {
             if (i < r) z[i] = Math.min(r - i, z[i - l]);
-            while (i + z[i] < n && concat.charAt(z[i]) == concat.charAt(i + z[i])) {
+            while (i + z[i] < n) {
+                cmp++; // count every character comparison, mismatches included
+                if (concat.charAt(z[i]) != concat.charAt(i + z[i])) break;
                 z[i]++;
-                cmp++;
             }
             if (i + z[i] > r) {
                 l = i;

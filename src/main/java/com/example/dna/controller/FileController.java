@@ -1,5 +1,6 @@
 package com.example.dna.controller;
 
+import com.example.dna.service.MatcherService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.ResponseEntity;
@@ -62,13 +63,7 @@ public class FileController {
 
                 if (line.startsWith(">")) {
                     // Save previous sequence
-                    if (currentHeader != null && !currentSeq.isEmpty()) {
-                        Map<String, String> entry = new LinkedHashMap<>();
-                        entry.put("header", currentHeader);
-                        entry.put("sequence", currentSeq.toString().toUpperCase().replaceAll("[^ATCGN]", ""));
-                        entry.put("length", String.valueOf(currentSeq.length()));
-                        sequences.add(entry);
-                    }
+                    addEntry(sequences, currentHeader, currentSeq);
                     currentHeader = line.substring(1).trim();
                     currentSeq = new StringBuilder();
                 } else {
@@ -76,14 +71,19 @@ public class FileController {
                 }
             }
             // Don't forget the last sequence
-            if (currentHeader != null && !currentSeq.isEmpty()) {
-                Map<String, String> entry = new LinkedHashMap<>();
-                entry.put("header", currentHeader);
-                entry.put("sequence", currentSeq.toString().toUpperCase().replaceAll("[^ATCGN]", ""));
-                entry.put("length", String.valueOf(currentSeq.length()));
-                sequences.add(entry);
-            }
+            addEntry(sequences, currentHeader, currentSeq);
         }
         return sequences;
+    }
+
+    /** Non-ACGT symbols become N in place (never deleted), so positions match the file. */
+    private static void addEntry(List<Map<String, String>> sequences, String header, StringBuilder raw) {
+        if (header == null || raw.isEmpty()) return;
+        String seq = MatcherService.cleanSequence(raw.toString());
+        Map<String, String> entry = new LinkedHashMap<>();
+        entry.put("header", header);
+        entry.put("sequence", seq);
+        entry.put("length", String.valueOf(seq.length()));
+        sequences.add(entry);
     }
 }

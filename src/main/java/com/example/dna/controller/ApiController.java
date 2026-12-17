@@ -34,7 +34,7 @@ public class ApiController {
     @PostMapping("/match")
     @Operation(summary = "Run pattern matching", description = "Search for a pattern in a DNA sequence using the specified algorithm")
     public ResponseEntity<Map<String, Object>> match(@Valid @RequestBody MatchRequest req) {
-        List<MatchResult> results = matcherService.runSelected(req.text(), req.pattern(), req.algo());
+        List<MatchResult> results = matcherService.runSelected(req.text(), req.allPatterns(), req.algo());
         MatchResult first = results.get(0);
 
         Map<String, Object> res = new LinkedHashMap<>();

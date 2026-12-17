@@ -5,6 +5,11 @@ import java.util.List;
 public class MatchResult {
     private String name;
     private List<Integer> positions;
+    /**
+     * Character comparisons made during the search phase (matches and mismatches),
+     * preprocessing excluded. Rabin-Karp only compares characters after a hash hit,
+     * and Aho-Corasick counts one automaton transition per text character.
+     */
     private int comparisons;
     private long timeNs;
     private String complexity;

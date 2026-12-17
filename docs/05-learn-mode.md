@@ -1,31 +1,29 @@
-# 05 — Learn mode: the v2 web app
+# 05 — Learn mode: the v2 algorithms
 
 The browser app from v2 is still served, now at `/learn.html` (`http://localhost:8080/learn.html`,
-or `:3000` with Docker). It is a teaching tool for the online algorithms on short sequences;
-searching whole genomes is the job of the v3 search page at `/`.
+or `:3000` with Docker), in the same design as the v3 pages. It is a teaching tool for the online
+algorithms on short sequences; searching whole genomes is the job of the v3 search page at `/`.
+Each tab has its own link, for example `/learn.html#visualize`. Without the API, the matcher, the
+comparison and the tools run the same algorithms in the browser.
 
 | Tab | What it does |
 |---|---|
-| 🔬 Matcher | Run one of the six algorithms on your own text and pattern |
-| 📊 Benchmark | Compare the six on one input (single-run timings; see `results/` for real benchmarks) |
-| 🎬 Visualize | Step through an algorithm with play / pause / step controls |
-| 🧬 DNA Utils | Complement, reverse complement, GC content, Hamming / edit distance, k-mers, mutations. Translation runs in the browser only, from the first ATG |
-| 📁 FASTA Upload | Parse FASTA files (the API also accepts `.gz`; the browser picker does not) |
-| 🕐 History | Recent searches, stored in an in-memory H2 database (cleared on restart; `DELETE /api/history` needs no login) |
-| ⚡ KMP / LPS | The KMP failure function and Rabin-Karp rolling hash |
-| 📚 Algorithms | Reference cards with complexity and use cases |
+| Matcher | Run one of the six algorithms, or all six, on your own text and pattern; opens on a worked example |
+| Step through | Step through Naive or KMP one comparison at a time, with play, pause and speed |
+| KMP and Rabin-Karp | The KMP failure function (LPS array) and the Rabin-Karp rolling hash |
+| Compare all six | Comparison counts for the six on one input, and how they grow with length (single runs; see [04 Benchmarks](04-benchmarks.md) for real measurements) |
+| Algorithm notes | Reference cards with complexity and use cases |
+| DNA tools | Complement, reverse complement, GC content, translation, Hamming and edit distance, 3-mer counts, mutations. Translation runs in the browser only, from the first ATG |
+| FASTA upload | Parse FASTA files (the API also accepts `.gz`; the browser picker does not) |
+| History | Recent searches, stored in an in-memory H2 database (cleared on restart; `DELETE /api/history` needs no login) |
+| Request flow | What happens between the browser and the algorithm, and the v2 endpoints |
 
 | | |
 |---|---|
-| ![Matcher](../screenshots/matcher.png) | ![Visualization](../screenshots/visualize.png) |
-| ![KMP LPS](../screenshots/kmp-lps.png) | ![DNA Utils](../screenshots/dna-utils.png) |
-
-<!-- TODO: screenshots/benchmark.png says "ALL 5 ALGORITHMS"; there are six. Retake it. -->
-
-| | |
-|---|---|
-| ![Benchmark](../screenshots/benchmark.png) | ![Flow](../screenshots/flow.png) |
-| ![Algorithms](../screenshots/algorithms.png) | |
+| ![Matcher](../screenshots/matcher.png) | ![Step through](../screenshots/visualize.png) |
+| ![KMP and Rabin-Karp](../screenshots/kmp-lps.png) | ![DNA tools](../screenshots/dna-utils.png) |
+| ![Compare all six](../screenshots/benchmark.png) | ![Request flow](../screenshots/flow.png) |
+| ![Algorithm notes](../screenshots/algorithms.png) | |
 
 The v2 endpoints this app calls are listed in [02 API](02-api.md#v2-endpoints-learn-mode).
 

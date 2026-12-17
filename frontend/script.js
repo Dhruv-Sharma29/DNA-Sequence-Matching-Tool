@@ -1,22 +1,33 @@
 // API, checkHealth and toggleTheme live in site.js (loaded first).
 let selAlgo = 'naive', curOp = 'complement';
 
-const TAB_NAMES = ['matcher', 'benchmark', 'visualize', 'utils', 'upload', 'history', 'lps', 'flow', 'info'];
-
+// Tabs; each one also has a link: learn.html#visualize opens "Step through".
 function goTab(n) {
+  if (!document.getElementById('t-' + n)) n = 'matcher';
   document.querySelectorAll('section[id^="t-"]').forEach(s => s.classList.add('hidden'));
   document.getElementById('t-' + n).classList.remove('hidden');
-  document.querySelectorAll('.nav-btn').forEach((b, i) => b.classList.toggle('active', TAB_NAMES[i] === n));
+  document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === n));
+  if (location.hash.slice(1) !== n) history.replaceState(null, '', '#' + n);
   if (n === 'lps') { renderLPS(); renderHash(); }
-  if (n === 'utils') doUtil(document.querySelector('.opbtn.on'), 'complement');
+  if (n === 'utils') doUtil(document.querySelector('#t-utils .opbtn.on'), curOp);
   if (n === 'history') loadHistory();
   if (n === 'visualize') visReset();
+  if (n === 'benchmark' && !benchChart) doBenchmark();   // first visit: show a worked example
 }
+document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => goTab(b.dataset.tab)));
+// Arrow keys move between tabs, as in any tab list
+document.querySelector('.tabs').addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  const tabs = [...document.querySelectorAll('.tab')], i = tabs.indexOf(document.activeElement);
+  const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+  next.focus(); goTab(next.dataset.tab);
+});
+window.addEventListener('hashchange', () => goTab(location.hash.slice(1)));
 
 
 function pickAlgo(el, name) {
-  document.querySelectorAll('.apill').forEach(p => p.classList.remove('on'));
-  el.classList.add('on'); selAlgo = name;
+  document.querySelectorAll('.apill').forEach(p => { p.classList.remove('on'); p.setAttribute('aria-pressed', 'false'); });
+  el.classList.add('on'); el.setAttribute('aria-pressed', 'true'); selAlgo = name;
 }
 
 // ─── Matcher ───────────────────────────────────────────────
@@ -24,7 +35,7 @@ async function doMatch() {
   const text = document.getElementById('m-text').value.toUpperCase().replace(/[\s\d]/g, '').replace(/[^ACGT]/g, 'N');
   const pat = document.getElementById('m-pattern').value.toUpperCase().replace(/[^ATCG]/g, '');
   if (!text || !pat) { showToast('Enter a sequence and pattern.'); return; }
-  const btn = document.getElementById('btn-match'); btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Searching…';
+  const btn = document.getElementById('btn-match'); btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>Searching…';
   try {
     let results;
     try {
@@ -32,7 +43,7 @@ async function doMatch() {
       const d = await r.json(); if (!d.success) throw new Error(d.error); results = d.results;
     } catch { results = localSearch(text, pat, selAlgo); }
     renderMatch(text, pat, results);
-  } finally { btn.disabled = false; btn.innerHTML = 'SEARCH PATTERN →'; }
+  } finally { btn.disabled = false; btn.textContent = 'Find matches'; }
 }
 
 // ─── Benchmark ─────────────────────────────────────────────
@@ -40,7 +51,7 @@ async function doBenchmark() {
   const text = document.getElementById('b-text').value.toUpperCase().replace(/[\s\d]/g, '').replace(/[^ACGT]/g, 'N');
   const pat = document.getElementById('b-pattern').value.toUpperCase().replace(/[^ATCG]/g, '');
   if (!text || !pat) { showToast('Enter genome and pattern.'); return; }
-  const btn = document.getElementById('btn-bench'); btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Running…';
+  const btn = document.getElementById('btn-bench'); btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>Running…';
   try {
     let results;
     try {
@@ -48,47 +59,50 @@ async function doBenchmark() {
       const d = await r.json(); results = d.results;
     } catch { results = localSearch(text, pat, 'ALL'); }
     renderBench(text, pat, results);
-  } finally { btn.disabled = false; btn.innerHTML = 'RUN BENCHMARK →'; }
+  } finally { btn.disabled = false; btn.textContent = 'Run all six'; }
 }
 
 // ─── Render helpers ────────────────────────────────────────
-const COLORS = ['#00e5c3', '#4da6ff', '#fbbf24', '#a78bfa', '#f87171', '#34d399'];
+const COLORS = ['#18232b', '#0f766e', '#6d28d9', '#be185d', '#b45309', '#475569'];   // as --algo-1..6 in learn.css
+const CHART_INK = '#56656c', CHART_GRID = '#d3d9d6', CHART_FONT = { family: 'Atkinson Hyperlegible Mono', size: 12 };
 const ALGO_NAMES = ['Naive', 'KMP', 'Rabin-Karp', 'Boyer-Moore', 'Z-Algorithm', 'Aho-Corasick'];
+// Colour by name, not position: the API returns the six in its own order.
+const colorOf = name => COLORS[Math.max(0, ALGO_NAMES.findIndex(n => n.toLowerCase() === String(name).toLowerCase()))];
+const chartRatio = () => innerWidth < 640 ? 1.3 : 2.6;
 
 function renderMatch(text, pat, results) {
   const first = results[0];
   const matches = first.matches ?? first.positions?.length ?? 0;
   const positions = first.positions ?? [];
   document.getElementById('m-stats').innerHTML = `
-    <div class="sbox"><div class="snum">${matches}</div><div class="slbl">Matches</div></div>
-    <div class="sbox"><div class="snum">${text.length.toLocaleString()}</div><div class="slbl">Genome (bp)</div></div>
-    <div class="sbox"><div class="snum">${pat.length}</div><div class="slbl">Pattern Len</div></div>
-    <div class="sbox"><div class="snum">${(results[0].comparisons ?? 0).toLocaleString()}</div><div class="slbl">Comparisons</div></div>`;
+    <div class="sbox"><div class="snum">${matches}</div><div class="slbl">${matches === 1 ? 'Match' : 'Matches'}</div></div>
+    <div class="sbox"><div class="snum">${text.length.toLocaleString()}</div><div class="slbl">Bases in the sequence</div></div>
+    <div class="sbox"><div class="snum">${pat.length}</div><div class="slbl">Bases in the pattern</div></div>
+    <div class="sbox"><div class="snum">${(results[0].comparisons ?? 0).toLocaleString()}</div><div class="slbl">Comparisons${results.length > 1 ? ' (' + results[0].name + ')' : ''}</div></div>`;
   const maxC = Math.max(...results.map(r => r.comparisons ?? 0), 1);
   const minC = Math.min(...results.map(r => r.comparisons ?? Infinity));
   document.getElementById('m-rrows').innerHTML = results.map((r, i) => {
     const pct = Math.round((r.comparisons ?? 0) / maxC * 100);
     const win = results.length > 1 && (r.comparisons ?? 0) === minC;
-    return `<div class="rrow ${win ? 'winner' : ''}"><span class="rname" style="color:${COLORS[i % 6]}">${r.name}</span><span class="rcmp">cmp: <b>${(r.comparisons ?? 0).toLocaleString()}</b></span><div class="bwrap"><div class="bfill" style="width:${pct}%;background:${COLORS[i % 6]}"></div></div>${win ? '<span class="wtag">Winner</span>' : ''}</div>`;
+    return `<div class="rrow ${win ? 'winner' : ''}"><span class="rname" style="color:${colorOf(r.name)}">${r.name}</span><span class="rcmp"><b>${(r.comparisons ?? 0).toLocaleString()}</b> comparisons</span><div class="bwrap"><div class="bfill" style="width:${pct}%;background:${colorOf(r.name)}"></div></div></div>`;
   }).join('');
   document.getElementById('m-pos').innerHTML = positions.slice(0, 40).map(p => `<span class="pchip">${p + 1}</span>`).join('') + (positions.length > 40 ? `<span class="pchip">+${positions.length - 40}</span>` : '');
   const ms = new Set();
   positions.filter(p => p < 100).forEach(p => { for (let k = p; k < p + pat.length && k < 100; k++) ms.add(k); });
   document.getElementById('m-strand').innerHTML = [...text.slice(0, 100)].map((c, i) => `<span class="${ms.has(i) ? 'bM' : 'b' + c}">${c}</span>`).join('');
   document.getElementById('m-results').classList.remove('hidden');
-  document.getElementById('m-results').classList.add('fade-up');
-}
+  }
 
 let benchChart = null;
 function renderBench(text, pat, results) {
   const maxC = Math.max(...results.map(r => r.comparisons ?? 0), 1);
   document.getElementById('bench-rows').innerHTML =
-    `<div style="font-size:11px;color:var(--muted);margin-bottom:14px;font-family:var(--mono)">Genome: ${text.length}bp · Pattern: "${pat}" (${pat.length}bp)</div>` +
+    `<p class="small">A ${text.length.toLocaleString()} bp sequence and the ${pat.length} bp pattern ${pat}.</p>` +
     results.map((r, i) => {
       const pct = Math.round((r.comparisons ?? 0) / maxC * 100);
       const cx = r.complexity || r.cx || '';
       const cxcls = cx.includes('/m') ? 'cxg' : cx.includes('n·m') ? 'cxr' : 'cxg';
-      return `<div class="bench-row"><span class="bname" style="color:${COLORS[i]}">${r.name}</span><div class="bbwrap"><div class="bbfill" style="width:${pct}%;background:${COLORS[i]}"></div></div><span class="bnum">${(r.comparisons ?? 0).toLocaleString()}</span><span class="cxbadge ${cxcls}">${cx || '—'}</span></div>`;
+      return `<div class="bench-row"><span class="bname" style="color:${colorOf(r.name)}">${r.name}</span><div class="bbwrap"><div class="bbfill" style="width:${pct}%;background:${colorOf(r.name)}"></div></div><span class="bnum">${(r.comparisons ?? 0).toLocaleString()}</span><span class="cxbadge ${cxcls}">${cx || '—'}</span></div>`;
     }).join('');
 
   // Chart.js bar chart
@@ -101,18 +115,17 @@ function renderBench(text, pat, results) {
       datasets: [{
         label: 'Comparisons',
         data: results.map(r => r.comparisons ?? 0),
-        backgroundColor: COLORS.slice(0, results.length).map(c => c + '44'),
-        borderColor: COLORS.slice(0, results.length),
-        borderWidth: 2, borderRadius: 8
+        backgroundColor: results.map(r => colorOf(r.name)),
+        borderRadius: 3
       }]
     },
     options: {
-      responsive: true,
+      responsive: true, aspectRatio: chartRatio(), animation: false,
       plugins: { legend: { display: false },
-        title: { display: true, text: 'Comparisons by Algorithm', color: '#4a6080', font: { family: 'JetBrains Mono', size: 11 } } },
+        title: { display: false } },
       scales: {
-        y: { beginAtZero: true, ticks: { color: '#4a6080', font: { family: 'JetBrains Mono', size: 10 } }, grid: { color: 'rgba(99,179,237,0.08)' } },
-        x: { ticks: { color: '#4a6080', font: { family: 'JetBrains Mono', size: 10 } }, grid: { display: false } }
+        y: { beginAtZero: true, title: { display: true, text: 'Comparisons', color: CHART_INK }, ticks: { color: CHART_INK, font: CHART_FONT }, grid: { color: CHART_GRID } },
+        x: { ticks: { color: CHART_INK, font: CHART_FONT }, grid: { display: false } }
       }
     }
   });
@@ -125,10 +138,10 @@ function renderBench(text, pat, results) {
 let scaleChart = null;
 async function doScaleTest() {
   const btn = document.getElementById('btn-scale');
-  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Running…';
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>Running…';
   const pat = document.getElementById('b-pattern').value.toUpperCase().replace(/[^ATCG]/g, '') || 'ATGCAT';
   const sizes = [100, 500, 1000, 2500, 5000];
-  const datasets = ALGO_NAMES.map((name, i) => ({ label: name, data: [], borderColor: COLORS[i], backgroundColor: COLORS[i] + '22', tension: 0.3, pointRadius: 4, borderWidth: 2 }));
+  const datasets = ALGO_NAMES.map((name, i) => ({ label: name, data: [], borderColor: COLORS[i], backgroundColor: COLORS[i], tension: 0.2, pointRadius: 3, borderWidth: 2 }));
 
   for (const size of sizes) {
     const text = generateDNA(size, pat);
@@ -137,20 +150,21 @@ async function doScaleTest() {
   }
 
   const canvas = document.getElementById('scale-chart');
+  canvas.parentElement.classList.remove('hidden');
   if (scaleChart) scaleChart.destroy();
   scaleChart = new Chart(canvas, {
     type: 'line',
-    data: { labels: sizes.map(s => s + 'bp'), datasets },
+    data: { labels: sizes.map(s => s.toLocaleString() + ' bp'), datasets },
     options: {
-      responsive: true,
-      plugins: { title: { display: true, text: 'Comparisons vs Input Size', color: '#4a6080', font: { family: 'JetBrains Mono', size: 11 } } },
+      responsive: true, aspectRatio: chartRatio(), animation: false,
+      plugins: { legend: { labels: { color: CHART_INK, boxWidth: 12, font: { family: 'Atkinson Hyperlegible Next', size: 13 } } } },
       scales: {
-        y: { beginAtZero: true, title: { display: true, text: 'Comparisons', color: '#4a6080' }, ticks: { color: '#4a6080', font: { family: 'JetBrains Mono', size: 10 } }, grid: { color: 'rgba(99,179,237,0.08)' } },
-        x: { title: { display: true, text: 'Genome Size', color: '#4a6080' }, ticks: { color: '#4a6080', font: { family: 'JetBrains Mono', size: 10 } }, grid: { display: false } }
+        y: { beginAtZero: true, title: { display: true, text: 'Comparisons', color: CHART_INK }, ticks: { color: CHART_INK, font: CHART_FONT }, grid: { color: CHART_GRID } },
+        x: { title: { display: true, text: 'Sequence length', color: CHART_INK }, ticks: { color: CHART_INK, font: CHART_FONT }, grid: { display: false } }
       }
     }
   });
-  btn.disabled = false; btn.innerHTML = 'RUN SCALING TEST →';
+  btn.disabled = false; btn.textContent = 'Run the scaling test';
 }
 
 function generateDNA(n, pat) {
@@ -172,7 +186,7 @@ function pickVis(el, algo) {
 function visReset() {
   if (visTimer) clearInterval(visTimer);
   visPlaying = false;
-  document.getElementById('vis-play').textContent = '▶ Play';
+  document.getElementById('vis-play').textContent = 'Play';
   const text = document.getElementById('v-text').value.toUpperCase().replace(/[\s\d]/g, '').replace(/[^ACGT]/g, 'N');
   const pat = document.getElementById('v-pattern').value.toUpperCase().replace(/[^ATCG]/g, '');
   visState = { text, pat, i: 0, j: 0, cmp: 0, matches: [], steps: 0, done: false, log: [], lps: visAlgo === 'kmp' ? lBuildLPS(pat) : null };
@@ -182,11 +196,11 @@ function visReset() {
 
 function visPlay() {
   if (visState?.done) visReset();
-  if (visPlaying) { clearInterval(visTimer); visPlaying = false; document.getElementById('vis-play').textContent = '▶ Play'; return; }
+  if (visPlaying) { clearInterval(visTimer); visPlaying = false; document.getElementById('vis-play').textContent = 'Play'; return; }
   visPlaying = true;
-  document.getElementById('vis-play').textContent = '⏸ Pause';
+  document.getElementById('vis-play').textContent = 'Pause';
   const speed = 1050 - parseInt(document.getElementById('vis-speed').value);
-  visTimer = setInterval(() => { if (visState.done) { clearInterval(visTimer); visPlaying = false; document.getElementById('vis-play').textContent = '▶ Play'; return; } doVisStep(); }, speed);
+  visTimer = setInterval(() => { if (visState.done) { clearInterval(visTimer); visPlaying = false; document.getElementById('vis-play').textContent = 'Play'; return; } doVisStep(); }, speed);
 }
 
 function visStep() { if (visState?.done) visReset(); doVisStep(); }
@@ -197,26 +211,26 @@ function doVisStep() {
   const n = text.length, m = pat.length;
 
   if (visAlgo === 'naive') {
-    if (s.i > n - m) { s.done = true; s.log.push('✅ Done! Found ' + s.matches.length + ' match(es)'); renderVisState(); return; }
+    if (s.i > n - m) { s.done = true; s.log.push(`Done: ${s.matches.length} ${s.matches.length === 1 ? 'match' : 'matches'}`); renderVisState(); return; }
     s.cmp++;
     if (text[s.i + s.j] === pat[s.j]) {
-      s.log.push(`Compare text[${s.i + s.j}]='${text[s.i + s.j]}' == pat[${s.j}]='${pat[s.j]}' ✓`);
+      s.log.push(`Compare text[${s.i + s.j}]='${text[s.i + s.j]}' == pat[${s.j}]='${pat[s.j]}' match`);
       s.j++;
-      if (s.j === m) { s.matches.push(s.i); s.log.push(`🎯 Match found at position ${s.i}!`); s.i++; s.j = 0; }
+      if (s.j === m) { s.matches.push(s.i); s.log.push(`Match at position ${s.i}`); s.i++; s.j = 0; }
     } else {
-      s.log.push(`Compare text[${s.i + s.j}]='${text[s.i + s.j]}' != pat[${s.j}]='${pat[s.j]}' ✗ → shift`);
+      s.log.push(`Compare text[${s.i + s.j}]='${text[s.i + s.j]}' != pat[${s.j}]='${pat[s.j]}' mismatch, shift by 1`);
       s.i++; s.j = 0;
     }
   } else if (visAlgo === 'kmp') {
-    if (s.i >= n) { s.done = true; s.log.push('✅ Done! Found ' + s.matches.length + ' match(es)'); renderVisState(); return; }
+    if (s.i >= n) { s.done = true; s.log.push(`Done: ${s.matches.length} ${s.matches.length === 1 ? 'match' : 'matches'}`); renderVisState(); return; }
     s.cmp++;
     if (text[s.i] === pat[s.j]) {
-      s.log.push(`Compare text[${s.i}]='${text[s.i]}' == pat[${s.j}]='${pat[s.j]}' ✓`);
+      s.log.push(`Compare text[${s.i}]='${text[s.i]}' == pat[${s.j}]='${pat[s.j]}' match`);
       s.i++; s.j++;
-      if (s.j === m) { s.matches.push(s.i - s.j); s.log.push(`🎯 Match at position ${s.i - s.j}! j←lps[${s.j - 1}]=${s.lps[s.j - 1]}`); s.j = s.lps[s.j - 1]; }
+      if (s.j === m) { s.matches.push(s.i - s.j); s.log.push(`Match at position ${s.i - s.j}; j ← lps[${s.j - 1}] = ${s.lps[s.j - 1]}`); s.j = s.lps[s.j - 1]; }
     } else {
-      if (s.j !== 0) { s.log.push(`Mismatch! j←lps[${s.j - 1}]=${s.lps[s.j - 1]} (skip)`); s.j = s.lps[s.j - 1]; }
-      else { s.log.push(`Mismatch at j=0 → advance i`); s.i++; }
+      if (s.j !== 0) { s.log.push(`Mismatch: j ← lps[${s.j - 1}] = ${s.lps[s.j - 1]}, skipping ahead`); s.j = s.lps[s.j - 1]; }
+      else { s.log.push(`Mismatch at j = 0: advance i`); s.i++; }
     }
   }
   s.steps++;
@@ -226,7 +240,6 @@ function doVisStep() {
 function renderVisState() {
   const s = visState; if (!s) return;
   const { text, pat, i, j } = s;
-  const C = { A: '#34d399', T: '#f87171', C: '#60a5fa', G: '#fbbf24' };
   const offset = visAlgo === 'naive' ? i : Math.max(0, i - j);
 
   document.getElementById('vis-text-row').innerHTML = '<div class="vis-label">Text</div>' + [...text].map((c, idx) => {
@@ -234,7 +247,7 @@ function renderVisState() {
     if (visAlgo === 'naive' && idx === i + j) cls += ' vis-active';
     else if (visAlgo === 'kmp' && idx === i) cls += ' vis-active';
     if (s.matches.some(m => idx >= m && idx < m + pat.length)) cls += ' vis-matched';
-    return `<div class="${cls}" style="color:${C[c] || '#fff'}">${c}<div class="vis-idx">${idx}</div></div>`;
+    return `<div class="${cls} ${c}">${c}<div class="vis-idx">${idx}</div></div>`;
   }).join('');
 
   const patPadding = Array(offset).fill('<div class="vis-cell vis-empty"></div>').join('');
@@ -242,13 +255,13 @@ function renderVisState() {
     let cls = 'vis-cell vis-pat';
     if (idx === j && !s.done) cls += ' vis-compare';
     if (idx < j) cls += ' vis-matched';
-    return `<div class="${cls}" style="color:${C[c] || '#fff'}">${c}</div>`;
+    return `<div class="${cls} ${c}">${c}</div>`;
   }).join('');
 
   document.getElementById('vis-cmp').textContent = s.cmp;
   document.getElementById('vis-matches').textContent = s.matches.length;
   document.getElementById('vis-stepnum').textContent = s.steps;
-  document.getElementById('vis-info').textContent = s.done ? '✅ Algorithm finished' : `${visAlgo.toUpperCase()} — i=${i}, j=${j}`;
+  document.getElementById('vis-info').textContent = s.done ? 'Finished' : `${visAlgo === 'kmp' ? 'KMP' : 'Naive'}: i = ${i}, j = ${j}`;
 
   const logEl = document.getElementById('vis-log');
   logEl.innerHTML = s.log.slice(-8).map(l => `<div class="vis-log-line">${l}</div>`).join('');
@@ -261,6 +274,7 @@ const dropZone = document.getElementById('drop-zone');
 const fastaInput = document.getElementById('fasta-input');
 
 dropZone?.addEventListener('click', () => fastaInput.click());
+dropZone?.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fastaInput.click(); } });
 dropZone?.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drop-active'); });
 dropZone?.addEventListener('dragleave', () => dropZone.classList.remove('drop-active'));
 dropZone?.addEventListener('drop', e => { e.preventDefault(); dropZone.classList.remove('drop-active'); handleFastaFile(e.dataTransfer.files[0]); });
@@ -298,7 +312,8 @@ function parseFastaLocal(text) {
 
 function renderFastaResult(data) {
   document.getElementById('fasta-sequences').innerHTML = data.sequences.map((s, i) =>
-    `<div class="iblock" style="margin-bottom:8px"><h3>Sequence ${i + 1}: ${s.header}</h3><div class="ikv"><span>Length</span><span>${parseInt(s.length).toLocaleString()} bp</span></div><div style="font-family:var(--mono);font-size:10px;color:var(--teal);margin-top:8px;word-break:break-all">${s.sequence.slice(0, 120)}${s.sequence.length > 120 ? '…' : ''}</div></div>`
+    `<div class="fasta-seq"><b>${i + 1}. ${escHtml(s.header)}</b><span class="small">${parseInt(s.length).toLocaleString()} bp</span>` +
+    `<div class="seqline">${escHtml(s.sequence.slice(0, 120))}${s.sequence.length > 120 ? '…' : ''}</div></div>`
   ).join('');
   document.getElementById('fasta-result').classList.remove('hidden');
 }
@@ -307,7 +322,7 @@ function useFastaInMatcher() {
   if (fastaSequences.length > 0) {
     document.getElementById('m-text').value = fastaSequences[0].sequence;
     goTab('matcher');
-    showToast('Loaded ' + fastaSequences[0].header + ' into Matcher');
+    showToast('Loaded ' + fastaSequences[0].header + ' into the matcher');
   }
 }
 
@@ -318,12 +333,12 @@ async function loadHistory() {
     const r = await fetch(API + '/history', { signal: AbortSignal.timeout(3000) });
     const d = await r.json();
     if (d.entries && d.entries.length > 0) {
-      el.innerHTML = `<div style="margin-bottom:10px;color:var(--teal)">${d.count} entries</div>` +
-        '<table class="hist-table"><tr><th>Algorithm</th><th>Text</th><th>Pattern</th><th>Matches</th><th>Comparisons</th><th>Time</th></tr>' +
-        d.entries.map(e => `<tr><td style="color:var(--teal)">${e.algorithm}</td><td>${e.textLength}bp</td><td>${e.patternLength}bp</td><td>${e.matchCount}</td><td>${e.comparisons.toLocaleString()}</td><td>${(e.timeNs / 1000).toFixed(1)}µs</td></tr>`).join('') +
-        '</table>';
-    } else { el.textContent = 'No search history yet. Run some searches first!'; }
-  } catch { el.textContent = 'History requires the API to be running.'; }
+      el.innerHTML = `<p>${d.count} ${d.count === 1 ? 'search' : 'searches'}</p>` +
+        '<div class="table-wrap" style="border:0"><table class="hist-table"><tr><th>Algorithm</th><th>Text</th><th>Pattern</th><th>Matches</th><th>Comparisons</th><th>Time</th></tr>' +
+        d.entries.map(e => `<tr><td>${escHtml(e.algorithm)}</td><td>${e.textLength} bp</td><td>${e.patternLength} bp</td><td>${e.matchCount}</td><td>${e.comparisons.toLocaleString()}</td><td>${(e.timeNs / 1000).toFixed(1)} µs</td></tr>`).join('') +
+        '</table></div>';
+    } else { el.textContent = 'No searches yet. Searches you run in the matcher appear here.'; }
+  } catch { el.textContent = 'History needs the API. Start it, then open this tab again.'; }
 }
 
 async function clearHistory() {
@@ -339,7 +354,7 @@ function doUtil(el, op) {
   if (el) el.classList.add('on'); curOp = op;
   const seq = document.getElementById('u-seq').value.toUpperCase().replace(/[^ATCG]/g, '');
   const seq2 = document.getElementById('u-seq2').value.toUpperCase().replace(/[^ATCG]/g, '');
-  if (!seq) { document.getElementById('u-out').textContent = 'Enter a sequence above…'; return; }
+  if (!seq) { document.getElementById('u-out').textContent = 'Enter a sequence above.'; return; }
   document.getElementById('u-out').textContent = localUtil(op, seq, seq2);
 }
 document.addEventListener('input', e => { if (e.target.id === 'u-seq' || e.target.id === 'u-seq2') doUtil(null, curOp); });
@@ -347,13 +362,13 @@ document.addEventListener('input', e => { if (e.target.id === 'u-seq' || e.targe
 function localUtil(op, seq, seq2) {
   const comp = s => s.split('').map(c => ({ A: 'T', T: 'A', C: 'G', G: 'C' }[c] || 'N')).join('');
   if (op === 'complement') return `5'-${seq}-3'\n3'-${comp(seq)}-5'`;
-  if (op === 'revcomp') { const rc = comp(seq).split('').reverse().join(''); return `Original:           5'-${seq}-3'\nRev Complement: 3'-${rc}-5'`; }
-  if (op === 'gc') { const gc = [...seq].filter(c => c === 'G' || c === 'C').length; return `GC Content: ${(gc / seq.length * 100).toFixed(2)}%\n\nA: ${[...seq].filter(c => c === 'A').length}   T: ${[...seq].filter(c => c === 'T').length}   C: ${[...seq].filter(c => c === 'C').length}   G: ${[...seq].filter(c => c === 'G').length}`; }
-  if (op === 'hamming') { if (!seq2) return 'Enter sequence 2'; const len = Math.min(seq.length, seq2.length); let d = 0, diffs = []; for (let i = 0; i < len; i++) if (seq[i] !== seq2[i]) { d++; diffs.push(`Pos ${i + 1}: ${seq[i]}→${seq2[i]}`); } return `Hamming Distance: ${d}\n\n${diffs.join('\n') || 'Identical sequences!'}`; }
-  if (op === 'edit') { if (!seq2) return 'Enter sequence 2'; const n = seq.length, m = seq2.length; const dp = Array.from({ length: n + 1 }, (_, i) => Array.from({ length: m + 1 }, (_, j) => i || j ? i ? i : j : 0)); for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) dp[i + 1][j + 1] = seq[i] === seq2[j] ? dp[i][j] : 1 + Math.min(dp[i][j], dp[i + 1][j], dp[i][j + 1]); return `Edit (Levenshtein) Distance: ${dp[n][m]}`; }
-  if (op === 'translate') { const start = seq.indexOf('ATG'); if (start < 0) return '[No ATG start codon found]'; const out = []; for (let i = start; i + 2 < seq.length; i += 3) { const aa = CODONS[seq.slice(i, i + 3)] || '?'; out.push(`${seq.slice(i, i + 3)} → ${aa}`); if (aa === 'STOP') break; } return out.join('\n'); }
+  if (op === 'revcomp') { const rc = comp(seq).split('').reverse().join(''); return `Original:           5'-${seq}-3'\nReverse complement: 5'-${rc}-3'`; }
+  if (op === 'gc') { const gc = [...seq].filter(c => c === 'G' || c === 'C').length; return `GC content: ${(gc / seq.length * 100).toFixed(2)}%\n\nA: ${[...seq].filter(c => c === 'A').length}   T: ${[...seq].filter(c => c === 'T').length}   C: ${[...seq].filter(c => c === 'C').length}   G: ${[...seq].filter(c => c === 'G').length}`; }
+  if (op === 'hamming') { if (!seq2) return 'Enter sequence 2'; const len = Math.min(seq.length, seq2.length); let d = 0, diffs = []; for (let i = 0; i < len; i++) if (seq[i] !== seq2[i]) { d++; diffs.push(`Pos ${i + 1}: ${seq[i]}→${seq2[i]}`); } return `Hamming distance: ${d}\n\n${diffs.join('\n') || 'The sequences are identical.'}`; }
+  if (op === 'edit') { if (!seq2) return 'Enter sequence 2'; const n = seq.length, m = seq2.length; const dp = Array.from({ length: n + 1 }, (_, i) => Array.from({ length: m + 1 }, (_, j) => i || j ? i ? i : j : 0)); for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) dp[i + 1][j + 1] = seq[i] === seq2[j] ? dp[i][j] : 1 + Math.min(dp[i][j], dp[i + 1][j], dp[i][j + 1]); return `Edit (Levenshtein) distance: ${dp[n][m]}`; }
+  if (op === 'translate') { const start = seq.indexOf('ATG'); if (start < 0) return 'No ATG start codon found.'; const out = []; for (let i = start; i + 2 < seq.length; i += 3) { const aa = CODONS[seq.slice(i, i + 3)] || '?'; out.push(`${seq.slice(i, i + 3)} → ${aa}`); if (aa === 'STOP') break; } return out.join('\n'); }
   if (op === 'kmer') { const freq = {}; for (let i = 0; i <= seq.length - 3; i++) { const k = seq.slice(i, i + 3); freq[k] = (freq[k] || 0) + 1; } return Object.entries(freq).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([k, v]) => `${k}: ${'█'.repeat(Math.min(v, 15))} ${v}`).join('\n'); }
-  if (op === 'mutate') { if (!seq2) return 'Enter sequence 2'; const muts = [], len = Math.min(seq.length, seq2.length); for (let i = 0; i < len; i++) if (seq[i] !== seq2[i]) muts.push(`Pos ${i + 1}: ${seq[i]}→${seq2[i]}`); return muts.length ? muts.join('\n') : 'No mutations detected!'; }
+  if (op === 'mutate') { if (!seq2) return 'Enter sequence 2'; const muts = [], len = Math.min(seq.length, seq2.length); for (let i = 0; i < len; i++) if (seq[i] !== seq2[i]) muts.push(`Pos ${i + 1}: ${seq[i]}→${seq2[i]}`); return muts.length ? muts.join('\n') : 'No differences found.'; }
   return '';
 }
 
@@ -378,17 +393,16 @@ function renderLPS() {
   const pat = document.getElementById('lps-pat').value.toUpperCase().replace(/[^ATCG]/g, '');
   if (!pat) { document.getElementById('lps-vis').innerHTML = ''; return; }
   const lps = lBuildLPS(pat);
-  const C = { A: '#34d399', T: '#f87171', C: '#60a5fa', G: '#fbbf24' };
-  document.getElementById('lps-vis').innerHTML = [...pat].map((c, i) => `<div class="lps-cell"><div class="lps-ch" style="background:${C[c]}22;color:${C[c]}">${c}</div><div class="lps-v">${lps[i]}</div></div>`).join('');
+  document.getElementById('lps-vis').innerHTML = [...pat].map((c, i) => `<div class="lps-cell"><div class="lps-ch ${c}">${c}</div><div class="lps-v">${lps[i]}</div></div>`).join('');
   const mx = Math.max(...lps);
-  document.getElementById('lps-desc').innerHTML = `Max skip on mismatch: <b style="color:var(--teal)">${mx}</b> chars. ${mx > 0 ? 'KMP avoids re-checking ' + mx + ' character(s) vs Naive.' : 'No repeating prefix-suffix in pattern.'}`;
+  document.getElementById('lps-desc').innerHTML = `Longest skip on a mismatch: <b>${mx}</b> ${mx === 1 ? 'character' : 'characters'}. ${mx > 0 ? 'KMP avoids re-checking up to ' + mx + ' already-matched ' + (mx === 1 ? 'character' : 'characters') + ' that Naive would compare again.' : 'No prefix of this pattern repeats as a suffix, so KMP never reuses a partial match.'}`;
 }
 
 function renderHash() {
   const pat = document.getElementById('rk-pat').value.toUpperCase().replace(/[^ATCG]/g, '');
   const cv = { A: 1, T: 2, C: 3, G: 4 }; let h = 0;
   const steps = [...pat].map((c, i) => { h = (4 * h + (cv[c] || 0)) % 1000000007; return `Step ${i + 1}: char='${c}' val=${cv[c] || 0} → hash=${h}`; });
-  document.getElementById('rk-out').textContent = steps.join('\n') || 'Type a pattern above…';
+  document.getElementById('rk-out').textContent = steps.join('\n') || 'Type a pattern above.';
 }
 
 function setPreset(size) {
@@ -400,8 +414,12 @@ function setPreset(size) {
 }
 
 function showToast(msg) {
-  const t = document.getElementById('toast'); t.textContent = '⚠ ' + msg;
+  const t = document.getElementById('toast'); t.textContent = msg;
   t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3000);
 }
 
+const escHtml = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+
 renderLPS(); renderHash();
+goTab(location.hash.slice(1) || 'matcher');
+if (!location.hash || location.hash === '#matcher') doMatch();   // open on a worked example

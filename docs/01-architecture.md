@@ -32,9 +32,9 @@ as BWA and Bowtie, built to be measured and verified:
 ├── api/                      Spring Boot: v3 genome search (GenomeRegistry, JobService,
 │                             SearchController, request limits) and the v2 endpoints
 ├── frontend/                 Plain HTML/JS, no build step; served by nginx or bundled into the API
-│                             index.html + search.js (v3 search, igv.js) and benchmarks.html
-│                             styled by v3.css; learn.html + script.js + style.css (Learn mode,
-│                             the v2 look); site.js (API status, shared)
+│                             index.html + search.js (v3 search, igv.js), benchmarks.html and
+│                             learn.html + script.js (Learn mode); v3.css for all three, learn.css
+│                             for Learn mode's widgets; site.js (API status, shared)
 ├── data/                     genomes.yaml (accessions + sha256), guides/ (validation guides)
 ├── scripts/                  fetch-genomes.sh, plots.py
 ├── results/                  JMH and stats JSON, plots, Cas-OFFinder comparison outputs

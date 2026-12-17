@@ -3,302 +3,281 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
-    <meta name="description" content="GenomeScan — Advanced DNA sequence pattern matching with 6 algorithms, interactive visualization, and bioinformatics tools.">
+    <meta name="description" content="GenomeScan Learn mode: run, compare and step through six classic string-matching algorithms on DNA.">
     <title>GenomeScan — Learn mode</title>
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500;700&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;700&family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="v3.css">
+    <link rel="stylesheet" href="learn.css">
 </head>
 <body>
-<div class="wrap">
+<div class="page">
 
-    <header>
-        <div class="logo-block">
-            <div class="logo-helix">🧬</div>
-            <div class="logo-text">
-                <h1>GenomeScan</h1>
-                <p>Learn mode · 6 online algorithms, step by step</p>
-            </div>
-        </div>
-        <div class="header-right">
-            <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
-                <span id="theme-icon">🌙</span>
-            </button>
-            <div class="api-status">
-                <div class="sdot" id="sdot"></div>
-                <span id="stxt">Checking API...</span>
-            </div>
-        </div>
+    <header class="bar">
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><span class="a">A</span><span class="c">C</span><span class="g">G</span><span class="t">T</span></span>GenomeScan</a>
+        <nav aria-label="Pages">
+            <a href="/">Search</a>
+            <a href="learn.html" aria-current="page">Learn mode</a>
+            <a href="benchmarks.html">Benchmarks</a>
+        </nav>
+        <span class="api" id="stxt" role="status">Checking the API…</span>
     </header>
 
-    <nav class="nav site-nav">
-        <a class="nav-btn" href="/">🔍 Genome search</a>
-        <a class="nav-btn active" href="learn.html">🎓 Learn mode</a>
-        <a class="nav-btn" href="benchmarks.html">📈 Benchmarks</a>
-    </nav>
+    <main>
+        <h1>Six ways to find a pattern by reading the text</h1>
+        <p class="lede">Before the FM-index, GenomeScan v2 searched by scanning: every algorithm here reads the
+            sequence from start to end. Run them on short sequences, step through one comparison at a time,
+            and see what each one saves. It works without the API too, using the same algorithms in the browser.</p>
 
-    <nav class="nav" id="main-nav">
-        <button class="nav-btn active" onclick="goTab('matcher')">🔬 Matcher</button>
-        <button class="nav-btn" onclick="goTab('benchmark')">📊 Benchmark</button>
-        <button class="nav-btn" onclick="goTab('visualize')">🎬 Visualize</button>
-        <button class="nav-btn" onclick="goTab('utils')">🧬 DNA Utils</button>
-        <button class="nav-btn" onclick="goTab('upload')">📁 FASTA Upload</button>
-        <button class="nav-btn" onclick="goTab('history')">🕐 History</button>
-        <button class="nav-btn" onclick="goTab('lps')">⚡ KMP / LPS</button>
-        <button class="nav-btn" onclick="goTab('flow')">🗺 Flow</button>
-        <button class="nav-btn" onclick="goTab('info')">📚 Algorithms</button>
-    </nav>
-
-    <!-- MATCHER -->
-    <section id="t-matcher">
-        <div class="cols">
-            <div class="card">
-                <div class="chead">01 · Input</div>
-                <div class="field"><label>Genome Sequence</label>
-                    <textarea id="m-text">ATGCATGCTTACGATCGATCGATCGTAGCTAGCATGCATGCTTACGATGCATCGATCGGCTAGCATGCATTTACGATCGATCGTAGCTAGCATGCATGCTTACGATCGATCGATCGTAGCTAGCATGCATGCTTACGATCGATCG</textarea>
-                </div>
-                <div class="field"><label>Pattern to Search</label>
-                    <input type="text" id="m-pattern" value="ATGCAT">
-                </div>
-            </div>
-            <div class="card">
-                <div class="chead">02 · Algorithm</div>
-                <div class="algo-grid">
-                    <div class="apill on" onclick="pickAlgo(this,'naive')"><span class="pname">Naive</span><span class="pcx">O(n·m)</span></div>
-                    <div class="apill" onclick="pickAlgo(this,'KMP')"><span class="pname">KMP</span><span class="pcx">O(n+m)</span></div>
-                    <div class="apill" onclick="pickAlgo(this,'RABIN-KARP')"><span class="pname">Rabin-Karp</span><span class="pcx">O(n+m) avg</span></div>
-                    <div class="apill" onclick="pickAlgo(this,'BOYER-MOORE')"><span class="pname">Boyer-Moore</span><span class="pcx">O(n/m) best</span></div>
-                    <div class="apill" onclick="pickAlgo(this,'Z-ALGORITHM')"><span class="pname">Z-Algorithm</span><span class="pcx">O(n+m)</span></div>
-                    <div class="apill" onclick="pickAlgo(this,'AHO-CORASICK')"><span class="pname">Aho-Corasick</span><span class="pcx">O(n+m+z)</span></div>
-                    <div class="apill all-btn" onclick="pickAlgo(this,'ALL')" style="grid-column:span 3"><span class="pname">▶ Run All 6</span><span class="pcx">Compare</span></div>
-                </div>
-                <button class="btn-run" id="btn-match" onclick="doMatch()">SEARCH PATTERN →</button>
-            </div>
+        <div class="tabs" role="tablist" aria-label="Learn mode">
+            <button role="tab" class="tab" data-tab="matcher" aria-selected="true" aria-controls="t-matcher">Matcher</button>
+            <button role="tab" class="tab" data-tab="visualize" aria-selected="false" aria-controls="t-visualize">Step through</button>
+            <button role="tab" class="tab" data-tab="lps" aria-selected="false" aria-controls="t-lps">KMP and Rabin-Karp</button>
+            <button role="tab" class="tab" data-tab="benchmark" aria-selected="false" aria-controls="t-benchmark">Compare all six</button>
+            <button role="tab" class="tab" data-tab="info" aria-selected="false" aria-controls="t-info">Algorithm notes</button>
+            <button role="tab" class="tab" data-tab="utils" aria-selected="false" aria-controls="t-utils">DNA tools</button>
+            <button role="tab" class="tab" data-tab="upload" aria-selected="false" aria-controls="t-upload">FASTA upload</button>
+            <button role="tab" class="tab" data-tab="history" aria-selected="false" aria-controls="t-history">History</button>
+            <button role="tab" class="tab" data-tab="flow" aria-selected="false" aria-controls="t-flow">Request flow</button>
         </div>
-        <div id="m-results" class="hidden">
-            <div class="stats-strip" id="m-stats"></div>
+
+        <!-- MATCHER -->
+        <section id="t-matcher" role="tabpanel" aria-label="Matcher">
             <div class="cols">
-                <div class="card"><div class="chead">Results</div><div id="m-rrows"></div></div>
-                <div class="card">
-                    <div class="chead">Match Positions</div>
-                    <div class="pos-strip" id="m-pos"></div>
-                    <div style="margin-top:14px">
-                        <div style="font-size:10px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px;font-family:var(--mono)">Sequence Preview (first 100bp)</div>
+                <div class="panel">
+                    <h2>Input</h2>
+                    <label class="lbl" for="m-text">Sequence</label>
+                    <textarea id="m-text" class="tall" spellcheck="false">ATGCATGCTTACGATCGATCGATCGTAGCTAGCATGCATGCTTACGATGCATCGATCGGCTAGCATGCATTTACGATCGATCGTAGCTAGCATGCATGCTTACGATCGATCGATCGTAGCTAGCATGCATGCTTACGATCGATCG</textarea>
+                    <label class="lbl" for="m-pattern">Pattern</label>
+                    <input type="text" class="seq" id="m-pattern" value="ATGCAT" spellcheck="false">
+                </div>
+                <div class="panel">
+                    <h2>Algorithm</h2>
+                    <div class="algo-grid" role="group" aria-label="Algorithm">
+                        <button type="button" class="apill on" aria-pressed="true" onclick="pickAlgo(this,'naive')"><span class="pname">Naive</span><span class="pcx">O(n·m)</span></button>
+                        <button type="button" class="apill" aria-pressed="false" onclick="pickAlgo(this,'KMP')"><span class="pname">KMP</span><span class="pcx">O(n+m)</span></button>
+                        <button type="button" class="apill" aria-pressed="false" onclick="pickAlgo(this,'RABIN-KARP')"><span class="pname">Rabin-Karp</span><span class="pcx">O(n+m) average</span></button>
+                        <button type="button" class="apill" aria-pressed="false" onclick="pickAlgo(this,'BOYER-MOORE')"><span class="pname">Boyer-Moore</span><span class="pcx">O(n/m) best</span></button>
+                        <button type="button" class="apill" aria-pressed="false" onclick="pickAlgo(this,'Z-ALGORITHM')"><span class="pname">Z-algorithm</span><span class="pcx">O(n+m)</span></button>
+                        <button type="button" class="apill" aria-pressed="false" onclick="pickAlgo(this,'AHO-CORASICK')"><span class="pname">Aho-Corasick</span><span class="pcx">O(n+m+z)</span></button>
+                        <button type="button" class="apill all-btn" aria-pressed="false" onclick="pickAlgo(this,'ALL')"><span class="pname">All six</span><span class="pcx">Compare comparisons</span></button>
+                    </div>
+                    <button class="btn" id="btn-match" onclick="doMatch()">Find matches</button>
+                </div>
+            </div>
+            <div id="m-results" class="hidden">
+                <div class="stats-strip" id="m-stats"></div>
+                <div class="cols">
+                    <div class="panel"><h2>Comparisons</h2><div id="m-rrows"></div></div>
+                    <div class="panel">
+                        <h2>Where it matched</h2>
+                        <div class="pos-strip" id="m-pos"></div>
+                        <p class="small" style="margin:16px 0 6px">The first 100 bases, matches highlighted</p>
                         <div class="strand-wrap" id="m-strand"></div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- BENCHMARK -->
-    <section id="t-benchmark" class="hidden">
-        <div class="card">
-            <div class="chead">Performance Benchmark — All 6 Algorithms</div>
-            <p class="note">One live run on this text, for intuition only. Measured results (JMH, real genomes) are on the <a href="benchmarks.html">Benchmarks</a> page.</p>
+        <!-- VISUALIZE -->
+        <section id="t-visualize" class="hidden" role="tabpanel" aria-label="Step through">
+            <div class="panel">
+                <h2>Step through a search, one comparison at a time</h2>
+                <div class="cols">
+                    <div><label class="lbl" for="v-text">Text</label><input type="text" class="seq" id="v-text" value="ATGCATGCTTACG" spellcheck="false"></div>
+                    <div><label class="lbl" for="v-pattern">Pattern</label><input type="text" class="seq" id="v-pattern" value="ATGC" spellcheck="false"></div>
+                </div>
+                <div class="vis-controls">
+                    <div class="seg-btns" role="group" aria-label="Algorithm">
+                        <button class="opbtn on" id="vis-naive" onclick="pickVis(this,'naive')">Naive</button>
+                        <button class="opbtn" id="vis-kmp" onclick="pickVis(this,'kmp')">KMP</button>
+                    </div>
+                    <button class="btn" id="vis-play" onclick="visPlay()">Play</button>
+                    <button class="btn-quiet" id="vis-step" onclick="visStep()">Step</button>
+                    <button class="btn-quiet" id="vis-reset" onclick="visReset()">Reset</button>
+                    <label class="speed-control small">Speed <input type="range" id="vis-speed" min="50" max="1000" value="400"></label>
+                </div>
+            </div>
+            <div class="panel">
+                <div id="vis-display" class="vis-display">
+                    <div class="vis-info" id="vis-info" aria-live="polite">Press Play or Step to begin</div>
+                    <div class="vis-text-row" id="vis-text-row"></div>
+                    <div class="vis-pat-row" id="vis-pat-row"></div>
+                    <div class="vis-log" id="vis-log"></div>
+                </div>
+                <div class="vis-stats" id="vis-stats">
+                    <span>Comparisons <b id="vis-cmp">0</b></span>
+                    <span>Matches <b id="vis-matches">0</b></span>
+                    <span>Steps <b id="vis-stepnum">0</b></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- KMP/LPS -->
+        <section id="t-lps" class="hidden" role="tabpanel" aria-label="KMP and Rabin-Karp">
             <div class="cols">
-                <div class="field"><label>Genome</label><textarea id="b-text" style="height:70px">ATGCATGCTTACGATCGATCGATCGTAGCTAGCATGCATGCTTACGATGCATCGATCGGCTAGCATGCATTTACGATCGATCGTAGCTAGCATGCATGCTTACGATCGATCG</textarea></div>
-                <div class="field"><label>Pattern</label><input type="text" id="b-pattern" value="ATGCAT">
-                    <div style="margin-top:10px"><label style="font-size:10px;color:var(--muted);letter-spacing:1px;display:block;margin-bottom:5px;font-family:var(--mono)">Presets</label>
-                        <div style="display:flex;gap:6px;flex-wrap:wrap">
-                            <button onclick="setPreset('short')" class="opbtn">Short 50bp</button>
-                            <button onclick="setPreset('medium')" class="opbtn">Medium 500bp</button>
-                            <button onclick="setPreset('long')" class="opbtn">Long 2000bp</button>
-                            <button onclick="setPreset('huge')" class="opbtn">Huge 10000bp</button>
+                <div class="panel">
+                    <h2>KMP: the failure function (LPS array)</h2>
+                    <label class="lbl" for="lps-pat">Pattern</label>
+                    <input type="text" class="seq" id="lps-pat" value="ATGCAT" oninput="renderLPS()" spellcheck="false">
+                    <p class="small">The <b>LPS</b> array (longest proper prefix that is also a suffix) lets KMP skip
+                        comparisons it has already made. On a mismatch at <code>i</code>, it jumps to <code>lps[i-1]</code>.</p>
+                    <div class="lps-row" id="lps-vis"></div>
+                    <p class="small" id="lps-desc"></p>
+                </div>
+                <div class="panel">
+                    <h2>Rabin-Karp: the rolling hash</h2>
+                    <p class="small">A polynomial hash over the DNA alphabet (base 4):
+                        <code>H = Σ (4^i × val(c)) mod 10⁹+7</code>, where A=1, T=2, C=3, G=4.</p>
+                    <label class="lbl" for="rk-pat">Pattern to hash</label>
+                    <input type="text" class="seq" id="rk-pat" value="ATG" oninput="renderHash()" spellcheck="false">
+                    <div class="util-out" id="rk-out"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BENCHMARK -->
+        <section id="t-benchmark" class="hidden" role="tabpanel" aria-label="Compare all six">
+            <div class="panel">
+                <h2>Compare all six on one input</h2>
+                <p class="small">One live run on this text, counting character comparisons, for intuition only.
+                    Measured timings on real genomes are on the <a href="benchmarks.html">Benchmarks</a> page.</p>
+                <div class="cols">
+                    <div><label class="lbl" for="b-text">Sequence</label><textarea id="b-text" spellcheck="false">ATGCATGCTTACGATCGATCGATCGTAGCTAGCATGCATGCTTACGATGCATCGATCGGCTAGCATGCATTTACGATCGATCGTAGCTAGCATGCATGCTTACGATCGATCG</textarea></div>
+                    <div>
+                        <label class="lbl" for="b-pattern">Pattern</label><input type="text" class="seq" id="b-pattern" value="ATGCAT" spellcheck="false">
+                        <p class="lbl" style="margin-top:14px">Random sequence of</p>
+                        <div class="seg-btns" role="group" aria-label="Random sequence length">
+                            <button onclick="setPreset('short')" class="opbtn">50 bp</button>
+                            <button onclick="setPreset('medium')" class="opbtn">500 bp</button>
+                            <button onclick="setPreset('long')" class="opbtn">2,000 bp</button>
+                            <button onclick="setPreset('huge')" class="opbtn">10,000 bp</button>
                         </div>
                     </div>
                 </div>
+                <button class="btn" id="btn-bench" onclick="doBenchmark()">Run all six</button>
             </div>
-            <button class="btn-run" id="btn-bench" onclick="doBenchmark()">RUN BENCHMARK →</button>
-        </div>
-        <div class="card hidden" id="bench-out">
-            <div class="chead">Comparison</div>
-            <div id="bench-rows"></div>
-            <div style="margin-top:20px">
-                <canvas id="bench-chart" height="260"></canvas>
+            <div class="panel hidden" id="bench-out">
+                <h2>Comparisons by algorithm</h2>
+                <div id="bench-rows"></div>
+                <div class="chart"><canvas id="bench-chart"></canvas></div>
             </div>
-        </div>
-        <div class="card hidden" id="scale-card">
-            <div class="chead">Scaling Analysis</div>
-            <p style="font-size:11px;color:var(--muted);margin-bottom:14px;font-family:var(--mono)">
-                Auto-benchmarks at 100, 500, 1000, 2500, 5000bp to show how algorithms scale.
-            </p>
-            <button class="btn-run" id="btn-scale" onclick="doScaleTest()" style="background:linear-gradient(135deg,var(--purple),var(--blue))">RUN SCALING TEST →</button>
-            <canvas id="scale-chart" height="300" style="margin-top:16px"></canvas>
-        </div>
-    </section>
+            <div class="panel hidden" id="scale-card">
+                <h2>How comparisons grow with length</h2>
+                <p class="small">Runs each algorithm in the browser on random sequences of 100, 500, 1,000, 2,500 and 5,000 bp.</p>
+                <button class="btn" id="btn-scale" onclick="doScaleTest()">Run the scaling test</button>
+                <div class="chart hidden"><canvas id="scale-chart"></canvas></div>
+            </div>
+        </section>
 
-    <!-- VISUALIZE -->
-    <section id="t-visualize" class="hidden">
-        <div class="card">
-            <div class="chead">Step-by-Step Algorithm Visualization</div>
+        <!-- INFO -->
+        <section id="t-info" class="hidden" role="tabpanel" aria-label="Algorithm notes">
+            <div class="igrid">
+                <div class="iblock"><h3>Naive search</h3><div class="ikv"><span>Time, worst</span><span class="cxbadge cxr">O(n·m)</span></div><div class="ikv"><span>Time, best</span><span>O(n)</span></div><div class="ikv"><span>Space</span><span>O(1)</span></div><div class="ikv"><span>Preprocessing</span><span>None</span></div><p class="idesc">Slides the pattern one position at a time. On a mismatch, restarts from scratch. Worst case on repetitive patterns like "AAAB" in "AAAA…".</p></div>
+                <div class="iblock"><h3>KMP (Knuth-Morris-Pratt)</h3><div class="ikv"><span>Time</span><span class="cxbadge cxg">O(n+m)</span></div><div class="ikv"><span>Space</span><span>O(m), the LPS array</span></div><div class="ikv"><span>Preprocessing</span><span>Build LPS in O(m)</span></div><div class="ikv"><span>Best for</span><span>Repetitive patterns, streaming</span></div><p class="idesc">Preprocesses the pattern into the LPS array. On a mismatch at j, jumps to lps[j-1] instead of restarting. Never moves the text pointer backwards, which suits streaming genomic data.</p></div>
+                <div class="iblock"><h3>Rabin-Karp</h3><div class="ikv"><span>Time, average</span><span class="cxbadge cxg">O(n+m)</span></div><div class="ikv"><span>Time, worst</span><span class="cxbadge cxr">O(n·m)</span></div><div class="ikv"><span>Space</span><span>O(1)</span></div><div class="ikv"><span>Best for</span><span>Multiple pattern search</span></div><p class="idesc">Rolling polynomial hash. Compares hash values first and verifies on a match. Hash collisions cause the worst case. Best when searching many patterns at once.</p></div>
+                <div class="iblock"><h3>Boyer-Moore</h3><div class="ikv"><span>Time, best</span><span class="cxbadge cxg">O(n/m)</span></div><div class="ikv"><span>Time, average</span><span class="cxbadge cxg">O(n)</span></div><div class="ikv"><span>Space</span><span>O(σ+m)</span></div><div class="ikv"><span>Best for</span><span>Long patterns, large text</span></div><p class="idesc">Scans the pattern right to left. Bad-character rule: if a character is not in the pattern, skip m positions. Often the fastest algorithm in practice for genomic search.</p></div>
+                <div class="iblock"><h3>Z-algorithm</h3><div class="ikv"><span>Time</span><span class="cxbadge cxg">O(n+m)</span></div><div class="ikv"><span>Space</span><span>O(n+m)</span></div><div class="ikv"><span>Structure</span><span>Z-array of pattern + text</span></div><div class="ikv"><span>Style</span><span>Elegant, linear</span></div><p class="idesc">Concatenates pattern + "$" + text and builds the Z-array, where Z[i] is the longest match with the prefix. Positions where Z[i] = m are matches. Clean and cache-friendly.</p></div>
+                <div class="iblock"><h3>Aho-Corasick</h3><div class="ikv"><span>Time</span><span class="cxbadge cxg">O(n+m+z)</span></div><div class="ikv"><span>Space</span><span>O(m×σ), a trie</span></div><div class="ikv"><span>Structure</span><span>Trie with failure links</span></div><div class="ikv"><span>Best for</span><span>Multi-pattern search</span></div><p class="idesc">Builds a trie automaton with failure links (KMP generalized to a trie). Searches for many patterns in a single pass. Used in gene motif discovery and intrusion detection systems.</p></div>
+            </div>
+        </section>
+
+        <!-- UTILS -->
+        <section id="t-utils" class="hidden" role="tabpanel" aria-label="DNA tools">
+            <div class="panel">
+                <h2>DNA tools</h2>
+                <div class="cols">
+                    <div><label class="lbl" for="u-seq">Sequence 1</label><input type="text" class="seq" id="u-seq" value="ATGTTCCCGGAATGA" spellcheck="false"></div>
+                    <div><label class="lbl" for="u-seq2">Sequence 2, for distances and mutations</label><input type="text" class="seq" id="u-seq2" value="ATGTTGCCGGAATGA" spellcheck="false"></div>
+                </div>
+                <div class="seg-btns optabs" role="group" aria-label="Operation">
+                    <button class="opbtn on" onclick="doUtil(this,'complement')">Complement</button>
+                    <button class="opbtn" onclick="doUtil(this,'revcomp')">Reverse complement</button>
+                    <button class="opbtn" onclick="doUtil(this,'gc')">GC content</button>
+                    <button class="opbtn" onclick="doUtil(this,'translate')">Translate</button>
+                    <button class="opbtn" onclick="doUtil(this,'hamming')">Hamming distance</button>
+                    <button class="opbtn" onclick="doUtil(this,'edit')">Edit distance</button>
+                    <button class="opbtn" onclick="doUtil(this,'kmer')">3-mer counts</button>
+                    <button class="opbtn" onclick="doUtil(this,'mutate')">Find mutations</button>
+                </div>
+                <div class="util-out" id="u-out" aria-live="polite">Choose an operation above.</div>
+            </div>
+        </section>
+
+        <!-- FASTA UPLOAD -->
+        <section id="t-upload" class="hidden" role="tabpanel" aria-label="FASTA upload">
+            <div class="panel">
+                <h2>Load a FASTA file</h2>
+                <div class="drop-zone" id="drop-zone" role="button" tabindex="0" aria-label="Choose a FASTA file">
+                    <div class="drop-text">Drop a FASTA file here, or click to choose one</div>
+                    <div class="drop-sub small">.fasta, .fa, .fna or .txt</div>
+                    <input type="file" id="fasta-input" accept=".fasta,.fa,.fna,.txt" hidden>
+                </div>
+                <div id="fasta-result" class="hidden">
+                    <h2 style="margin-top:24px">Sequences in the file</h2>
+                    <div id="fasta-sequences"></div>
+                    <button class="btn" onclick="useFastaInMatcher()">Use the first one in the matcher</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- HISTORY -->
+        <section id="t-history" class="hidden" role="tabpanel" aria-label="History">
+            <div class="panel">
+                <div class="panel-head"><h2>Search history</h2><button class="btn-quiet" onclick="clearHistory()">Clear history</button></div>
+                <div id="history-list" class="small">Loading…</div>
+            </div>
+        </section>
+
+        <!-- FLOW -->
+        <section id="t-flow" class="hidden" role="tabpanel" aria-label="Request flow">
             <div class="cols">
-                <div class="field"><label>Text</label><input type="text" id="v-text" value="ATGCATGCTTACG" style="font-family:var(--mono)"></div>
-                <div class="field"><label>Pattern</label><input type="text" id="v-pattern" value="ATGC" style="font-family:var(--mono)"></div>
-            </div>
-            <div style="margin-bottom:14px">
-                <label style="font-size:10px;color:var(--muted);letter-spacing:1px;display:block;margin-bottom:5px;font-family:var(--mono)">Algorithm</label>
-                <div style="display:flex;gap:6px;flex-wrap:wrap">
-                    <button class="opbtn on" id="vis-naive" onclick="pickVis(this,'naive')">Naive</button>
-                    <button class="opbtn" id="vis-kmp" onclick="pickVis(this,'kmp')">KMP</button>
+                <div class="panel">
+                    <h2>What happens when you press Find matches</h2>
+                    <ol class="flow">
+                        <li><b>Browser</b><span>You enter a sequence and a pattern</span></li>
+                        <li><b>JavaScript: fetch()</b><span>POST /api/match with a JSON body</span></li>
+                        <li><b>ApiController.java</b><span>@PostMapping("/match"), validated with @Valid</span></li>
+                        <li><b>MatcherService.java</b><span>Strategy pattern: picks the algorithm</span></li>
+                        <li><b>StringMatchingStrategy</b><span>KMP, Rabin-Karp, Boyer-Moore, Naive, Z or Aho-Corasick</span></li>
+                        <li><b>SearchHistoryRepository</b><span>Saves the search to the H2 database</span></li>
+                        <li><b>Browser renders</b><span>Counts, positions, bars and the sequence preview</span></li>
+                    </ol>
                 </div>
-            </div>
-            <div class="vis-controls">
-                <button class="btn-ctrl" id="vis-play" onclick="visPlay()">▶ Play</button>
-                <button class="btn-ctrl" id="vis-step" onclick="visStep()">⏩ Step</button>
-                <button class="btn-ctrl" id="vis-reset" onclick="visReset()">⟳ Reset</button>
-                <div class="speed-control">
-                    <label style="font-size:10px;color:var(--muted);font-family:var(--mono)">Speed</label>
-                    <input type="range" id="vis-speed" min="50" max="1000" value="400" style="width:120px">
-                </div>
-            </div>
-        </div>
-        <div class="card">
-            <div class="chead">Visualization</div>
-            <div id="vis-display" class="vis-display">
-                <div class="vis-info" id="vis-info">Press Play or Step to begin</div>
-                <div class="vis-text-row" id="vis-text-row"></div>
-                <div class="vis-pat-row" id="vis-pat-row"></div>
-                <div class="vis-log" id="vis-log"></div>
-            </div>
-            <div class="vis-stats" id="vis-stats">
-                <span>Comparisons: <b id="vis-cmp">0</b></span>
-                <span>Matches: <b id="vis-matches">0</b></span>
-                <span>Step: <b id="vis-stepnum">0</b></span>
-            </div>
-        </div>
-    </section>
-
-    <!-- UTILS -->
-    <section id="t-utils" class="hidden">
-        <div class="card">
-            <div class="chead">Bioinformatics Utilities</div>
-            <div class="cols">
-                <div class="field"><label>Sequence 1</label><input type="text" id="u-seq" value="ATGTTCCCGGAATGA" style="font-family:var(--mono)"></div>
-                <div class="field"><label>Sequence 2 (distance ops)</label><input type="text" id="u-seq2" value="ATGTTGCCGGAATGA" style="font-family:var(--mono)"></div>
-            </div>
-            <div class="optabs">
-                <button class="opbtn on" onclick="doUtil(this,'complement')">Complement</button>
-                <button class="opbtn" onclick="doUtil(this,'revcomp')">Rev Complement</button>
-                <button class="opbtn" onclick="doUtil(this,'gc')">GC Content</button>
-                <button class="opbtn" onclick="doUtil(this,'translate')">Translate</button>
-                <button class="opbtn" onclick="doUtil(this,'hamming')">Hamming Dist</button>
-                <button class="opbtn" onclick="doUtil(this,'edit')">Edit Distance</button>
-                <button class="opbtn" onclick="doUtil(this,'kmer')">k-mer Freq</button>
-                <button class="opbtn" onclick="doUtil(this,'mutate')">Mutation Detect</button>
-            </div>
-            <div class="util-out" id="u-out">Select an operation above…</div>
-        </div>
-    </section>
-
-    <!-- FASTA UPLOAD -->
-    <section id="t-upload" class="hidden">
-        <div class="card">
-            <div class="chead">FASTA File Upload</div>
-            <div class="drop-zone" id="drop-zone">
-                <div class="drop-icon">📂</div>
-                <div class="drop-text">Drag & drop a FASTA file here</div>
-                <div class="drop-sub">or click to browse · Supports .fasta, .fa, .fna, .txt</div>
-                <input type="file" id="fasta-input" accept=".fasta,.fa,.fna,.txt" style="display:none">
-            </div>
-            <div id="fasta-result" class="hidden" style="margin-top:16px">
-                <div class="chead">Parsed Sequences</div>
-                <div id="fasta-sequences"></div>
-                <button class="btn-run" style="margin-top:12px" onclick="useFastaInMatcher()">USE IN MATCHER →</button>
-            </div>
-        </div>
-    </section>
-
-    <!-- HISTORY -->
-    <section id="t-history" class="hidden">
-        <div class="card">
-            <div class="chead" style="justify-content:space-between">
-                <span>Search History</span>
-                <button class="opbtn" onclick="clearHistory()" style="margin-left:auto">🗑 Clear All</button>
-            </div>
-            <div id="history-list" style="font-family:var(--mono);font-size:12px;color:var(--muted)">Loading...</div>
-        </div>
-    </section>
-
-    <!-- KMP/LPS -->
-    <section id="t-lps" class="hidden">
-        <div class="cols">
-            <div class="card">
-                <div class="chead">KMP · Failure Function (LPS Array)</div>
-                <div class="field"><label>Pattern</label><input type="text" id="lps-pat" value="ATGCAT" oninput="renderLPS()" style="font-family:var(--mono)"></div>
-                <div style="font-size:11px;color:var(--muted);line-height:1.8;margin-bottom:14px">The <b style="color:var(--teal)">LPS</b> (Longest Proper Prefix = Suffix) array enables KMP to skip redundant comparisons. On mismatch at <code style="color:var(--amber)">i</code>, jump to <code style="color:var(--amber)">lps[i-1]</code>.</div>
-                <div class="lps-row" id="lps-vis"></div>
-                <div style="margin-top:14px;font-size:11px;color:var(--muted);line-height:1.7" id="lps-desc"></div>
-            </div>
-            <div class="card">
-                <div class="chead">Rabin-Karp · Rolling Hash</div>
-                <div style="font-size:11px;color:var(--muted);line-height:1.8;margin-bottom:14px">Polynomial hash with DNA alphabet (BASE=4):<br><code style="color:var(--teal)">H = Σ (4^i × val(c)) mod 10⁹+7</code><br>where A=1, T=2, C=3, G=4</div>
-                <div class="field"><label>Compute hash of pattern</label><input type="text" id="rk-pat" value="ATG" oninput="renderHash()" style="font-family:var(--mono)"></div>
-                <div class="util-out" id="rk-out" style="min-height:50px"></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- FLOW -->
-    <section id="t-flow" class="hidden">
-        <div class="cols">
-            <div class="card">
-                <div class="chead">Request Flow</div>
-                <div class="flow">
-                    <div class="fbox"><div class="flbl">User (Browser)</div><div class="fsub">Types sequence + pattern</div></div>
-                    <div class="farr">↓</div>
-                    <div class="flyr">JavaScript</div>
-                    <div class="fbox"><div class="flbl">runSearch() / fetch()</div><div class="fsub">POST /api/match → JSON body</div></div>
-                    <div class="farr">↓ HTTP Request</div>
-                    <div class="flyr">Spring Boot · Port 8080</div>
-                    <div class="fbox"><div class="flbl">ApiController.java</div><div class="fsub">@PostMapping("/match") · @Valid DTO</div></div>
-                    <div class="farr">↓</div>
-                    <div class="fbox"><div class="flbl">MatcherService.java</div><div class="fsub">Strategy Pattern · algorithm dispatch</div></div>
-                    <div class="farr">↓</div>
-                    <div class="fbox"><div class="flbl">StringMatchingStrategy</div><div class="fsub">KMP / RK / BM / Naive / Z / Aho-Corasick</div></div>
-                    <div class="farr">↓</div>
-                    <div class="fbox"><div class="flbl">SearchHistoryRepository</div><div class="fsub">Save to H2 database</div></div>
-                    <div class="farr">↓ JSON Response</div>
-                    <div class="fbox"><div class="flbl">Frontend renders</div><div class="fsub">Cards · charts · strand viewer</div></div>
-                </div>
-            </div>
-            <div>
-                <div class="card">
-                    <div class="chead">API Endpoints</div>
-                    <div style="display:flex;flex-direction:column;gap:10px">
-                        <div class="iblock"><h3>POST /api/match</h3><div class="ikv"><span>Request</span><span style="font-family:var(--mono);font-size:10px;color:var(--teal)">MatchRequest {text, pattern, algo}</span></div><div class="ikv"><span>Response</span><span style="font-family:var(--mono);font-size:10px;color:var(--teal)">{matches, positions, results[]}</span></div><div class="idesc">Validated with @Valid — supports 6 algorithms + ALL</div></div>
-                        <div class="iblock"><h3>POST /api/benchmark</h3><div class="ikv"><span>Request</span><span style="font-family:var(--mono);font-size:10px;color:var(--teal)">BenchmarkRequest {text, pattern}</span></div><div class="ikv"><span>Response</span><span style="font-family:var(--mono);font-size:10px;color:var(--teal)">{results[6]}</span></div><div class="idesc">Runs all 6 algorithms, returns comparison counts and timing</div></div>
-                        <div class="iblock"><h3>POST /api/upload/fasta</h3><div class="ikv"><span>Request</span><span style="font-family:var(--mono);font-size:10px;color:var(--teal)">MultipartFile</span></div><div class="idesc">Parses FASTA format files for genome sequences</div></div>
-                        <div class="iblock"><h3>GET /api/history</h3><div class="idesc">Returns recent search history from H2 database</div></div>
-                        <div class="iblock"><h3>GET /api/health</h3><div class="idesc">Returns {status:"UP"} — UI uses this for the green dot</div></div>
+                <div>
+                    <div class="panel">
+                        <h2>Endpoints</h2>
+                        <dl class="endpoints">
+                            <dt>POST /api/match</dt><dd><code>{text, pattern, algo}</code> → <code>{matches, positions, results[]}</code>. Validated with @Valid; six algorithms or ALL.</dd>
+                            <dt>POST /api/benchmark</dt><dd><code>{text, pattern}</code> → <code>{results[6]}</code>: comparison counts and timings for all six.</dd>
+                            <dt>POST /api/upload/fasta</dt><dd>A multipart file, parsed into its sequences.</dd>
+                            <dt>GET /api/history</dt><dd>Recent searches from the H2 database.</dd>
+                            <dt>GET /api/health</dt><dd><code>{status: "UP"}</code>; the page uses it for the API status.</dd>
+                        </dl>
                     </div>
-                </div>
-                <div class="card" style="margin-top:10px">
-                    <div class="chead">Design Patterns</div>
-                    <div class="cols3">
-                        <div class="iblock" style="border-color:rgba(0,229,195,.2)"><h3 style="color:var(--teal)">Strategy Pattern</h3><div class="idesc">Each algorithm implements StringMatchingStrategy. Auto-injected by Spring.</div></div>
-                        <div class="iblock" style="border-color:rgba(167,139,250,.2)"><h3 style="color:var(--purple)">MVC + Service</h3><div class="idesc">Controller → Service → Algorithm layers. Clean separation of concerns.</div></div>
-                        <div class="iblock" style="border-color:rgba(251,191,36,.2)"><h3 style="color:var(--amber)">Repository Pattern</h3><div class="idesc">Spring Data JPA for SearchHistory. Auto-generated SQL from method names.</div></div>
+                    <div class="panel">
+                        <h2>Design patterns</h2>
+                        <dl class="endpoints">
+                            <dt>Strategy</dt><dd>Each algorithm implements StringMatchingStrategy and is injected by Spring.</dd>
+                            <dt>MVC with a service layer</dt><dd>Controller → service → algorithm, each with one job.</dd>
+                            <dt>Repository</dt><dd>Spring Data JPA stores the search history; queries come from method names.</dd>
+                        </dl>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <!-- INFO -->
-    <section id="t-info" class="hidden">
-        <div class="igrid">
-            <div class="iblock"><h3>Naive Search</h3><div class="ikv"><span>Time worst</span><span class="cxbadge cxr">O(n·m)</span></div><div class="ikv"><span>Time best</span><span>O(n)</span></div><div class="ikv"><span>Space</span><span>O(1)</span></div><div class="ikv"><span>Preprocessing</span><span>None</span></div><div class="idesc">Slides pattern one position at a time. On mismatch, restarts from scratch. Worst case on repetitive patterns like "AAAB" in "AAAA…".</div></div>
-            <div class="iblock"><h3>KMP (Knuth-Morris-Pratt)</h3><div class="ikv"><span>Time</span><span class="cxbadge cxg">O(n+m)</span></div><div class="ikv"><span>Space</span><span>O(m) — LPS array</span></div><div class="ikv"><span>Preprocessing</span><span>Build LPS in O(m)</span></div><div class="ikv"><span>Best for</span><span>Repetitive patterns, streaming</span></div><div class="idesc">Pre-processes pattern to build LPS array. On mismatch at j, jumps to lps[j-1] instead of restarting. Never moves text pointer backwards — ideal for streaming genomic data.</div></div>
-            <div class="iblock"><h3>Rabin-Karp</h3><div class="ikv"><span>Time avg</span><span class="cxbadge cxg">O(n+m)</span></div><div class="ikv"><span>Time worst</span><span class="cxbadge cxr">O(n·m)</span></div><div class="ikv"><span>Space</span><span>O(1)</span></div><div class="ikv"><span>Best for</span><span>Multiple pattern search</span></div><div class="idesc">Rolling polynomial hash. Compares hash values first, verifies on match. Hash collisions cause worst case. Best when searching many patterns simultaneously.</div></div>
-            <div class="iblock"><h3>Boyer-Moore</h3><div class="ikv"><span>Time best</span><span class="cxbadge cxg">O(n/m)</span></div><div class="ikv"><span>Time avg</span><span class="cxbadge cxg">O(n)</span></div><div class="ikv"><span>Space</span><span>O(σ+m)</span></div><div class="ikv"><span>Best for</span><span>Long patterns, large text</span></div><div class="idesc">Scans pattern right-to-left. Bad-character heuristic: if char not in pattern, skip m positions. Often the fastest algorithm in practice for genomic search.</div></div>
-            <div class="iblock"><h3>Z-Algorithm</h3><div class="ikv"><span>Time</span><span class="cxbadge cxg">O(n+m)</span></div><div class="ikv"><span>Space</span><span>O(n+m)</span></div><div class="ikv"><span>Structure</span><span>Z-array of concat</span></div><div class="ikv"><span>Style</span><span>Elegant, linear</span></div><div class="idesc">Concatenates pattern+"$"+text, builds Z-array where Z[i] = longest match of prefix. Positions where Z[i]=m are matches. Clean and cache-friendly.</div></div>
-            <div class="iblock" style="border-color:rgba(0,229,195,.25)"><h3 style="color:var(--teal)">Aho-Corasick ★ NEW</h3><div class="ikv"><span>Time</span><span class="cxbadge cxg">O(n+m+z)</span></div><div class="ikv"><span>Space</span><span>O(m×σ) — trie</span></div><div class="ikv"><span>Structure</span><span>Trie + failure links</span></div><div class="ikv"><span>Best for</span><span>Multi-pattern search</span></div><div class="idesc">Builds a trie automaton with failure links (generalized KMP on a trie). Searches for multiple patterns in a single pass. Used in gene motif discovery and intrusion detection systems.</div></div>
-        </div>
-    </section>
+    <footer class="foot small">
+        <span>Learn mode is the v2 course project, kept as a teaching tool.</span>
+        <a href="https://github.com/Dhruv-Sharma29/DNA-Sequence-Matching-Tool/blob/main/docs/05-learn-mode.md">About Learn mode</a>
+        <a href="https://github.com/Dhruv-Sharma29/DNA-Sequence-Matching-Tool">Source on GitHub</a>
+    </footer>
 
 </div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="site.js"></script>
 <script src="script.js"></script>

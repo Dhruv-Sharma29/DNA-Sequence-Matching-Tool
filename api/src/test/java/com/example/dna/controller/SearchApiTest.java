@@ -171,8 +171,9 @@ class SearchApiTest {
 
     @Test
     void servesThePagesAndTheFastaForTheGenomeBrowser() throws Exception {
-        for (String page : new String[]{"/index.html", "/learn.html", "/benchmarks.html", "/search.js", "/results/stats.json"})
-            mvc.perform(get(page)).andExpect(status().isOk());
+        for (String page : new String[]{"/index.html", "/learn.html", "/learn.css", "/v3.css", "/benchmarks.html", "/search.js", "/results/stats.json"})
+            mvc.perform(get(page)).andExpect(status().isOk())
+                    .andExpect(header().string("Cache-Control", containsString("no-cache")));   // updates are never served stale
         // igv.js reads the reference in byte ranges
         mvc.perform(get("/genomes/chr1.fasta").header("Range", "bytes=6-15"))
                 .andExpect(status().isPartialContent())

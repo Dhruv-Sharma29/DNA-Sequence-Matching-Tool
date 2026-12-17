@@ -1,15 +1,16 @@
-// Shared by every page: API status dot and the light/dark theme toggle.
+// Shared by every page: API status and (Learn mode only) the light/dark theme toggle.
 const API = '/api';
 
 async function checkHealth() {
+  const txt = document.getElementById('stxt');
   try {
     const r = await fetch(API + '/health', { signal: AbortSignal.timeout(2000) });
-    if (r.ok) {
-      document.getElementById('sdot').className = 'sdot up';
-      document.getElementById('stxt').textContent = 'API Connected';
-    }
+    if (!r.ok) throw new Error();
+    document.getElementById('sdot')?.classList.add('up');   // Learn mode's dot
+    txt.classList.add('up');                                  // v3 pages' status line
+    txt.textContent = 'API connected';
   }
-  catch { document.getElementById('stxt').textContent = 'API Offline'; }
+  catch { txt.textContent = 'API offline'; }
 }
 checkHealth();
 
@@ -21,7 +22,8 @@ function toggleTheme() {
   localStorage.setItem('theme', body.classList.contains('light-theme') ? 'light' : 'dark');
 }
 
-if (localStorage.getItem('theme') === 'light') {
+const themeIcon = document.getElementById('theme-icon');
+if (themeIcon && localStorage.getItem('theme') === 'light') {
   document.body.classList.add('light-theme');
-  document.getElementById('theme-icon').textContent = '☀️';
+  themeIcon.textContent = '☀️';
 }

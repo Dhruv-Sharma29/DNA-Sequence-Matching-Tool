@@ -3,90 +3,135 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
-    <meta name="description" content="GenomeScan — FM-index genome search: exact, k-mismatch and CRISPR off-target search on real genomes.">
+    <meta name="description" content="GenomeScan finds every CRISPR off-target site or near-exact pattern match in a whole genome, using an FM-index.">
     <title>GenomeScan — Genome search</title>
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500;700&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;700&family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/igv@3.8.10/dist/igv.min.js" integrity="sha256-h7mRripyCXgXLiad1RJ8SV5W31rzEUTf8ZyDEk4vV0Q=" crossorigin="anonymous"></script>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="v3.css">
 </head>
 <body>
-<div class="wrap v3">
+<div class="page">
 
-    <header>
-        <div class="logo-block">
-            <div class="logo-helix">🧬</div>
-            <div class="logo-text">
-                <h1>GenomeScan</h1>
-                <p>FM-index genome search · exact, k-mismatch, CRISPR off-targets</p>
-            </div>
-        </div>
-        <div class="header-right">
-            <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle theme" aria-label="Toggle theme">
-                <span id="theme-icon">🌙</span>
-            </button>
-            <div class="api-status">
-                <div class="sdot" id="sdot"></div>
-                <span id="stxt">Checking API...</span>
-            </div>
-        </div>
+    <header class="bar">
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><span class="a">A</span><span class="c">C</span><span class="g">G</span><span class="t">T</span></span>GenomeScan</a>
+        <nav aria-label="Pages">
+            <a href="/" aria-current="page">Search</a>
+            <a href="learn.html">Learn mode</a>
+            <a href="benchmarks.html">Benchmarks</a>
+        </nav>
+        <span class="api" id="stxt" role="status">Checking the API…</span>
     </header>
 
-    <nav class="nav site-nav">
-        <a class="nav-btn active" href="/">🔍 Genome search</a>
-        <a class="nav-btn" href="learn.html">🎓 Learn mode</a>
-        <a class="nav-btn" href="benchmarks.html">📈 Benchmarks</a>
-    </nav>
+    <main>
+        <section class="hero">
+            <div>
+                <h1>Find where a CRISPR guide could cut, across a whole genome</h1>
+                <p class="lede">GenomeScan lists every site that matches your guide with up to 4 mismatches
+                    and sits next to the PAM, on both strands. It answers from a compressed index of the
+                    genome, so a human chromosome takes milliseconds, not minutes.</p>
+                <p class="lede-links"><button class="linkbtn" type="button" id="example-hero">Try it with an example guide</button>
+                    or read <a href="https://github.com/Dhruv-Sharma29/DNA-Sequence-Matching-Tool/blob/main/docs/01-architecture.md">how it is built</a>.</p>
+            </div>
+            <ol class="how" aria-label="How a search works">
+                <li><b>Index once.</b> Each genome is turned into an FM-index of
+                    <span class="fact" id="fact-bpb">0.69 bytes per base</span>, built offline and memory-mapped by the server.</li>
+                <li><b>Search in microseconds.</b> One exact 20-base lookup takes 0.61&nbsp;µs on E.&nbsp;coli,
+                    against 10.3&nbsp;ms for Boyer-Moore scanning the whole genome.</li>
+                <li><b>Checked against other tools.</b> On 30 E.&nbsp;coli guides, GenomeScan and Cas-OFFinder
+                    report the same 49 off-target sites, and every result is compared with brute force.</li>
+            </ol>
+        </section>
 
-    <div class="card">
-        <div class="chead">Search an indexed genome</div>
-        <p class="note">CRISPR mode finds every site where a 15–30 nt spacer matches with up to k mismatches,
-            directly followed by the PAM, on both strands. Pattern mode finds 8–64 nt patterns.
-            New here? <a href="#" id="example">Load an example</a> and press Search.</p>
+        <form class="panel search" id="form" onsubmit="event.preventDefault(); run();">
+            <div class="form-cols">
+                <div>
+                    <fieldset>
+                        <legend>Search for</legend>
+                        <div class="seg" role="radiogroup">
+                            <label><input type="radio" name="mode" value="crispr" checked onchange="setMode(this.value)"><span>CRISPR off-targets</span></label>
+                            <label><input type="radio" name="mode" value="search" onchange="setMode(this.value)"><span>A DNA pattern</span></label>
+                        </div>
+                    </fieldset>
 
-        <div class="row" style="margin-bottom:12px">
-            <button class="opbtn on" id="mode-crispr" onclick="setMode('crispr')">CRISPR off-targets</button>
-            <button class="opbtn" id="mode-search" onclick="setMode('search')">Pattern search</button>
-        </div>
+                    <fieldset>
+                        <legend>Genome</legend>
+                        <div class="genomes" id="genomes"><p class="small">Loading genomes…</p></div>
+                    </fieldset>
 
-        <div class="row">
-            <div class="field"><label for="genome">Genome</label><select id="genome"></select></div>
-            <div class="field crispr-only"><label for="pam">PAM (3′, IUPAC)</label><input type="text" id="pam" value="NGG" maxlength="8"></div>
-            <div class="field search-only hidden"><label for="strands">Strands</label>
-                <select id="strands"><option value="both">both</option><option value="+">+ only</option><option value="-">− only</option></select></div>
-            <div class="field"><label for="k">Max mismatches</label>
-                <select id="k"><option>0</option><option>1</option><option>2</option><option selected>3</option><option>4</option></select></div>
-        </div>
-        <div class="field">
-            <label for="queries" id="queries-label">Guides: one per line, spacer or "id spacer"</label>
-            <textarea id="queries" style="height:90px" placeholder="g1 GGCCCCACAGAGCTGGGGTC"></textarea>
-        </div>
-        <button class="btn-run" id="run" onclick="run()">SEARCH →</button>
-        <div class="progress hidden" id="progress"><div></div></div>
-        <div class="status" id="status" role="status"></div>
-    </div>
+                    <div class="fields">
+                        <fieldset>
+                            <legend>Mismatches allowed</legend>
+                            <div class="seg k" role="radiogroup">
+                                <label><input type="radio" name="k" value="0"><span>0</span></label>
+                                <label><input type="radio" name="k" value="1"><span>1</span></label>
+                                <label><input type="radio" name="k" value="2"><span>2</span></label>
+                                <label><input type="radio" name="k" value="3" checked><span>3</span></label>
+                                <label><input type="radio" name="k" value="4"><span>4</span></label>
+                            </div>
+                        </fieldset>
+                        <div class="crispr-only">
+                            <label class="lbl" for="pam">PAM</label>
+                            <input type="text" class="seq" id="pam" value="NGG" maxlength="8" spellcheck="false" autocomplete="off" oninput="preview()">
+                        </div>
+                        <div class="search-only hidden">
+                            <label class="lbl" for="strands">Strands</label>
+                            <select id="strands"><option value="both">Both</option><option value="+">Forward only</option><option value="-">Reverse only</option></select>
+                        </div>
+                    </div>
+                </div>
 
-    <div class="card hidden" id="out" style="margin-top:14px">
-        <div class="chead" style="justify-content:space-between">
-            <span id="out-title">Results</span>
-            <span style="margin-left:auto;font-size:12px">
-                <a id="dl-tsv" href="#">TSV</a> · <a id="dl-bed" href="#">BED</a>
-            </span>
-        </div>
-        <div class="stats-strip" id="summary"></div>
-        <p class="note">Click a row to jump to it in the genome browser. Mismatched bases are underlined in red.
-            Positions are 1-based; downloads follow their formats (TSV 1-based, BED 0-based).</p>
-        <div class="hits-wrap">
-            <table class="hits">
-                <thead><tr><th>Query</th><th>Position</th><th>Strand</th><th>Mismatches</th><th>Site</th></tr></thead>
-                <tbody id="hits"></tbody>
-            </table>
-        </div>
-        <div id="igv-div"></div>
-    </div>
+                <div>
+                    <label class="lbl" for="queries" id="queries-label">Guides</label>
+                    <textarea id="queries" spellcheck="false" aria-describedby="queries-help" placeholder="g1 GGCCCCACAGAGCTGGGGTC" oninput="preview()"></textarea>
+                    <p class="small" id="queries-help">One per line: a 15–30 base spacer, optionally after a name.</p>
+                    <div class="anatomy" id="anatomy" aria-live="polite"></div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="btn" id="run" type="submit">Search</button>
+                <button class="linkbtn" type="button" id="example">Fill in an example guide</button>
+            </div>
+            <div class="progress hidden" id="progress"><div></div></div>
+            <div class="status" id="status" role="status" aria-live="polite"></div>
+        </form>
+
+        <section class="results hidden" id="out" aria-labelledby="out-title">
+            <div class="results-head">
+                <h2 id="out-title">Results</h2>
+                <span class="small">Download all rows: <a id="dl-tsv" href="#">TSV</a> (1-based) or <a id="dl-bed" href="#">BED</a> (0-based)</span>
+            </div>
+
+            <div class="overview">
+                <figure class="map">
+                    <figcaption class="small" id="map-caption">Where the hits are</figcaption>
+                    <div class="chrom" id="chrom"></div>
+                    <div class="axis" id="axis"></div>
+                </figure>
+                <div class="hist" id="hist"></div>
+            </div>
+
+            <div class="table-wrap">
+                <table class="hits">
+                    <thead><tr><th scope="col">Position</th><th scope="col">Strand</th><th scope="col">Mismatches</th><th scope="col">Site, aligned to the query</th></tr></thead>
+                    <tbody id="hits"></tbody>
+                </table>
+            </div>
+            <p class="small" style="margin-top:8px">Select a row or a mark on the map to show the site in the genome browser below.</p>
+            <div id="igv-div"></div>
+        </section>
+    </main>
+
+    <footer class="foot small">
+        <span>GenomeScan v3, a from-scratch FM-index search engine in Java.</span>
+        <a href="https://github.com/Dhruv-Sharma29/DNA-Sequence-Matching-Tool">Source on GitHub</a>
+        <a href="https://github.com/Dhruv-Sharma29/DNA-Sequence-Matching-Tool/blob/main/docs/03-correctness.md">How results are checked</a>
+        <a href="https://github.com/Dhruv-Sharma29/DNA-Sequence-Matching-Tool/blob/main/docs/02-api.md">API reference</a>
+    </footer>
 
 </div>
-<div class="toast" id="toast"></div>
-
 <script src="site.js"></script>
 <script src="search.js"></script>
 </body>

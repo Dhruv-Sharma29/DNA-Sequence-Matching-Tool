@@ -25,12 +25,12 @@ and every speed claim measured with JMH.**
 
 **Built with** Java 17 · Spring Boot 4 · picocli · JMH · jqwik · Docker · nginx · GitHub Actions
 
-![Queries until the index pays for itself](results/plots/crossover.png)
+![The search page: a CRISPR guide against human chromosome 21](screenshots/v3-search.png)
 
-Building the index costs about as much as 20–36 Boyer-Moore searches (1–46 Mb genomes);
-from then on each search is thousands of times faster. Details in [docs/04-benchmarks.md](docs/04-benchmarks.md).
+One CRISPR guide against human chromosome 21, up to 4 mismatches: 8 sites, returned in about 0.1 s.
+Each site is aligned to the guide with its mismatches in colour, placed on the chromosome,
+and shown in an embedded igv.js genome browser.
 
-<!-- TODO: add a v3 screenshot or short GIF (for example a CRISPR search in Swagger UI, or the genomescan CLI) -->
 <!-- TODO: demo link: there is no public deployment yet -->
 
 ---
@@ -49,8 +49,10 @@ flowchart LR
 ```
 
 A command-line tool and a REST API with background jobs share one core library. The web
-page runs CRISPR and pattern searches and shows each hit in an embedded genome browser
-(igv.js); the original v2 web app stays on as a step-by-step "Learn mode". Components, project layout
+page runs CRISPR and pattern searches: it previews the guide as you type, aligns every hit
+to the query, maps the hits along the chromosome and opens each one in an embedded genome
+browser (igv.js). Searches are shareable links. The original v2 web app stays on as a
+step-by-step "Learn mode". Components, project layout
 and design decisions: [docs/01-architecture.md](docs/01-architecture.md).
 
 ---
@@ -63,8 +65,12 @@ and design decisions: [docs/01-architecture.md](docs/01-architecture.md).
 | One-time index build | 277 ms | — | — |
 | Memory | 0.69 bytes/base | text only | text only |
 
-All figures and tables regenerate with one command (`make results`); machine, method and
-caveats are in [docs/04-benchmarks.md](docs/04-benchmarks.md).
+![Queries until the index pays for itself](results/plots/crossover.png)
+
+Building the index costs about as much as 20–36 Boyer-Moore searches (1–46 Mb genomes);
+from then on each search is thousands of times faster. All figures and tables regenerate
+with one command (`make results`); machine, method and caveats are in
+[docs/04-benchmarks.md](docs/04-benchmarks.md). The web app's Benchmarks page shows the same results.
 
 ---
 
@@ -102,6 +108,7 @@ Coordinate conventions: [docs/01-architecture.md](docs/01-architecture.md#coordi
 ```bash
 GENOMESCAN_GENOMES_DIR=data/indexes GENOMESCAN_FASTA_DIR=data/genomes ./gradlew :api:bootRun
 # web page: http://localhost:8080   API docs: http://localhost:8080/swagger-ui.html
+# a search as a link: http://localhost:8080/?genome=chr21&k=4&q=g1+GGCCCCACAGAGCTGGGGTC
 # or: docker compose up --build      (web page on http://localhost:3000; API on localhost:8080)
 ```
 

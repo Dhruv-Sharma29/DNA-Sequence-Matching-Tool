@@ -57,10 +57,11 @@
 ```
 GenomeScan/
 ├── core/                         # Plain Java library, no Spring (jqwik property tests)
+│   ├── src/jmh/                      # JMH benchmarks (./gradlew :core:jmh)
 │   └── src/main/java/com/example/dna/core/
 │       ├── index/
-│       │   ├── SuffixArray.java          # Prefix doubling, O(n log n) radix sort
-│       │   └── FmIndex.java              # BWT + C + Occ checkpoints + sampled SA
+│       │   ├── SuffixArray.java          # SA-IS (linear) + prefix doubling (reference)
+│       │   └── FmIndex.java              # 2-bit BWT + Occ + sampled SA; save/mmap load
 │       ├── io/
 │       │   ├── PackedSequence.java       # 2 bits/base + N-run mask, exact coordinates
 │       │   ├── FastaReader.java          # Streaming multi-record FASTA / FASTA.gz
@@ -85,6 +86,7 @@ GenomeScan/
 │
 ├── data/genomes.yaml             # Reference genome accessions + sha256 (FASTA not committed)
 ├── scripts/fetch-genomes.sh      # Download from NCBI and verify checksums
+├── results/                      # JMH output + machine specs (results/README.md)
 ├── frontend/                     # index.html, script.js, style.css (served by api)
 ├── Dockerfile                    # Multi-stage build of :api
 ├── docker-compose.yml            # Backend + nginx frontend
@@ -167,6 +169,19 @@ docker compose up --build
 
 ---
 
+## ⚡ Index performance (E. coli K-12, JMH)
+
+| | FM-index | Boyer-Moore | KMP |
+|---|---|---|---|
+| One exact 20-mer query (locate) | **0.64 µs** | 11.2 ms | 13.6 ms |
+| One-time build | 322 ms | — | — |
+| Memory | 0.69 bytes/base | text only | text only |
+
+Indexing pays for itself after about 30 queries. Full tables, confidence
+intervals, machine specs and how to reproduce: [results/README.md](results/README.md).
+
+---
+
 ## 🧪 Testing
 
 | Test Suite | Count | Framework | Coverage |
@@ -175,7 +190,8 @@ docker compose up --build
 | `OnlineAlgorithmProperties` (core) | 5 × 1,000 cases | jqwik | Every algorithm vs a `String.indexOf` oracle on random, N-containing, low-entropy and periodic text; packed text = String text; multi-pattern Aho-Corasick |
 | `PackedSequenceProperties` (core) | 6 | jqwik | 2-bit round trip, N mask, reverse complement, sub-sequences |
 | `FastaReaderTest` (core) | 6 | jqwik | Round trip over line widths, CRLF, gzip; comments, limits, malformed input |
-| `SuffixArrayProperties` (core) | 3 | jqwik | Prefix doubling vs sorting every suffix directly, incl. long repeats |
+| `SuffixArrayProperties` (core) | 7 | jqwik | SA-IS and prefix doubling vs sorting every suffix directly and vs each other, incl. long repeats and no-sentinel input |
+| `FmIndexFileTest` (core) | 3 | jqwik | Save → memory-map → query equals the in-memory index; bad magic, version, truncation rejected |
 | `FmIndexProperties` (core) | 7 | jqwik | Count and locate vs an `indexOf` oracle, across Occ/SA-sample boundaries; no hits across N runs; both strands vs online search |
 | `EcoliValidationTest` (core) | 1 | JUnit 5 | FM-index vs Naive on the real E. coli K-12 genome (NC_000913.3), 204 patterns, both strands. Skipped unless `scripts/fetch-genomes.sh` has run |
 | `StrandedSearchProperties` (core) | 3 | jqwik | Both-strand hits vs brute force, palindromes, coordinates |

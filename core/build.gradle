@@ -1,6 +1,7 @@
 // Plain Java library: no Spring. The CLI, API and benchmarks all depend on this.
 plugins {
     id 'java-library'
+    id 'me.champeau.jmh' version '0.7.4'
 }
 
 description = 'GenomeScan core: sequence I/O, online matching, strand-aware search'
@@ -15,4 +16,12 @@ dependencies {
 tasks.named('test') {
     // Where scripts/fetch-genomes.sh puts reference genomes; tests that need one skip if it's absent.
     systemProperty 'genomescan.data', rootProject.file('data').path
+}
+
+// Benchmarks: ./gradlew :core:jmh (needs scripts/fetch-genomes.sh first). Results go to results/.
+jmh {
+    jmhVersion = '1.37'
+    resultFormat = 'JSON'
+    resultsFile = rootProject.file('results/jmh-core.json')
+    jvmArgsAppend = ["-Dgenomescan.data=${rootProject.file('data').path}".toString(), '-Xmx2g']
 }

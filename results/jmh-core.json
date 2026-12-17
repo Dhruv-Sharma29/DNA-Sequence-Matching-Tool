@@ -1,0 +1,879 @@
+[
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.example.dna.core.bench.ExactSearchBenchmark.boyerMoore",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 2,
+        "jvm" : "/Library/Java/JavaVirtualMachines/jdk-25.jdk/Contents/Home/bin/java",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF-8",
+            "-Djava.io.tmpdir=/Users/dhruvsharma/Desktop/Coding/DNA-Sequence-Matching-Tool/core/build/tmp/jmh",
+            "-Duser.country=IN",
+            "-Duser.language=en",
+            "-Duser.variant",
+            "-Dgenomescan.data=/Users/dhruvsharma/Desktop/Coding/DNA-Sequence-Matching-Tool/data",
+            "-Xmx2g"
+        ],
+        "jdkVersion" : "25.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.1+8-LTS-27",
+        "warmupIterations" : 3,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "patternLength" : "12"
+        },
+        "primaryMetric" : {
+            "score" : 11168.63867384667,
+            "scoreError" : 464.86203155203987,
+            "scoreConfidence" : [
+                10703.77664229463,
+                11633.50070539871
+            ],
+            "scorePercentiles" : {
+                "0.0" : 10834.835129032259,
+                "50.0" : 11064.637404264213,
+                "90.0" : 11784.738130213904,
+                "95.0" : 11825.39705882353,
+                "99.0" : 11825.39705882353,
+                "99.9" : 11825.39705882353,
+                "99.99" : 11825.39705882353,
+                "99.999" : 11825.39705882353,
+                "99.9999" : 11825.39705882353,
+                "100.0" : 11825.39705882353
+            },
+            "scoreUnit" : "us/op",
+            "rawData" : [
+                [
+                    11008.784423913043,
+                    11418.807772727272,
+                    11825.39705882353,
+                    11266.019444444444,
+                    11120.490384615385
+                ],
+                [
+                    10982.515847826087,
+                    10849.866935483871,
+                    10834.835129032259,
+                    11001.380434782608,
+                    11378.289306818182
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.example.dna.core.bench.ExactSearchBenchmark.boyerMoore",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 2,
+        "jvm" : "/Library/Java/JavaVirtualMachines/jdk-25.jdk/Contents/Home/bin/java",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF-8",
+            "-Djava.io.tmpdir=/Users/dhruvsharma/Desktop/Coding/DNA-Sequence-Matching-Tool/core/build/tmp/jmh",
+            "-Duser.country=IN",
+            "-Duser.language=en",
+            "-Duser.variant",
+            "-Dgenomescan.data=/Users/dhruvsharma/Desktop/Coding/DNA-Sequence-Matching-Tool/data",
+            "-Xmx2g"
+        ],
+        "jdkVersion" : "25.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.1+8-LTS-27",
+        "warmupIterations" : 3,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "patternLength" : "20"
+        },
+        "primaryMetric" : {
+            "score" : 11163.43621712276,
+            "scoreError" : 908.3624769494296,
+            "scoreConfidence" : [
+                10255.073740173331,
+                12071.79869407219
+            ],
+            "scorePercentiles" : {
+                "0.0" : 10305.690051020409,
+                "50.0" : 11186.000571058155,
+                "90.0" : 12297.082416161616,
+                "95.0" : 12381.259765432098,
+                "99.0" : 12381.259765432098,
+                "99.9" : 12381.259765432098,
+                "99.99" : 12381.259765432098,
+                "99.999" : 12381.259765432098,
+                "99.9999" : 12381.259765432098,
+                "100.0" : 12381.259765432098
+            },
+            "scoreUnit" : "us/op",
+            "rawData" : [
+                [
+                    11316.676966292134,
+                    11436.624056818182,
+                    10305.690051020409,
+                    11539.486272727272,
+                    10840.881720430107
+                ],
+                [
+                    11051.436362637363,
+                    12381.259765432098,
+                    10368.637755102041,
+                    11338.34504494382,
+                    11055.324175824177
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.example.dna.core.bench.ExactSearchBenchmark.fmCount",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 2,
+        "jvm" : "/Library/Java/JavaVirtualMachines/jdk-25.jdk/Contents/Home/bin/java",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF-8",
+            "-Djava.io.tmpdir=/Users/dhruvsharma/Desktop/Coding/DNA-Sequence-Matching-Tool/core/build/tmp/jmh",
+            "-Duser.country=IN",
+            "-Duser.language=en",
+            "-Duser.variant",
+            "-Dgenomescan.data=/Users/dhruvsharma/Desktop/Coding/DNA-Sequence-Matching-Tool/data",
+            "-Xmx2g"
+        ],
+        "jdkVersion" : "25.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.1+8-LTS-27",
+        "warmupIterations" : 3,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "patternLength" : "12"
+        },
+        "primaryMetric" : {
+            "score" : 0.20211398866362917,
+            "scoreError" : 0.005403471091493046,
+            "scoreConfidence" : [
+                0.19671051757213612,
+                0.20751745975512223
+            ],
+            "scorePercentiles" : {
+                "0.0" : 0.1970880920822283,
+                "50.0" : 0.2030228374004242,
+                "90.0" : 0.2065493259263434,
+                "95.0" : 0.20658809333270503,
+                "99.0" : 0.20658809333270503,
+                "99.9" : 0.20658809333270503,
+                "99.99" : 0.20658809333270503,
+                "99.999" : 0.20658809333270503,
+                "99.9999" : 0.20658809333270503,
+                "100.0" : 0.20658809333270503
+            },
+            "scoreUnit" : "us/op",
+            "rawData" : [
+                [
+                    0.2025107241136751,
+                    0.19952719085204215,
+                    0.19871526188728647,
+                    0.1970880920822283,
+                    0.1976808329322633
+                ],
+                [
+                    0.20658809333270503,
+                    0.20485074184709826,
+                    0.2044435796327312,
+                    0.20620041926908864,
+                    0.20353495068717328
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.example.dna.core.bench.ExactSearchBenchmark.fmCount",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 2,
+        "jvm" : "/Library/Java/JavaVirtualMachines/jdk-25.jdk/Contents/Home/bin/java",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF-8",
+            "-Djava.io.tmpdir=/Users/dhruvsharma/Desktop/Coding/DNA-Sequence-Matching-Tool/core/build/tmp/jmh",
+            "-Duser.country=IN",
+            "-Duser.language=en",
+            "-Duser.variant",
+            "-Dgenomescan.data=/Users/dhruvsharma/Desktop/Coding/DNA-Sequence-Matching-Tool/data",
+            "-Xmx2g"
+        ],
+        "jdkVersion" : "25.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.1+8-LTS-27",
+        "warmupIterations" : 3,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "patternLength" : "20"
+        },
+        "primaryMetric" : {
+            "score" : 0.3559163875876039,
+            "scoreError" : 0.009466777051574879,
+            "scoreConfidence" : [
+                0.346449610536029,
+                0.3653831646391788
+            ],
+            "scorePercentiles" : {
+                "0.0" : 0.34859154362416106,
+                "50.0" : 0.35596233863924776,
+                "90.0" : 0.3684769452052985,
+                "95.0" : 0.3693034871103354,
+                "99.0" : 0.3693034871103354,
+                "99.9" : 0.3693034871103354,
+                "99.99" : 0.3693034871103354,
+                "99.999" : 0.3693034871103354,
+                "99.9999" : 0.3693034871103354,
+                "100.0" : 0.3693034871103354
+            },
+            "scoreUnit" : "us/op",
+            "rawData" : [
+                [
+                    0.3509027543416607,
+                    0.3498473669755524,
+                    0.34859154362416106,
+                    0.35959716786198354,
+                    0.3558488519256393
+                ],
+                [
+                    0.3693034871103354,
+                    0.3562954001180523,
+                    0.3610380680599666,
+                    0.3516634105058311,
+                    0.3560758253528562
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.example.dna.core.bench.ExactSearchBenchmark.fmLocate",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 2,
+        "jvm" : "/Library/Java/JavaVirtualMachines/jdk-25.jdk/Contents/Home/bin/java",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF-8",
+            "-Djava.io.tmpdir=/Users/dhruvsharma/Desktop/Coding/DNA-Sequence-Matching-Tool/core/build/tmp/jmh",
+            "-Duser.country=IN",
+            "-Duser.language=en",
+            "-Duser.variant",
+            "-Dgenomescan.data=/Users/dhruvsharma/Desktop/Coding/DNA-Sequence-Matching-Tool/data",
+            "-Xmx2g"
+        ],
+        "jdkVersion" : "25.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.1+8-LTS-27",
+        "warmupIterations" : 3,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "patternLength" : "12"
+        },
+        "primaryMetric" : {
+            "score" : 0.693305164250291,
+            "scoreError" : 0.040721327932516836,
+            "scoreConfidence" : [
+                0.6525838363177742,
+                0.7340264921828078
+            ],
+            "scorePercentiles" : {
+                "0.0" : 0.6755062905373712,
+                "50.0" : 0.6836926203780309,
+                "90.0" : 0.7594300200372557,
+                "95.0" : 0.7646968606862969,
+                "99.0" : 0.7646968606862969,
+                "99.9" : 0.7646968606862969,
+                "99.99" : 0.7646968606862969,
+                "99.999" : 0.7646968606862969,
+                "99.9999" : 0.7646968606862969,
+                "100.0" : 0.7646968606862969
+            },
+            "scoreUnit" : "us/op",
+            "rawData" : [
+                [
+                    0.681099528082881,
+                    0.683861219834625,
+                    0.7646968606862969,
+                    0.6830719998144739,
+                    0.6835240209214367
+                ],
+                [
+                    0.6755062905373712,
+                    0.6801485271198221,
+                    0.6840897520014078,
+                    0.7120284541958839,
+                    0.6850249893087119
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.example.dna.core.bench.ExactSearchBenchmark.fmLocate",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 2,
+        "jvm" : "/Library/Java/JavaVirtualMachines/jdk-25.jdk/Contents/Home/bin/java",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF-8",
+            "-Djava.io.tmpdir=/Users/dhruvsharma/Desktop/Coding/DNA-Sequence-Matching-Tool/core/build/tmp/jmh",
+            "-Duser.country=IN",
+            "-Duser.language=en",
+            "-Duser.variant",
+            "-Dgenomescan.data=/Users/dhruvsharma/Desktop/Coding/DNA-Sequence-Matching-Tool/data",
+            "-Xmx2g"
+        ],
+        "jdkVersion" : "25.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.1+8-LTS-27",
+        "warmupIterations" : 3,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "patternLength" : "20"
+        },
+        "primaryMetric" : {
+            "score" : 0.6359923665185603,
+            "scoreError" : 0.033406400258699995,
+            "scoreConfidence" : [
+                0.6025859662598603,
+                0.6693987667772603
+            ],
+            "scorePercentiles" : {
+                "0.0" : 0.5995622417654267,
+                "50.0" : 0.6418023390396979,
+                "90.0" : 0.6609858357566765,
+                "95.0" : 0.6613742834562039,
+                "99.0" : 0.6613742834562039,
+                "99.9" : 0.6613742834562039,
+                "99.99" : 0.6613742834562039,
+                "99.999" : 0.6613742834562039,
+                "99.9999" : 0.6613742834562039,
+                "100.0" : 0.6613742834562039
+            },
+            "scoreUnit" : "us/op",
+            "rawData" : [
+                [
+                    0.6079130970121135,
+                    0.6284361916207217,
+                    0.5995622417654267,
+                    0.6413515751830183,
+                    0.6152098962719775
+                ],
+                [
+                    0.6422531028963775,
+                    0.6613742834562039,
+                    0.6567290958644885,
+                    0.6574898064609295,
+                    0.6496043746543456
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.example.dna.core.bench.ExactSearchBenchmark.kmp",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 2,
+        "jvm" : "/Library/Java/JavaVirtualMachines/jdk-25.jdk/Contents/Home/bin/java",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF-8",
+            "-Djava.io.tmpdir=/Users/dhruvsharma/Desktop/Coding/DNA-Sequence-Matching-Tool/core/build/tmp/jmh",
+            "-Duser.country=IN",
+            "-Duser.language=en",
+            "-Duser.variant",
+            "-Dgenomescan.data=/Users/dhruvsharma/Desktop/Coding/DNA-Sequence-Matching-Tool/data",
+            "-Xmx2g"
+        ],
+        "jdkVersion" : "25.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.1+8-LTS-27",
+        "warmupIterations" : 3,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "patternLength" : "12"
+        },
+        "primaryMetric" : {
+            "score" : 13627.229929202522,
+            "scoreError" : 905.3759794664918,
+            "scoreConfidence" : [
+                12721.85394973603,
+                14532.605908669013
+            ],
+            "scorePercentiles" : {
+                "0.0" : 13028.82142857143,
+                "50.0" : 13493.714166666667,
+                "90.0" : 15032.674238792031,
+                "95.0" : 15161.823227272727,
+                "99.0" : 15161.823227272727,
+                "99.9" : 15161.823227272727,
+                "99.99" : 15161.823227272727,
+                "99.999" : 15161.823227272727,
+                "99.9999" : 15161.823227272727,
+                "100.0" : 15161.823227272727
+            },
+            "scoreUnit" : "us/op",
+            "rawData" : [
+                [
+                    13870.333342465754,
+                    13028.82142857143,
+                    13460.953333333333,
+                    13789.815068493152,
+                    13320.958342105263
+                ],
+                [
+                    13395.492773333333,
+                    15161.823227272727,
+                    13581.963893333334,
+                    13526.475,
+                    13135.662883116884
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.example.dna.core.bench.ExactSearchBenchmark.kmp",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 2,
+        "jvm" : "/Library/Java/JavaVirtualMachines/jdk-25.jdk/Contents/Home/bin/java",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF-8",
+            "-Djava.io.tmpdir=/Users/dhruvsharma/Desktop/Coding/DNA-Sequence-Matching-Tool/core/build/tmp/jmh",
+            "-Duser.country=IN",
+            "-Duser.language=en",
+            "-Duser.variant",
+            "-Dgenomescan.data=/Users/dhruvsharma/Desktop/Coding/DNA-Sequence-Matching-Tool/data",
+            "-Xmx2g"
+        ],
+        "jdkVersion" : "25.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.1+8-LTS-27",
+        "warmupIterations" : 3,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "patternLength" : "20"
+        },
+        "primaryMetric" : {
+            "score" : 13611.643886891028,
+            "scoreError" : 298.80819922337764,
+            "scoreConfidence" : [
+                13312.83568766765,
+                13910.452086114406
+            ],
+            "scorePercentiles" : {
+                "0.0" : 13367.52056,
+                "50.0" : 13623.884006756758,
+                "90.0" : 13925.472465068493,
+                "95.0" : 13936.623833333333,
+                "99.0" : 13936.623833333333,
+                "99.9" : 13936.623833333333,
+                "99.99" : 13936.623833333333,
+                "99.999" : 13936.623833333333,
+                "99.9999" : 13936.623833333333,
+                "100.0" : 13936.623833333333
+            },
+            "scoreUnit" : "us/op",
+            "rawData" : [
+                [
+                    13367.52056,
+                    13631.706635135135,
+                    13825.110150684932,
+                    13412.66388,
+                    13616.06137837838
+                ],
+                [
+                    13454.64888,
+                    13702.573202702702,
+                    13766.992575342465,
+                    13402.537773333333,
+                    13936.623833333333
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.example.dna.core.bench.ExactSearchBenchmark.naive",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 2,
+        "jvm" : "/Library/Java/JavaVirtualMachines/jdk-25.jdk/Contents/Home/bin/java",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF-8",
+            "-Djava.io.tmpdir=/Users/dhruvsharma/Desktop/Coding/DNA-Sequence-Matching-Tool/core/build/tmp/jmh",
+            "-Duser.country=IN",
+            "-Duser.language=en",
+            "-Duser.variant",
+            "-Dgenomescan.data=/Users/dhruvsharma/Desktop/Coding/DNA-Sequence-Matching-Tool/data",
+            "-Xmx2g"
+        ],
+        "jdkVersion" : "25.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.1+8-LTS-27",
+        "warmupIterations" : 3,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "patternLength" : "12"
+        },
+        "primaryMetric" : {
+            "score" : 19299.0247104418,
+            "scoreError" : 4532.745986553323,
+            "scoreConfidence" : [
+                14766.278723888478,
+                23831.770696995125
+            ],
+            "scorePercentiles" : {
+                "0.0" : 15763.13996875,
+                "50.0" : 18752.70524074074,
+                "90.0" : 24387.514528346885,
+                "95.0" : 24581.002048780487,
+                "99.0" : 24581.002048780487,
+                "99.9" : 24581.002048780487,
+                "99.99" : 24581.002048780487,
+                "99.999" : 24581.002048780487,
+                "99.9999" : 24581.002048780487,
+                "100.0" : 24581.002048780487
+            },
+            "scoreUnit" : "us/op",
+            "rawData" : [
+                [
+                    19305.497596153848,
+                    24581.002048780487,
+                    22646.126844444443,
+                    22544.949066666668,
+                    18590.37575925926
+                ],
+                [
+                    17130.372169491526,
+                    18915.034722222223,
+                    17246.991525423728,
+                    16266.757403225807,
+                    15763.13996875
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.example.dna.core.bench.ExactSearchBenchmark.naive",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 2,
+        "jvm" : "/Library/Java/JavaVirtualMachines/jdk-25.jdk/Contents/Home/bin/java",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF-8",
+            "-Djava.io.tmpdir=/Users/dhruvsharma/Desktop/Coding/DNA-Sequence-Matching-Tool/core/build/tmp/jmh",
+            "-Duser.country=IN",
+            "-Duser.language=en",
+            "-Duser.variant",
+            "-Dgenomescan.data=/Users/dhruvsharma/Desktop/Coding/DNA-Sequence-Matching-Tool/data",
+            "-Xmx2g"
+        ],
+        "jdkVersion" : "25.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.1+8-LTS-27",
+        "warmupIterations" : 3,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "patternLength" : "20"
+        },
+        "primaryMetric" : {
+            "score" : 16074.299632559056,
+            "scoreError" : 669.7887192627328,
+            "scoreConfidence" : [
+                15404.510913296323,
+                16744.08835182179
+            ],
+            "scorePercentiles" : {
+                "0.0" : 15437.912815384616,
+                "50.0" : 15949.165015873015,
+                "90.0" : 16783.669010409834,
+                "95.0" : 16791.65348333333,
+                "99.0" : 16791.65348333333,
+                "99.9" : 16791.65348333333,
+                "99.99" : 16791.65348333333,
+                "99.999" : 16791.65348333333,
+                "99.9999" : 16791.65348333333,
+                "100.0" : 16791.65348333333
+            },
+            "scoreUnit" : "us/op",
+            "rawData" : [
+                [
+                    16791.65348333333,
+                    16355.141129032258,
+                    15894.92903125,
+                    16216.372983870968,
+                    15829.126296875
+                ],
+                [
+                    15607.7218,
+                    15943.035714285714,
+                    15955.294317460317,
+                    16711.80875409836,
+                    15437.912815384616
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.example.dna.core.bench.IndexBuildBenchmark.fmIndexBuild",
+        "mode" : "ss",
+        "threads" : 1,
+        "forks" : 2,
+        "jvm" : "/Library/Java/JavaVirtualMachines/jdk-25.jdk/Contents/Home/bin/java",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF-8",
+            "-Djava.io.tmpdir=/Users/dhruvsharma/Desktop/Coding/DNA-Sequence-Matching-Tool/core/build/tmp/jmh",
+            "-Duser.country=IN",
+            "-Duser.language=en",
+            "-Duser.variant",
+            "-Dgenomescan.data=/Users/dhruvsharma/Desktop/Coding/DNA-Sequence-Matching-Tool/data",
+            "-Xmx2g"
+        ],
+        "jdkVersion" : "25.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.1+8-LTS-27",
+        "warmupIterations" : 2,
+        "warmupTime" : "single-shot",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "single-shot",
+        "measurementBatchSize" : 1,
+        "primaryMetric" : {
+            "score" : 322.0631333,
+            "scoreError" : 56.14298273116495,
+            "scoreConfidence" : [
+                265.9201505688351,
+                378.2061160311649
+            ],
+            "scorePercentiles" : {
+                "0.0" : 288.323625,
+                "50.0" : 312.2623125,
+                "90.0" : 408.2778913,
+                "95.0" : 414.756208,
+                "99.0" : 414.756208,
+                "99.9" : 414.756208,
+                "99.99" : 414.756208,
+                "99.999" : 414.756208,
+                "99.9999" : 414.756208,
+                "100.0" : 414.756208
+            },
+            "scoreUnit" : "ms/op",
+            "rawData" : [
+                [
+                    302.127959,
+                    314.581625,
+                    318.589375,
+                    414.756208,
+                    349.973041
+                ],
+                [
+                    327.226125,
+                    309.943,
+                    292.008208,
+                    288.323625,
+                    303.102167
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.example.dna.core.bench.IndexBuildBenchmark.suffixArrayPrefixDoubling",
+        "mode" : "ss",
+        "threads" : 1,
+        "forks" : 2,
+        "jvm" : "/Library/Java/JavaVirtualMachines/jdk-25.jdk/Contents/Home/bin/java",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF-8",
+            "-Djava.io.tmpdir=/Users/dhruvsharma/Desktop/Coding/DNA-Sequence-Matching-Tool/core/build/tmp/jmh",
+            "-Duser.country=IN",
+            "-Duser.language=en",
+            "-Duser.variant",
+            "-Dgenomescan.data=/Users/dhruvsharma/Desktop/Coding/DNA-Sequence-Matching-Tool/data",
+            "-Xmx2g"
+        ],
+        "jdkVersion" : "25.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.1+8-LTS-27",
+        "warmupIterations" : 2,
+        "warmupTime" : "single-shot",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "single-shot",
+        "measurementBatchSize" : 1,
+        "primaryMetric" : {
+            "score" : 991.5022709000001,
+            "scoreError" : 165.47102095906516,
+            "scoreConfidence" : [
+                826.0312499409349,
+                1156.9732918590653
+            ],
+            "scorePercentiles" : {
+                "0.0" : 878.447208,
+                "50.0" : 961.377667,
+                "90.0" : 1219.6192375,
+                "95.0" : 1229.78225,
+                "99.0" : 1229.78225,
+                "99.9" : 1229.78225,
+                "99.99" : 1229.78225,
+                "99.999" : 1229.78225,
+                "99.9999" : 1229.78225,
+                "100.0" : 1229.78225
+            },
+            "scoreUnit" : "ms/op",
+            "rawData" : [
+                [
+                    973.763792,
+                    923.002458,
+                    900.897834,
+                    986.867792,
+                    878.447208
+                ],
+                [
+                    1016.245583,
+                    948.991542,
+                    1128.152125,
+                    1229.78225,
+                    928.872125
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.example.dna.core.bench.IndexBuildBenchmark.suffixArraySais",
+        "mode" : "ss",
+        "threads" : 1,
+        "forks" : 2,
+        "jvm" : "/Library/Java/JavaVirtualMachines/jdk-25.jdk/Contents/Home/bin/java",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF-8",
+            "-Djava.io.tmpdir=/Users/dhruvsharma/Desktop/Coding/DNA-Sequence-Matching-Tool/core/build/tmp/jmh",
+            "-Duser.country=IN",
+            "-Duser.language=en",
+            "-Duser.variant",
+            "-Dgenomescan.data=/Users/dhruvsharma/Desktop/Coding/DNA-Sequence-Matching-Tool/data",
+            "-Xmx2g"
+        ],
+        "jdkVersion" : "25.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.1+8-LTS-27",
+        "warmupIterations" : 2,
+        "warmupTime" : "single-shot",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "single-shot",
+        "measurementBatchSize" : 1,
+        "primaryMetric" : {
+            "score" : 289.4068665000001,
+            "scoreError" : 16.063785104669396,
+            "scoreConfidence" : [
+                273.34308139533067,
+                305.4706516046695
+            ],
+            "scorePercentiles" : {
+                "0.0" : 281.431708,
+                "50.0" : 285.1287085,
+                "90.0" : 314.7630547,
+                "95.0" : 316.937209,
+                "99.0" : 316.937209,
+                "99.9" : 316.937209,
+                "99.99" : 316.937209,
+                "99.999" : 316.937209,
+                "99.9999" : 316.937209,
+                "100.0" : 316.937209
+            },
+            "scoreUnit" : "ms/op",
+            "rawData" : [
+                [
+                    285.260583,
+                    284.996834,
+                    295.195666,
+                    316.937209,
+                    291.189083
+                ],
+                [
+                    282.810916,
+                    281.431708,
+                    283.704916,
+                    282.699,
+                    289.84275
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    }
+]
+
+

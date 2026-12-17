@@ -9,9 +9,10 @@
 CRISPR off-target search on real genomes, with every result checked against brute force
 and every speed claim measured with JMH.**
 
-> **Status:** core library, `genomescan` CLI, REST API, web front end (genome search with
-> an igv.js browser, Learn mode, Benchmarks) and Docker setup done. 171 tests.
-> Validated on E. coli K-12 and human chr21. Not yet: a public deployment.
+> **Status:** [v3.0.0 released](https://github.com/Dhruv-Sharma29/DNA-Sequence-Matching-Tool/releases/tag/v3.0.0):
+> core library, `genomescan` CLI, REST API, web front end (genome search with an igv.js
+> browser, Learn mode, Benchmarks) and a Docker image. 171 tests. Validated on E. coli K-12
+> and human chr21. Not yet: a public deployment.
 
 - **Index once, search in microseconds.** GenomeScan indexes a genome once (SA-IS suffix
   array → 2-bit BWT → FM-index, about 0.69 bytes per base) and then answers each query in
@@ -76,14 +77,19 @@ with one command (`make results`); machine, method and caveats are in
 
 ## Quick start
 
-**Just the web app, with Docker only.** The image downloads E. coli and human chr21 from NCBI,
-checks them and builds their indexes (a few minutes the first time):
+**Just the web app, with Docker only.** The published image has E. coli and human chr21
+built in:
 
 ```bash
-git clone https://github.com/Dhruv-Sharma29/DNA-Sequence-Matching-Tool.git
-cd DNA-Sequence-Matching-Tool
-docker build -t genomescan . && docker run -p 8080:8080 genomescan   # then open http://localhost:8080
+docker run -p 8080:8080 ghcr.io/dhruv-sharma29/genomescan:v3.0.0   # then open http://localhost:8080
 ```
+
+To build the same image from source instead (it downloads the genomes from NCBI, checks them
+and indexes them, a few minutes the first time): `docker build -t genomescan . && docker run -p 8080:8080 genomescan`.
+
+**Just the command line.** Download `genomescan-3.0.0.zip` from the
+[v3.0.0 release](https://github.com/Dhruv-Sharma29/DNA-Sequence-Matching-Tool/releases/tag/v3.0.0),
+unzip it and run `bin/genomescan` (Java 17 or later).
 
 **Everything else** requires JDK 17+. Genomes are downloaded from NCBI and checked against the sha256 in
 [data/genomes.yaml](data/genomes.yaml) (E. coli K-12 and human chr21); they are not committed.

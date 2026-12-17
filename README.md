@@ -18,7 +18,7 @@ share one core library; the original v2 web app stays on as a step-by-step "Lear
 ![Queries until the index pays for itself](results/plots/crossover.png)
 
 Building the index costs about as much as 20–36 Boyer-Moore searches (1–46 Mb genomes);
-from then on each search is thousands of times faster. Details in [results/README.md](results/README.md).
+from then on each search is thousands of times faster. Details in [docs/04-benchmarks.md](docs/04-benchmarks.md).
 
 ---
 
@@ -41,7 +41,7 @@ as BWA and Bowtie, built to be measured and verified:
 more optimized and feature-complete; GenomeScan was not benchmarked against BWA or Bowtie.
 It was compared with **Cas-OFFinder 2.4.1** for correctness: on E. coli, 30 guides,
 NGG, ≤ 4 mismatches, both tools report the same 49 sites
-([validation/README.md](validation/README.md)). It does not yet handle DNA/RNA bulges or
+([docs/03-correctness.md](docs/03-correctness.md)). It does not yet handle DNA/RNA bulges or
 compute off-target scores such as CFD.
 
 ---
@@ -61,7 +61,7 @@ compute off-target scores such as CFD.
   memory/speed curve.
 
 All figures and tables regenerate with one command (`make results`); machine, method and
-caveats are in [results/README.md](results/README.md).
+caveats are in [docs/04-benchmarks.md](docs/04-benchmarks.md).
 
 | | |
 |---|---|

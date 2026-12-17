@@ -40,11 +40,12 @@ from then on each search is thousands of times faster. Details in [docs/04-bench
 
 ```mermaid
 flowchart LR
-    FA[FASTA from NCBI<br/>sha256-checked] -->|genomescan index| FMI[(.fmi index files<br/>about 0.69 bytes/base)]
-    FMI -->|memory-mapped| API[REST API<br/>Spring Boot 4]
-    FMI --> CLI[genomescan CLI]
-    U[Browser or curl] -->|:3000| NG[nginx] -->|/api| API
-    CORE[core library, no Spring<br/>SA-IS, FM-index,<br/>k-mismatch, CRISPR] -.-> CLI
+    FA["FASTA from NCBI<br/>sha256-checked"] -->|"genomescan index"| FMI[("index files (.fmi)<br/>about 0.69 bytes/base")]
+    FMI -->|"memory-mapped"| API["REST API<br/>Spring Boot 4"]
+    FMI --> CLI["genomescan CLI"]
+    U["Browser or curl"] -->|"port 3000"| NG["nginx"]
+    NG -->|"proxies /api"| API
+    CORE["core library, no Spring<br/>SA-IS, FM-index,<br/>k-mismatch, CRISPR"] -.-> CLI
     CORE -.-> API
 ```
 

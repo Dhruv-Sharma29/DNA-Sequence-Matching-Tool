@@ -21,6 +21,8 @@ services:
     volumes:
       - ./frontend:/usr/share/nginx/html:ro
       - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./data/genomes:/srv/genomes:ro   # reference sequence for the genome browser
+      - ./results:/srv/results:ro        # benchmark plots and raw data
     depends_on:
       backend:
         condition: service_healthy

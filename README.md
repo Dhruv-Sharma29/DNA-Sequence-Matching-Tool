@@ -9,10 +9,9 @@
 CRISPR off-target search on real genomes, with every result checked against brute force
 and every speed claim measured with JMH.**
 
-> **Status:** core library, `genomescan` CLI, REST API and Docker setup done. 170 tests;
-> CI green on `8749088` (2026-12-17). Validated on E. coli K-12 and human chr21.
-> Not yet: a web front end for the v3 search (the [Learn mode](docs/05-learn-mode.md)
-> web app still uses the v2 API).
+> **Status:** core library, `genomescan` CLI, REST API, web front end (genome search with
+> an igv.js browser, Learn mode, Benchmarks) and Docker setup done. 171 tests.
+> Validated on E. coli K-12 and human chr21. Not yet: a public deployment.
 
 - **Index once, search in microseconds.** GenomeScan indexes a genome once (SA-IS suffix
   array → 2-bit BWT → FM-index, about 0.69 bytes per base) and then answers each query in
@@ -43,14 +42,15 @@ flowchart LR
     FA["FASTA from NCBI<br/>sha256-checked"] -->|"genomescan index"| FMI[("index files (.fmi)<br/>about 0.69 bytes/base")]
     FMI -->|"memory-mapped"| API["REST API<br/>Spring Boot 4"]
     FMI --> CLI["genomescan CLI"]
-    U["Browser or curl"] -->|"port 3000"| NG["nginx"]
+    U["Browser or curl"] -->|"port 3000"| NG["nginx<br/>web pages, FASTA for igv.js"]
     NG -->|"proxies /api"| API
     CORE["core library, no Spring<br/>SA-IS, FM-index,<br/>k-mismatch, CRISPR"] -.-> CLI
     CORE -.-> API
 ```
 
-A command-line tool and a REST API with background jobs share one core library; the
-original v2 web app stays on as a step-by-step "Learn mode". Components, project layout
+A command-line tool and a REST API with background jobs share one core library. The web
+page runs CRISPR and pattern searches and shows each hit in an embedded genome browser
+(igv.js); the original v2 web app stays on as a step-by-step "Learn mode". Components, project layout
 and design decisions: [docs/01-architecture.md](docs/01-architecture.md).
 
 ---
@@ -100,9 +100,9 @@ Coordinate conventions: [docs/01-architecture.md](docs/01-architecture.md#coordi
 ### REST API
 
 ```bash
-GENOMESCAN_GENOMES_DIR=data/indexes ./gradlew :api:bootRun
-# or: docker compose up --build      (nginx on :3000, API on localhost:8080, indexes mounted read-only)
-# API docs: http://localhost:8080/swagger-ui.html
+GENOMESCAN_GENOMES_DIR=data/indexes GENOMESCAN_FASTA_DIR=data/genomes ./gradlew :api:bootRun
+# web page: http://localhost:8080   API docs: http://localhost:8080/swagger-ui.html
+# or: docker compose up --build      (web page on http://localhost:3000; API on localhost:8080)
 ```
 
 ```bash
@@ -149,9 +149,8 @@ genome API, the benchmark suite and the validations above.
   NGG, ≤ 4 mismatches, both tools report the same 49 sites
   ([docs/03-correctness.md](docs/03-correctness.md)). It does not yet handle DNA/RNA bulges or
   compute off-target scores such as CFD.
-  
-  ---
-- The web app ([Learn mode](docs/05-learn-mode.md)) does not yet use the v3 genome search.
+- The search page lists the first 1,000 rows of a result (TSV and BED downloads have all
+  of them), and its genome browser shows one sequence per genome.
 - API jobs are kept in memory only, and requests are capped and rate-limited
   ([docs/02-api.md](docs/02-api.md#limits)).
 - What the validations do not cover: [docs/03-correctness.md](docs/03-correctness.md#not-covered).

@@ -1,8 +1,8 @@
 # 05 — Learn mode: the v2 web app
 
-The browser app from v2 is still served at `http://localhost:8080` (or `:3000` with Docker).
-It is a teaching tool for the online algorithms on short sequences; it does not yet use the
-v3 genome search.
+The browser app from v2 is still served, now at `/learn.html` (`http://localhost:8080/learn.html`,
+or `:3000` with Docker). It is a teaching tool for the online algorithms on short sequences;
+searching whole genomes is the job of the v3 search page at `/`.
 
 | Tab | What it does |
 |---|---|

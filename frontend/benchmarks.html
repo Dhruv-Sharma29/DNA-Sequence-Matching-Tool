@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta name="description" content="GenomeScan benchmarks: JMH measurements of the FM-index against online string matching on real and random genomes.">
+    <title>GenomeScan — Benchmarks</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500;700&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap v3">
+
+    <header>
+        <div class="logo-block">
+            <div class="logo-helix">🧬</div>
+            <div class="logo-text">
+                <h1>GenomeScan</h1>
+                <p>Benchmarks · JMH on Apple M4, 17 Dec 2026</p>
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle theme" aria-label="Toggle theme">
+                <span id="theme-icon">🌙</span>
+            </button>
+            <div class="api-status">
+                <div class="sdot" id="sdot"></div>
+                <span id="stxt">Checking API...</span>
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav site-nav">
+        <a class="nav-btn" href="/">🔍 Genome search</a>
+        <a class="nav-btn" href="learn.html">🎓 Learn mode</a>
+        <a class="nav-btn active" href="benchmarks.html">📈 Benchmarks</a>
+    </nav>
+
+    <!-- Numbers and captions mirror docs/04-benchmarks.md and the README; all come from
+         results/jmh-core.json and results/stats.json. Update them together. -->
+    <div class="card">
+        <div class="chead">E. coli K-12 (4.6 Mb), one exact 20-mer search</div>
+        <div class="hits-wrap"><table class="hits" style="cursor:default">
+            <thead><tr><th></th><th>FM-index</th><th>Boyer-Moore</th><th>KMP</th></tr></thead>
+            <tbody>
+                <tr><td>Search (locate)</td><td><b>0.61 µs</b></td><td>10.3 ms</td><td>12.9 ms</td></tr>
+                <tr><td>One-time index build</td><td>277 ms</td><td>—</td><td>—</td></tr>
+                <tr><td>Memory</td><td>0.69 bytes/base</td><td>text only</td><td>text only</td></tr>
+            </tbody>
+        </table></div>
+        <p class="note" style="margin-top:12px">These are JMH measurements (warm-up, several forks, error
+            bars), unlike the single live run in Learn mode. Machine, method and caveats:
+            <a href="https://github.com/Dhruv-Sharma29/DNA-Sequence-Matching-Tool/blob/main/docs/04-benchmarks.md">docs/04-benchmarks.md</a>.
+            Raw data: <a href="results/jmh-core.json">jmh-core.json</a> · <a href="results/stats.json">stats.json</a>.</p>
+    </div>
+
+    <div class="plots" style="margin-top:14px">
+        <figure class="card">
+            <img src="results/plots/crossover.png" alt="Queries needed before building the index pays off, by genome size: about 20 to 36 from 1 to 46 Mb" loading="lazy">
+            <figcaption><b>When does the index pay off?</b> Building it costs as much as 20–36
+                Boyer-Moore searches on 1–46 Mb genomes; after that each search is thousands of times faster.</figcaption>
+        </figure>
+        <figure class="card">
+            <img src="results/plots/scaling.png" alt="Query time against genome size: FM-index flat under 1 µs, Boyer-Moore and KMP growing linearly" loading="lazy">
+            <figcaption><b>Scaling.</b> FM-index locate stays at 0.44–0.75 µs from 10 kb to 46 Mb;
+                Boyer-Moore and KMP grow linearly (22 µs → 123 ms). The index is 0.69 bytes/base at every size.</figcaption>
+        </figure>
+        <figure class="card">
+            <img src="results/plots/sampling-tradeoff.png" alt="Index bytes per base against locate time for different Occ and SA sampling rates" loading="lazy">
+            <figcaption><b>Memory vs speed.</b> Sparser sampling saves memory and slows locate:
+                1.94 bytes/base at 0.33 µs down to 0.48 at 3.96 µs. The default (Occ 128, SA 32) is 0.69 at 0.64 µs.</figcaption>
+        </figure>
+        <figure class="card">
+            <img src="results/plots/mismatch-k.png" alt="Search time against number of mismatches k from 0 to 4, growing 5 to 10 times per step" loading="lazy">
+            <figcaption><b>Mismatches.</b> Each extra mismatch costs 5–10× more; a 20 nt CRISPR
+                guide with NGG at k = 4 takes about 8.4 ms on E. coli, both strands.</figcaption>
+        </figure>
+        <figure class="card">
+            <img src="results/plots/online-adversarial.png" alt="Comparisons per base and time of the online algorithms on random and adversarial text" loading="lazy">
+            <figcaption><b>Online algorithms, worst cases (1 Mb).</b> Naive and Boyer-Moore reach 20
+                comparisons per base on adversarial text; KMP never exceeds 2.</figcaption>
+        </figure>
+    </div>
+
+</div>
+<script src="site.js"></script>
+</body>
+</html>

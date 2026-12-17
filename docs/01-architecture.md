@@ -31,7 +31,9 @@ as BWA and Bowtie, built to be measured and verified:
 ├── cli/                      `genomescan` command line (picocli): index, search, crispr
 ├── api/                      Spring Boot: v3 genome search (GenomeRegistry, JobService,
 │                             SearchController, request limits) and the v2 endpoints
-├── frontend/                 Learn mode (HTML, JS, CSS), served by the API
+├── frontend/                 Plain HTML/JS, no build step; served by nginx or bundled into the API
+│                             index.html + search.js (v3 search, igv.js), learn.html + script.js
+│                             (Learn mode), benchmarks.html, site.js (shared), style.css
 ├── data/                     genomes.yaml (accessions + sha256), guides/ (validation guides)
 ├── scripts/                  fetch-genomes.sh, plots.py
 ├── results/                  JMH and stats JSON, plots, Cas-OFFinder comparison outputs
@@ -54,10 +56,15 @@ BED coordinates are 0-based with an exclusive end, as BED defines; TSV is 1-base
 ## Configuration
 
 - `GENOMESCAN_GENOMES_DIR`: directory with one subdirectory of `.fmi` files per genome.
+- `GENOMESCAN_FASTA_DIR`: FASTA files with `.fai` indexes (made by `scripts/fetch-genomes.sh`),
+  served at `/genomes/` for the search page's genome browser, which reads them in byte ranges.
+  Under Docker, nginx serves them instead.
 - `CORS_ALLOWED_ORIGINS`: exact comma-separated origins if the frontend is hosted
   elsewhere, for example `http://localhost:5500` (wildcards are rejected). Same-origin only by default.
 - The H2 console is off by default; the `dev` Spring profile enables it for local debugging.
 - Behind the bundled nginx, the rate limit uses the client address from `X-Forwarded-For`.
+  nginx also sends `X-Forwarded-Port` (the port from the browser's `Host`); without it Tomcat
+  assumes port 80, and same-origin requests from `localhost:3000` fail the CORS check (403).
   Docker binds the API port to localhost, so remote clients reach it only through nginx;
   processes on the host itself could still set that header.
 

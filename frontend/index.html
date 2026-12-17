@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta name="description" content="GenomeScan — FM-index genome search: exact, k-mismatch and CRISPR off-target search on real genomes.">
+    <title>GenomeScan — Genome search</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500;700&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/igv@3.8.10/dist/igv.min.js" integrity="sha256-h7mRripyCXgXLiad1RJ8SV5W31rzEUTf8ZyDEk4vV0Q=" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap v3">
+
+    <header>
+        <div class="logo-block">
+            <div class="logo-helix">🧬</div>
+            <div class="logo-text">
+                <h1>GenomeScan</h1>
+                <p>FM-index genome search · exact, k-mismatch, CRISPR off-targets</p>
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle theme" aria-label="Toggle theme">
+                <span id="theme-icon">🌙</span>
+            </button>
+            <div class="api-status">
+                <div class="sdot" id="sdot"></div>
+                <span id="stxt">Checking API...</span>
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav site-nav">
+        <a class="nav-btn active" href="/">🔍 Genome search</a>
+        <a class="nav-btn" href="learn.html">🎓 Learn mode</a>
+        <a class="nav-btn" href="benchmarks.html">📈 Benchmarks</a>
+    </nav>
+
+    <div class="card">
+        <div class="chead">Search an indexed genome</div>
+        <p class="note">CRISPR mode finds every site where a 15–30 nt spacer matches with up to k mismatches,
+            directly followed by the PAM, on both strands. Pattern mode finds 8–64 nt patterns.
+            New here? <a href="#" id="example">Load an example</a> and press Search.</p>
+
+        <div class="row" style="margin-bottom:12px">
+            <button class="opbtn on" id="mode-crispr" onclick="setMode('crispr')">CRISPR off-targets</button>
+            <button class="opbtn" id="mode-search" onclick="setMode('search')">Pattern search</button>
+        </div>
+
+        <div class="row">
+            <div class="field"><label for="genome">Genome</label><select id="genome"></select></div>
+            <div class="field crispr-only"><label for="pam">PAM (3′, IUPAC)</label><input type="text" id="pam" value="NGG" maxlength="8"></div>
+            <div class="field search-only hidden"><label for="strands">Strands</label>
+                <select id="strands"><option value="both">both</option><option value="+">+ only</option><option value="-">− only</option></select></div>
+            <div class="field"><label for="k">Max mismatches</label>
+                <select id="k"><option>0</option><option>1</option><option>2</option><option selected>3</option><option>4</option></select></div>
+        </div>
+        <div class="field">
+            <label for="queries" id="queries-label">Guides: one per line, spacer or "id spacer"</label>
+            <textarea id="queries" style="height:90px" placeholder="g1 GGCCCCACAGAGCTGGGGTC"></textarea>
+        </div>
+        <button class="btn-run" id="run" onclick="run()">SEARCH →</button>
+        <div class="progress hidden" id="progress"><div></div></div>
+        <div class="status" id="status" role="status"></div>
+    </div>
+
+    <div class="card hidden" id="out" style="margin-top:14px">
+        <div class="chead" style="justify-content:space-between">
+            <span id="out-title">Results</span>
+            <span style="margin-left:auto;font-size:12px">
+                <a id="dl-tsv" href="#">TSV</a> · <a id="dl-bed" href="#">BED</a>
+            </span>
+        </div>
+        <div class="stats-strip" id="summary"></div>
+        <p class="note">Click a row to jump to it in the genome browser. Mismatched bases are underlined in red.
+            Positions are 1-based; downloads follow their formats (TSV 1-based, BED 0-based).</p>
+        <div class="hits-wrap">
+            <table class="hits">
+                <thead><tr><th>Query</th><th>Position</th><th>Strand</th><th>Mismatches</th><th>Site</th></tr></thead>
+                <tbody id="hits"></tbody>
+            </table>
+        </div>
+        <div id="igv-div"></div>
+    </div>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="site.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

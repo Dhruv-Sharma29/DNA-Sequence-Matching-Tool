@@ -100,6 +100,8 @@ header {
     justify-content: space-between;
     border-bottom: 1px solid var(--bdr);
     margin-bottom: 32px;
+    flex-wrap: wrap;   /* narrow screens: the status block drops below the logo */
+    gap: 16px;
 }
 
 .header-right {
@@ -307,6 +309,7 @@ header {
 }
 
 textarea,
+select,
 input[type=text] {
     width: 100%;
     background: var(--bg2);
@@ -327,6 +330,7 @@ textarea {
 }
 
 textarea:focus,
+select:focus,
 input[type=text]:focus {
     border-color: rgba(0, 229, 195, .4);
     background: var(--bg3);
@@ -845,3 +849,27 @@ input[type=text]:focus {
     border: 2px solid rgba(0, 229, 195, .2); border-top-color: var(--teal);
     border-radius: 50%; animation: spin .7s linear infinite; vertical-align: middle;
 }
+/* ─── v3 pages: site navigation, search, benchmarks ───────── */
+a.nav-btn { text-decoration: none; display: inline-block; }
+.site-nav { margin-bottom: 14px; }
+.note { font-size: 12px; color: var(--muted); line-height: 1.7; margin: -4px 0 14px; }
+.note a, .v3 a { color: var(--teal); }
+.v3 select, .v3 input, .v3 textarea { font-family: var(--mono); }
+.v3 .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; }
+.v3 .row .field { flex: 1 1 140px; }
+.v3 .progress { height: 6px; background: var(--bg3); border-radius: 3px; overflow: hidden; margin-top: 12px; }
+.v3 .progress div { height: 100%; width: 0; background: var(--teal); transition: width .2s; }
+.v3 .status { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 10px; min-height: 18px; }
+.v3 .status.err { color: var(--red); }
+.hits { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 12px; }
+.hits th, .hits td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--bdr); white-space: nowrap; }
+.hits th { color: var(--muted); font-weight: 500; }
+.hits tbody tr { cursor: pointer; }
+.hits tbody tr:hover, .hits tbody tr:focus { background: var(--bg2); outline: none; }
+.hits .mm { color: var(--red); font-weight: 700; text-decoration: underline; }
+.hits-wrap { max-height: 420px; overflow: auto; }
+#igv-div { margin-top: 12px; background: #fff; border-radius: 10px; min-height: 60px; }
+.plots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 14px; }
+.plots figure { margin: 0; }
+.plots img { width: 100%; border-radius: 8px; background: #fff; }
+.plots figcaption { font-size: 12px; color: var(--muted); line-height: 1.6; margin-top: 8px; }

@@ -18,5 +18,11 @@ while read -r acc sha; do
     echo "Checksum mismatch for $acc: expected $sha, got $got" >&2
     exit 1
   fi
+  # samtools-style .fai (name, length, offset, bases/line, bytes/line) for the igv.js reference
+  [[ -f "$out.fai" ]] || LC_ALL=C awk '
+    /^>/ { if (name) print name "\t" len "\t" start "\t" lb "\t" lb + 1
+           name = substr($1, 2); off += length($0) + 1; start = off; len = 0; lb = 0; next }
+    { if (!lb) lb = length($0); len += length($0); off += length($0) + 1 }
+    END { print name "\t" len "\t" start "\t" lb "\t" lb + 1 }' "$out" > "$out.fai"
   echo "$acc OK"
 done

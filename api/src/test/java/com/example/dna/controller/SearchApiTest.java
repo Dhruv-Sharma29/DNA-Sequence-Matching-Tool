@@ -48,6 +48,9 @@ class SearchApiTest {
             FmIndex.build("chr1", PackedSequence.of(chr1)).save(dir.resolve("chr1.fmi"));
             FmIndex.build("chr2", PackedSequence.of(chr2)).save(dir.resolve("chr2.fmi"));
             registry.add("genomescan.genomes-dir", () -> dir.getParent().toString());
+            Path fasta = Files.createTempDirectory("genomescan-fasta");
+            Files.writeString(fasta.resolve("chr1.fasta"), ">chr1\n" + chr1 + "\n");
+            registry.add("genomescan.fasta-dir", fasta::toString);
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }
@@ -164,6 +167,18 @@ class SearchApiTest {
                 .andExpect(jsonPath("$.results[1].start").value(500))
                 .andExpect(jsonPath("$.results[1].strand").value("-"))
                 .andExpect(jsonPath("$.results[1].target").value("cACGgATAAAGATGAGACGCTGG"));
+    }
+
+    @Test
+    void servesThePagesAndTheFastaForTheGenomeBrowser() throws Exception {
+        for (String page : new String[]{"/index.html", "/learn.html", "/benchmarks.html", "/search.js", "/results/stats.json"})
+            mvc.perform(get(page)).andExpect(status().isOk());
+        // igv.js reads the reference in byte ranges
+        mvc.perform(get("/genomes/chr1.fasta").header("Range", "bytes=6-15"))
+                .andExpect(status().isPartialContent())
+                .andExpect(content().string(chr1.substring(0, 10)));
+        mvc.perform(get("/genomes/missing.fasta.fai")).andExpect(status().isNotFound());
+        mvc.perform(get("/no-such-page.js")).andExpect(status().isNotFound());
     }
 
     @Test

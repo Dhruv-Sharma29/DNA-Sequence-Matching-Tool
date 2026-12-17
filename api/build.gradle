@@ -21,4 +21,8 @@ dependencies {
 // Bundle the frontend so the default browser workflow needs no cross-origin access.
 tasks.named('processResources') {
     from(rootProject.file('frontend')) { into 'static' }
+    from(rootProject.file('results')) { into 'static/results'; include 'plots/*.png', '*.json' }   // Benchmarks page
 }
+
+// Run from the repo root so data/... paths in the README resolve.
+tasks.named('bootRun') { workingDir = rootProject.projectDir }

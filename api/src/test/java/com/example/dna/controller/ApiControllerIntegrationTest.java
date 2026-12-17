@@ -178,7 +178,7 @@ class ApiControllerIntegrationTest {
         mvc.perform(get("/index.html"))
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("GenomeScan")));
-        mvc.perform(get("/script.js"))
+        mvc.perform(get("/site.js"))
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("const API = '/api'")));
     }

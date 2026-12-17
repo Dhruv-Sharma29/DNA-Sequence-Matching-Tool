@@ -1,6 +1,6 @@
-# Benchmark results
+# 04 — Benchmarks
 
-Everything here comes from one command (about 25 minutes on the machine below):
+Everything in `results/` comes from one command (about 25 minutes on the machine below):
 
 ```bash
 scripts/fetch-genomes.sh      # once: E. coli from NCBI, checksum-verified
@@ -8,10 +8,10 @@ make results                  # JMH suite + stats + every figure (needs matplotl
 make plots                    # figures only, from the committed JSON
 ```
 
-- `jmh-core.json`: raw JMH output (all timings).
-- `stats.json`: numbers that are not timings, from `./gradlew :core:benchStats`
+- `results/jmh-core.json`: raw JMH output (all timings).
+- `results/stats.json`: numbers that are not timings, from `./gradlew :core:benchStats`
   (index sizes, bytes allocated while building, comparison counts).
-- `plots/*.png`: drawn by `scripts/plots.py` from those two files.
+- `results/plots/*.png`: drawn by `scripts/plots.py` from those two files.
 
 ## Machine
 
@@ -35,7 +35,7 @@ make plots                    # figures only, from the committed JSON
 
 ## Week 7: scaling, trade-offs, worst cases (17 Dec 2026)
 
-### Crossover: when does building the index pay off? (`plots/crossover.png`)
+### Crossover: when does building the index pay off? (`results/plots/crossover.png`)
 
 Queries needed before the build time is recovered = build time ÷ (online query − FM locate),
 exact 20-mers on random genomes:
@@ -53,7 +53,7 @@ tens; it creeps up because SA-IS gets slower per base as the working set outgrow
 the CPU caches. Below 1 Mb a build takes milliseconds and single-shot timing is
 dominated by JIT and GC noise (±86% at 100 kb), so those points are not reliable.
 
-### Scaling (`plots/scaling.png`)
+### Scaling (`results/plots/scaling.png`)
 
 - FM-index query time barely moves with genome size: locate 0.44 → 0.75 µs and count
   0.23 → 0.37 µs from 10 kb to 46 Mb (4,600× more sequence).
@@ -61,7 +61,7 @@ dominated by JIT and GC noise (±86% at 100 kb), so those points are not reliabl
 - Index size is 0.69 bytes/base at every size. Building allocates ~22 bytes per base
   in total (all allocations summed, not peak heap).
 
-### Memory vs speed (`plots/sampling-tradeoff.png`, E. coli)
+### Memory vs speed (`results/plots/sampling-tradeoff.png`, E. coli)
 
 | Occ every | SA every | Bytes/base | Locate (µs) |
 |---|---|---|---|
@@ -75,7 +75,7 @@ SA sampling drives locate time (each hit walks up to SA − 1 steps); Occ spacin
 the cost of every step. Beyond Occ 128 the extra memory saved is small and queries slow
 quickly, which is why 128/32 is the default.
 
-### Mismatches (`plots/mismatch-k.png`, E. coli, both strands)
+### Mismatches (`results/plots/mismatch-k.png`, E. coli, both strands)
 
 | k | 0 | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|---|
@@ -88,9 +88,9 @@ it only fixes two of 23 positions, and `N` lets every base through. At k = 4 a g
 takes ~8.4 ms, still fast enough to screen many guides interactively on a bacterial
 genome.
 
-### Online algorithms on adversarial text (`plots/online-adversarial.png`, 1 Mb)
+### Online algorithms on adversarial text (`results/plots/online-adversarial.png`, 1 Mb)
 
-Comparisons per text base (from `stats.json`): Naive reaches 20 on `A…A` with pattern
+Comparisons per text base (from `results/stats.json`): Naive reaches 20 on `A…A` with pattern
 `A×19 C`; Boyer-Moore (bad-character rule only) reaches 20 on `A…A` with `C A×19`;
 KMP never exceeds 2. Time does not follow comparisons one to one: Naive's worst case
 costs only 1.3× its random-text time (4.3 vs 3.3 ms) because its comparisons are cheap
@@ -104,9 +104,25 @@ The suite was run twice. With 1 warm-up shot, the scaling builds had ±300% inte
 (SA-IS was not yet JIT-compiled), so builds now use 3 warm-up + 5 measured shots.
 Across the two runs, the other 113 results changed by a median of 1.0% (max 11.8%).
 
-## Week 4 results (earlier run, kept for reference)
+### Human chr21 index (single run)
 
-These came from the Week 4 run; `jmh-core.json` now holds the Week 7 run, whose E. coli
+Human chr21 (46.7 Mb): index built in 4.0 s (single run, under 1 GB of memory), 32 MB on disk.
+
+## Figures
+
+| | |
+|---|---|
+| ![Scaling](../results/plots/scaling.png) | ![Memory vs speed](../results/plots/sampling-tradeoff.png) |
+| ![Mismatches](../results/plots/mismatch-k.png) | ![Online algorithms on adversarial text](../results/plots/online-adversarial.png) |
+
+---
+
+## Week 4 results (historical)
+
+<details>
+<summary>Earlier run, kept for reference</summary>
+
+These came from the Week 4 run; `results/jmh-core.json` now holds the Week 7 run, whose E. coli
 numbers agree within a few percent except the FM-index build (322 ± 56 → 277 ± 27 ms).
 That difference was not traced to a cause; single-shot build timings vary between runs.
 
@@ -144,3 +160,5 @@ Mean ± 99.9% confidence interval as reported by JMH (10 measurements: 2 forks �
 - The Naive 12-mer result has a wide interval (±23%): treat it as ~16–19 ms.
 - Index size on E. coli: 0.69 bytes per base (measured by `EcoliValidationTest`),
   against 4 bytes per base for a plain `int[]` suffix array.
+
+</details>

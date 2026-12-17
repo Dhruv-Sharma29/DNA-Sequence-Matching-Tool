@@ -94,4 +94,25 @@ class FmIndexProperties {
         assertEquals(0, fm.textLength());
         assertEquals(0, fm.count("A"));
     }
+
+    /** Every sampling setting gives the same exact answers; only size and speed change. */
+    @Property(tries = 300)
+    void anySamplingRateIsExact(@ForAll @Chars({'A', 'C', 'G', 'T', 'N'}) @StringLength(max = 1500) String text,
+                                @ForAll @Chars({'A', 'C', 'G', 'T'}) @StringLength(min = 1, max = 5) String pattern,
+                                @ForAll @IntRange(min = 5, max = 10) int occLog2,
+                                @ForAll @IntRange(min = 1, max = 100) int saStep) {
+        FmIndex fm = FmIndex.build("t", PackedSequence.of(text), 1 << occLog2, saStep);
+        int[] expected = oracle(text, pattern);
+        assertArrayEquals(expected, fm.locate(pattern));
+        assertEquals(expected.length, fm.count(pattern));
+    }
+
+    @Example
+    void rejectsInvalidSamplingRates() {
+        PackedSequence seq = PackedSequence.of("ACGT");
+        assertThrows(IllegalArgumentException.class, () -> FmIndex.build("t", seq, 16, 32));  // below one word
+        assertThrows(IllegalArgumentException.class, () -> FmIndex.build("t", seq, 96, 32));  // not a power of two
+        assertThrows(IllegalArgumentException.class, () -> FmIndex.build("t", seq, 128, 0));
+        assertEquals(1, FmIndex.build("t", seq, 32, 1).locate("CG")[0]); // full suffix array
+    }
 }

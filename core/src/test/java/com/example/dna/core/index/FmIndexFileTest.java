@@ -59,6 +59,18 @@ class FmIndexFileTest {
     }
 
     @Example
+    void samplingRatesSurviveSaveAndLoad() throws IOException {
+        String text = "ACGTTGCANNACGGT".repeat(200);
+        Path file = tempFile();
+        FmIndex.build("s", PackedSequence.of(text), 64, 7).save(file);
+        FmIndex loaded = FmIndex.load(file);
+        assertEquals(64, loaded.occStep());
+        assertEquals(7, loaded.saStep());
+        assertArrayEquals(FmIndexProperties.oracle(text, "ACGG"), loaded.locate("ACGG"));
+        Files.delete(file);
+    }
+
+    @Example
     void rejectsWrongMagicVersionAndTruncation() throws IOException {
         Path file = tempFile();
         FmIndex.build("x", PackedSequence.of("ACGTNNACGTACGT".repeat(50))).save(file);

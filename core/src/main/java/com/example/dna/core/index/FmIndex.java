@@ -17,7 +17,7 @@ import java.util.List;
  * FM-index over one sequence: BWT, C table, checkpointed occurrence counts and
  * a sampled suffix array. Built once (SA-IS, linear time); each query then costs
  * O(m) rank queries to count hits, independent of genome size, plus at most
- * {@link #SA_STEP} - 1 LF steps to locate each hit.
+ * saStep - 1 LF steps to locate each hit.
  *
  * <p>Symbols: $=0, A=1, C=2, G=3, T=4, N=5. N is a real symbol of the index,
  * not replaced by a base, so a pattern of A/C/G/T can never match across an
@@ -28,8 +28,8 @@ import java.util.List;
  *   <li>BWT at 2 bits per row (A,C,G,T = 0..3). The single $ row and the N rows
  *       store 0 and are listed separately: N rows as sorted intervals, which stay
  *       few because suffixes inside an N run sort next to each other.</li>
- *   <li>Occ checkpoints every {@link #OCC_STEP} rows for A,C,G,T (4 ints per 128 rows).</li>
- *   <li>SA values for text positions divisible by {@link #SA_STEP}, found via a
+ *   <li>Occ checkpoints every occStep rows for A,C,G,T (default 128: 4 ints per 128 rows).</li>
+ *   <li>SA values for text positions divisible by saStep (default 32), found via a
  *       bit vector with per-word rank counts.</li>
  * </ul>
  *
@@ -39,10 +39,10 @@ import java.util.List;
  */
 public final class FmIndex {
 
-    /** Occurrence counts are stored every OCC_STEP BWT rows (a multiple of 32 bases per word). */
-    static final int OCC_STEP = 128;
-    /** Suffix array values are kept for text positions that are multiples of SA_STEP. */
-    static final int SA_STEP = 32;
+    /** Default Occ checkpoint spacing in BWT rows. Must be a power of two, at least 32 (one word). */
+    public static final int DEFAULT_OCC_STEP = 128;
+    /** Default SA sampling: keep SA values for text positions that are multiples of this. */
+    public static final int DEFAULT_SA_STEP = 32;
 
     private static final int SYMBOLS = 6; // $ A C G T N
     private static final long EVEN_BITS = 0x5555555555555555L;
@@ -50,20 +50,24 @@ public final class FmIndex {
     private static final int VERSION = 1;
 
     private final String name;
+    private final int occStep, occShift, saStep;
     private final int rows;            // text length + 1 (the $ row)
     private final int dollarRow;
     private final int[] c;             // c[s] = number of symbols < s in the text
     private final LongBuffer bwt;      // 2-bit codes, 32 rows per long
-    private final IntBuffer occ;       // occ[block * 4 + code] = code count among real bases in bwt[0, block * OCC_STEP)
+    private final IntBuffer occ;       // occ[block * 4 + code] = code count among real bases in bwt[0, block * occStep)
     private final IntBuffer nStart, nEnd, nBefore; // N rows: intervals [start, end); nBefore[k] = N rows in intervals < k
-    private final LongBuffer sampled;  // bit r set if sa[r] % SA_STEP == 0
+    private final LongBuffer sampled;  // bit r set if sa[r] % saStep == 0
     private final IntBuffer sampledBefore; // set bits in sampled[0, w)
     private final IntBuffer samples;   // sa[r] for sampled rows, in row order
 
-    private FmIndex(String name, int rows, int dollarRow, int[] c, LongBuffer bwt, IntBuffer occ,
+    private FmIndex(String name, int occStep, int saStep, int rows, int dollarRow, int[] c, LongBuffer bwt, IntBuffer occ,
                     IntBuffer nStart, IntBuffer nEnd, IntBuffer nBefore,
                     LongBuffer sampled, IntBuffer sampledBefore, IntBuffer samples) {
         this.name = name;
+        this.occStep = occStep;
+        this.occShift = Integer.numberOfTrailingZeros(occStep);
+        this.saStep = saStep;
         this.rows = rows;
         this.dollarRow = dollarRow;
         this.c = c;
@@ -83,6 +87,18 @@ public final class FmIndex {
 
     /** @param name sequence name kept with the index, e.g. the FASTA ID ("NC_000913.3") */
     public static FmIndex build(String name, PackedSequence seq) {
+        return build(name, seq, DEFAULT_OCC_STEP, DEFAULT_SA_STEP);
+    }
+
+    /**
+     * Build with explicit sampling rates: the memory/speed trade-off. Smaller steps
+     * mean a bigger index and faster queries.
+     *
+     * @param occStep Occ checkpoint spacing: a power of two from 32 to 4096
+     * @param saStep  SA sampling: 1 (full suffix array) to 1024
+     */
+    public static FmIndex build(String name, PackedSequence seq, int occStep, int saStep) {
+        checkSteps(occStep, saStep);
         int n = seq.length() + 1;
         byte[] text = new byte[n];
         for (int i = 0; i < seq.length(); i++)
@@ -97,12 +113,12 @@ public final class FmIndex {
         for (int s = 1; s < SYMBOLS; s++) c[s] = c[s - 1] + count[s - 1];
 
         long[] bwt = new long[(n + 31) >>> 5];
-        int[] occ = new int[(n / OCC_STEP + 1) * 4];
+        int[] occ = new int[(n / occStep + 1) * 4];
         IntList nStart = new IntList(), nEnd = new IntList();
         int[] running = new int[4];
         int dollarRow = -1;
         for (int r = 0; r <= n; r++) {
-            if (r % OCC_STEP == 0) System.arraycopy(running, 0, occ, (r / OCC_STEP) * 4, 4);
+            if (r % occStep == 0) System.arraycopy(running, 0, occ, (r / occStep) * 4, 4);
             if (r == n) break;
             int sym = sa[r] == 0 ? 0 : text[sa[r] - 1];
             if (sym == 0) {
@@ -121,14 +137,14 @@ public final class FmIndex {
         long[] sampled = new long[(n + 63) >>> 6];
         int sampleCount = 0;
         for (int r = 0; r < n; r++)
-            if (sa[r] % SA_STEP == 0) { sampled[r >>> 6] |= 1L << r; sampleCount++; }
+            if (sa[r] % saStep == 0) { sampled[r >>> 6] |= 1L << r; sampleCount++; }
         int[] sampledBefore = new int[sampled.length];
         for (int w = 1; w < sampled.length; w++)
             sampledBefore[w] = sampledBefore[w - 1] + Long.bitCount(sampled[w - 1]);
         int[] samples = new int[sampleCount];
-        for (int r = 0, k = 0; r < n; r++) if (sa[r] % SA_STEP == 0) samples[k++] = sa[r];
+        for (int r = 0, k = 0; r < n; r++) if (sa[r] % saStep == 0) samples[k++] = sa[r];
 
-        return new FmIndex(name, n, dollarRow, c, LongBuffer.wrap(bwt), IntBuffer.wrap(occ),
+        return new FmIndex(name, occStep, saStep, n, dollarRow, c, LongBuffer.wrap(bwt), IntBuffer.wrap(occ),
                 IntBuffer.wrap(nStart.toArray()), IntBuffer.wrap(nEnd.toArray()), IntBuffer.wrap(nBefore),
                 LongBuffer.wrap(sampled), IntBuffer.wrap(sampledBefore), IntBuffer.wrap(samples));
     }
@@ -161,8 +177,8 @@ public final class FmIndex {
             int row = r, steps = 0;
             while (!isSampled(row)) { // walk back through the text until a sampled position
                 row = lf(row);
-                if (++steps >= SA_STEP) // a sound index always reaches a sample sooner
-                    throw new IllegalStateException("Corrupt index: no SA sample within " + SA_STEP + " steps");
+                if (++steps >= saStep) // a sound index always reaches a sample sooner
+                    throw new IllegalStateException("Corrupt index: no SA sample within " + saStep + " steps");
             }
             hits[r - lo] = samples.get(sampledRank(row)) + steps;
         }
@@ -179,6 +195,21 @@ public final class FmIndex {
     public long sizeInBytes() {
         return bwt.capacity() * 8L + occ.capacity() * 4L + (nStart.capacity() + nEnd.capacity() + nBefore.capacity()) * 4L
                 + sampled.capacity() * 8L + sampledBefore.capacity() * 4L + samples.capacity() * 4L;
+    }
+
+    public int occStep() {
+        return occStep;
+    }
+
+    public int saStep() {
+        return saStep;
+    }
+
+    private static void checkSteps(int occStep, int saStep) {
+        if (occStep < 32 || occStep > 4096 || Integer.bitCount(occStep) != 1)
+            throw new IllegalArgumentException("occStep must be a power of two from 32 to 4096: " + occStep);
+        if (saStep < 1 || saStep > 1024)
+            throw new IllegalArgumentException("saStep must be 1 to 1024: " + saStep);
     }
 
     // ─── Queries ─────────────────────────────────────────────
@@ -212,7 +243,7 @@ public final class FmIndex {
 
     /** Occurrences of base code (0..3) in bwt[0, row), excluding the $ and N rows. */
     private int occ(int code, int row) {
-        int block = row / OCC_STEP, start = block * OCC_STEP;
+        int block = row >>> occShift, start = block << occShift;
         int count = occ.get(block * 4 + code);
         long pattern = code * EVEN_BITS; // the code repeated in every 2-bit slot
         int r = start;
@@ -259,7 +290,7 @@ public final class FmIndex {
 
     // ─── File format ─────────────────────────────────────────
     //
-    // Little-endian. Header: magic, version, rows, dollarRow, OCC_STEP, SA_STEP,
+    // Little-endian. Header: magic, version, rows, dollarRow, occStep, saStep,
     // c[6], name length + UTF-8 name, padded to 8 bytes. Then each array as
     // (long element count, elements), each section padded to 8 bytes so views
     // of the mapped file stay aligned.
@@ -268,7 +299,7 @@ public final class FmIndex {
     public void save(Path path) throws IOException {
         byte[] nameBytes = name.getBytes(StandardCharsets.UTF_8);
         ByteBuffer header = ByteBuffer.allocate(align8(4 * 12 + 4 + nameBytes.length)).order(ByteOrder.LITTLE_ENDIAN);
-        header.putInt(MAGIC).putInt(VERSION).putInt(rows).putInt(dollarRow).putInt(OCC_STEP).putInt(SA_STEP);
+        header.putInt(MAGIC).putInt(VERSION).putInt(rows).putInt(dollarRow).putInt(occStep).putInt(saStep);
         for (int x : c) header.putInt(x);
         header.putInt(nameBytes.length).put(nameBytes);
         try (FileChannel ch = FileChannel.open(path, StandardOpenOption.CREATE, StandardOpenOption.WRITE,
@@ -294,18 +325,18 @@ public final class FmIndex {
                 if (buf.getInt() != MAGIC) throw new IOException("Not a GenomeScan FM-index: " + path);
                 int version = buf.getInt();
                 if (version != VERSION) throw new IOException("Unsupported index version " + version + " (expected " + VERSION + ")");
-                int rows = buf.getInt(), dollarRow = buf.getInt();
-                if (buf.getInt() != OCC_STEP || buf.getInt() != SA_STEP)
-                    throw new IOException("Index was built with different sampling rates");
+                int rows = buf.getInt(), dollarRow = buf.getInt(), occStep = buf.getInt(), saStep = buf.getInt();
+                checkSteps(occStep, saStep);
                 int[] c = new int[SYMBOLS];
                 for (int s = 0; s < SYMBOLS; s++) c[s] = buf.getInt();
                 byte[] nameBytes = new byte[buf.getInt()];
                 buf.get(nameBytes);
                 buf.position(align8(buf.position()));
-                FmIndex fm = new FmIndex(new String(nameBytes, StandardCharsets.UTF_8), rows, dollarRow, c,
+                FmIndex fm = new FmIndex(new String(nameBytes, StandardCharsets.UTF_8), occStep, saStep, rows, dollarRow, c,
                         readLongs(buf), readInts(buf), readInts(buf), readInts(buf), readInts(buf),
                         readLongs(buf), readInts(buf), readInts(buf));
-                if (buf.hasRemaining() || fm.bwt.capacity() != (rows + 31) >>> 5)
+                if (buf.hasRemaining() || fm.bwt.capacity() != (rows + 31) >>> 5
+                        || fm.occ.capacity() != (rows / occStep + 1) * 4)
                     throw new IOException("Corrupt index (unexpected size): " + path);
                 return fm;
             } catch (BufferUnderflowException | IndexOutOfBoundsException | IllegalArgumentException | ArithmeticException e) {

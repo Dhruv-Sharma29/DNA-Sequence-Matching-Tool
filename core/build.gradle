@@ -23,5 +23,15 @@ jmh {
     jmhVersion = '1.37'
     resultFormat = 'JSON'
     resultsFile = rootProject.file('results/jmh-core.json')
-    jvmArgsAppend = ["-Dgenomescan.data=${rootProject.file('data').path}".toString(), '-Xmx2g']
+    jvmArgsAppend = ["-Dgenomescan.data=${rootProject.file('data').path}".toString(), '-Xmx3g']
+}
+
+// Non-timing numbers for the plots (index sizes, comparison counts): results/stats.json
+tasks.register('benchStats', JavaExec) {
+    group = 'benchmark'
+    classpath = sourceSets.jmh.runtimeClasspath
+    mainClass = 'com.example.dna.core.bench.BenchStats'
+    args rootProject.file('results/stats.json').path
+    systemProperty 'genomescan.data', rootProject.file('data').path
+    maxHeapSize = '3g'
 }

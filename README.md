@@ -92,7 +92,9 @@ GenomeScan/
 ├── data/genomes.yaml             # Reference genome accessions + sha256 (FASTA not committed)
 ├── data/guides/                  # CRISPR guide sets used for validation
 ├── scripts/fetch-genomes.sh      # Download from NCBI and verify checksums
-├── results/                      # JMH output + machine specs; Cas-OFFinder comparison outputs
+├── Makefile                      # make results: benchmarks + stats + every plot
+├── scripts/plots.py              # Draws results/plots/*.png from the JSON results
+├── results/                      # JMH + stats JSON, plots, machine specs; Cas-OFFinder outputs
 ├── validation/                   # Cas-OFFinder comparison script + procedure
 ├── frontend/                     # index.html, script.js, style.css (served by api)
 ├── Dockerfile                    # Multi-stage build of :api
@@ -200,16 +202,23 @@ TSV is 1-based and inclusive, as genome browsers display positions.
 
 ---
 
-## ⚡ Index performance (E. coli K-12, JMH)
+## ⚡ Index performance (JMH)
 
-| | FM-index | Boyer-Moore | KMP |
+![Queries until the index pays for itself](results/plots/crossover.png)
+
+| E. coli K-12 | FM-index | Boyer-Moore | KMP |
 |---|---|---|---|
-| One exact 20-mer query (locate) | **0.64 µs** | 11.2 ms | 13.6 ms |
-| One-time build | 322 ms | — | — |
+| One exact 20-mer query (locate) | **0.63 µs** | 10.3 ms | 12.9 ms |
+| One-time build | 264 ms | — | — |
 | Memory | 0.69 bytes/base | text only | text only |
 
-Indexing pays for itself after about 30 queries. Full tables, confidence
-intervals, machine specs and how to reproduce: [results/README.md](results/README.md).
+- From 1 to 46 Mb, the index pays for itself after about **20–36 queries**.
+- FM-index query time stays under 1 µs from 10 kb to 46 Mb; online search grows linearly.
+- CRISPR guide with up to 4 mismatches on E. coli: ~8.5 ms (each extra mismatch costs 5–10×).
+
+All figures (scaling, memory/speed trade-off, mismatches, worst cases of the online
+algorithms) regenerate with `make results`; tables, machine and caveats are in
+[results/README.md](results/README.md).
 
 ---
 

@@ -4,6 +4,7 @@ COPY gradlew settings.gradle build.gradle ./
 COPY gradle ./gradle
 COPY core ./core
 COPY api ./api
+COPY cli ./cli
 COPY frontend ./frontend
 RUN chmod +x gradlew && ./gradlew :api:bootJar --no-daemon
 

@@ -151,7 +151,11 @@ public final class FmIndex {
     /** Sorted 0-based start positions of the pattern on the forward strand. */
     public int[] locate(CharSequence pattern) {
         long range = range(pattern);
-        int lo = (int) (range >>> 32), hi = (int) (range & 0xffffffffL);
+        return locateRows((int) (range >>> 32), (int) (range & 0xffffffffL));
+    }
+
+    /** Sorted text positions of SA rows [lo, hi). */
+    int[] locateRows(int lo, int hi) {
         int[] hits = new int[hi - lo];
         for (int r = lo; r < hi; r++) {
             int row = r, steps = 0;
@@ -193,6 +197,17 @@ public final class FmIndex {
             hi = c[code + 1] + occ(code, hi);
         }
         return lo < hi ? (long) lo << 32 | hi : 0;
+    }
+
+    /** Number of SA rows; [0, rows()) is the range of the empty pattern. */
+    int rows() {
+        return rows;
+    }
+
+    /** One backward-search step: prepend base code (0..3) to the range [lo, hi). Packed lo << 32 | hi, or 0 if empty. */
+    long extend(int code, int lo, int hi) {
+        int newLo = c[code + 1] + occ(code, lo), newHi = c[code + 1] + occ(code, hi);
+        return newLo < newHi ? (long) newLo << 32 | newHi : 0;
     }
 
     /** Occurrences of base code (0..3) in bwt[0, row), excluding the $ and N rows. */

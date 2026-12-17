@@ -59,9 +59,13 @@ GenomeScan/
 ├── core/                         # Plain Java library, no Spring (jqwik property tests)
 │   ├── src/jmh/                      # JMH benchmarks (./gradlew :core:jmh)
 │   └── src/main/java/com/example/dna/core/
+│       ├── crispr/
+│       │   ├── CrisprSearch.java         # Spacer + PAM, ≤k spacer mismatches, both strands
+│       │   └── OffTargetFormat.java      # BED6 (0-based) and TSV (1-based) output
 │       ├── index/
 │       │   ├── SuffixArray.java          # SA-IS (linear) + prefix doubling (reference)
-│       │   └── FmIndex.java              # 2-bit BWT + Occ + sampled SA; save/mmap load
+│       │   ├── FmIndex.java              # 2-bit BWT + Occ + sampled SA; save/mmap load
+│       │   └── MismatchSearch.java       # k-mismatch backtracking with lower-bound pruning
 │       ├── io/
 │       │   ├── PackedSequence.java       # 2 bits/base + N-run mask, exact coordinates
 │       │   ├── FastaReader.java          # Streaming multi-record FASTA / FASTA.gz
@@ -75,6 +79,7 @@ GenomeScan/
 │       └── search/
 │           └── StrandedSearch.java       # Both strands, + strand coordinates
 │
+├── cli/                          # `genomescan` command line (picocli): index, search, crispr
 ├── api/                          # Spring Boot REST API, depends on core
 │   └── src/main/java/com/example/dna/
 │       ├── config/AlgorithmConfig.java   # Registers core algorithms as beans
@@ -85,6 +90,7 @@ GenomeScan/
 │       └── service/MatcherService.java   # Strategy dispatch
 │
 ├── data/genomes.yaml             # Reference genome accessions + sha256 (FASTA not committed)
+├── data/guides/                  # CRISPR guide sets used for validation
 ├── scripts/fetch-genomes.sh      # Download from NCBI and verify checksums
 ├── results/                      # JMH output + machine specs (results/README.md)
 ├── frontend/                     # index.html, script.js, style.css (served by api)
@@ -169,6 +175,30 @@ docker compose up --build
 
 ---
 
+## 🧬 Command line: index once, search many times
+
+```bash
+./gradlew :cli:installDist
+alias genomescan=cli/build/install/genomescan/bin/genomescan
+
+scripts/fetch-genomes.sh                                  # E. coli K-12 from NCBI, checksum-verified
+genomescan index data/genomes/NC_000913.3.fasta idx/      # one .fmi file per FASTA record
+genomescan search idx/ GAATTC                             # exact, both strands
+genomescan search idx/ GACGCATAAAGATGAGACGC -k 2          # up to 2 mismatches
+genomescan crispr idx/ --guides data/guides/ecoli-validation.tsv --pam NGG -k 4 --format bed
+```
+
+CRISPR mode reports every site where a spacer matches with at most k mismatches
+and is directly followed by the PAM (3′ PAM, e.g. SpCas9 `NGG`), on both strands.
+The PAM must match; mismatches are only counted in the spacer, and shown in lower
+case in the TSV `target` column. N in the genome never matches. No off-target
+score (such as CFD) is computed yet.
+
+Coordinates: BED is 0-based with an exclusive end, as the BED format defines;
+TSV is 1-based and inclusive, as genome browsers display positions.
+
+---
+
 ## ⚡ Index performance (E. coli K-12, JMH)
 
 | | FM-index | Boyer-Moore | KMP |
@@ -191,6 +221,9 @@ intervals, machine specs and how to reproduce: [results/README.md](results/READM
 | `PackedSequenceProperties` (core) | 6 | jqwik | 2-bit round trip, N mask, reverse complement, sub-sequences |
 | `FastaReaderTest` (core) | 6 | jqwik | Round trip over line widths, CRLF, gzip; comments, limits, malformed input |
 | `SuffixArrayProperties` (core) | 7 | jqwik | SA-IS and prefix doubling vs sorting every suffix directly and vs each other, incl. long repeats and no-sentinel input |
+| `MismatchSearchProperties` (core) | 6 | jqwik | k-mismatch search vs scoring every window, both strands: plain patterns, periodic text, spacer + IUPAC PAM, k = 0 equals exact search |
+| `CrisprSearchTest` / `EcoliCrisprValidationTest` (core) | 3 + 1 | JUnit 5 | Strand, coordinates, lower-case mismatches, BED/TSV; all 30 E. coli guides (NGG, ≤4 mismatches) identical to an independent brute-force scan |
+| `GenomeScanTest` (cli) | 2 | JUnit 5 | FASTA → index directory → search / crispr output, error messages |
 | `FmIndexFileTest` (core) | 3 | jqwik | Save → memory-map → query equals the in-memory index; bad magic, version, truncation rejected |
 | `FmIndexProperties` (core) | 7 | jqwik | Count and locate vs an `indexOf` oracle, across Occ/SA-sample boundaries; no hits across N runs; both strands vs online search |
 | `EcoliValidationTest` (core) | 1 | JUnit 5 | FM-index vs Naive on the real E. coli K-12 genome (NC_000913.3), 204 patterns, both strands. Skipped unless `scripts/fetch-genomes.sh` has run |

@@ -83,6 +83,8 @@ GenomeScan/
 │       ├── model/ · repository/          # SearchHistory (JPA, in-memory H2)
 │       └── service/MatcherService.java   # Strategy dispatch
 │
+├── data/genomes.yaml             # Reference genome accessions + sha256 (FASTA not committed)
+├── scripts/fetch-genomes.sh      # Download from NCBI and verify checksums
 ├── frontend/                     # index.html, script.js, style.css (served by api)
 ├── Dockerfile                    # Multi-stage build of :api
 ├── docker-compose.yml            # Backend + nginx frontend
@@ -175,6 +177,7 @@ docker compose up --build
 | `FastaReaderTest` (core) | 6 | jqwik | Round trip over line widths, CRLF, gzip; comments, limits, malformed input |
 | `SuffixArrayProperties` (core) | 3 | jqwik | Prefix doubling vs sorting every suffix directly, incl. long repeats |
 | `FmIndexProperties` (core) | 7 | jqwik | Count and locate vs an `indexOf` oracle, across Occ/SA-sample boundaries; no hits across N runs; both strands vs online search |
+| `EcoliValidationTest` (core) | 1 | JUnit 5 | FM-index vs Naive on the real E. coli K-12 genome (NC_000913.3), 204 patterns, both strands. Skipped unless `scripts/fetch-genomes.sh` has run |
 | `StrandedSearchProperties` (core) | 3 | jqwik | Both-strand hits vs brute force, palindromes, coordinates |
 | `MatcherServiceTest` (api) | 23 | Mockito | Service dispatch, DNA utilities, history persistence |
 | `ApiControllerIntegrationTest` (api) | 20 | MockMvc + SpringBootTest | All endpoints, validation, FASTA upload |

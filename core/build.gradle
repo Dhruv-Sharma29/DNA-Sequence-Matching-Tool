@@ -1,0 +1,13 @@
+// Plain Java library: no Spring. The CLI, API and benchmarks all depend on this.
+plugins {
+    id 'java-library'
+}
+
+description = 'GenomeScan core: sequence I/O, online matching, strand-aware search'
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.14.5')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testImplementation 'net.jqwik:jqwik:1.10.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}

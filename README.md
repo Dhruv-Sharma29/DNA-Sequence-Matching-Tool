@@ -56,49 +56,35 @@
 
 ```
 GenomeScan/
-├── frontend/
-│   ├── index.html              # Main SPA with 9 tabs
-│   ├── script.js               # UI logic, Chart.js, visualization engine
-│   └── style.css               # Dark/light theme, animations
+├── core/                         # Plain Java library, no Spring (jqwik property tests)
+│   └── src/main/java/com/example/dna/core/
+│       ├── io/
+│       │   ├── PackedSequence.java       # 2 bits/base + N-run mask, exact coordinates
+│       │   ├── FastaReader.java          # Streaming multi-record FASTA / FASTA.gz
+│       │   └── FastaRecord.java
+│       ├── online/
+│       │   ├── StringMatchingStrategy.java   # Strategy Pattern interface
+│       │   ├── NaiveStrategy.java · KmpStrategy.java · RabinKarpStrategy.java
+│       │   ├── BoyerMooreStrategy.java · ZAlgorithmStrategy.java
+│       │   ├── AhoCorasickStrategy.java      # ★ Trie + failure links
+│       │   └── MatchResult.java              # positions, comparisons, time
+│       └── search/
+│           └── StrandedSearch.java       # Both strands, + strand coordinates
 │
-├── src/main/java/com/example/dna/
-│   ├── algorithms/
-│   │   ├── StringMatchingStrategy.java   # Strategy Pattern interface
-│   │   ├── NaiveStrategy.java
-│   │   ├── KmpStrategy.java
-│   │   ├── RabinKarpStrategy.java
-│   │   ├── BoyerMooreStrategy.java
-│   │   ├── ZAlgorithmStrategy.java
-│   │   ├── AhoCorasickStrategy.java      # ★ Trie + failure links
-│   │   └── Algorithms.java              # Legacy static implementations
-│   ├── controller/
-│   │   ├── ApiController.java            # REST endpoints with @Valid DTOs
-│   │   └── FileController.java           # FASTA file upload
-│   ├── dto/
-│   │   ├── MatchRequest.java             # Validated request DTO
-│   │   ├── BenchmarkRequest.java
-│   │   ├── UtilsRequest.java
-│   │   └── ApiResponse.java             # Generic response wrapper
-│   ├── exception/
-│   │   └── GlobalExceptionHandler.java   # @ControllerAdvice
-│   ├── model/
-│   │   ├── MatchResult.java
-│   │   └── SearchHistory.java            # JPA entity
-│   ├── repository/
-│   │   └── SearchHistoryRepository.java  # Spring Data JPA
-│   ├── service/
-│   │   └── MatcherService.java           # Strategy Pattern dispatch
-│   └── DnaApplication.java
+├── api/                          # Spring Boot REST API, depends on core
+│   └── src/main/java/com/example/dna/
+│       ├── config/AlgorithmConfig.java   # Registers core algorithms as beans
+│       ├── controller/                   # ApiController, FileController (FASTA upload)
+│       ├── dto/                          # Validated request DTOs + input limits
+│       ├── exception/                    # GlobalExceptionHandler
+│       ├── model/ · repository/          # SearchHistory (JPA, in-memory H2)
+│       └── service/MatcherService.java   # Strategy dispatch
 │
-├── src/test/java/com/example/dna/
-│   ├── algorithms/AlgorithmsTest.java    # 40+ parameterized tests
-│   ├── service/MatcherServiceTest.java   # Mockito unit tests
-│   └── controller/ApiControllerIntegrationTest.java  # MockMvc tests
-│
-├── Dockerfile                  # Multi-stage build
-├── docker-compose.yml          # Backend + nginx frontend
-├── .github/workflows/ci.yml   # GitHub Actions CI/CD
-├── build.gradle
+├── frontend/                     # index.html, script.js, style.css (served by api)
+├── Dockerfile                    # Multi-stage build of :api
+├── docker-compose.yml            # Backend + nginx frontend
+├── .github/workflows/ci.yml      # Build & test both modules
+├── settings.gradle               # Multi-module: core, api
 └── README.md
 ```
 
@@ -147,11 +133,11 @@ git clone https://github.com/Dhruv-Sharma29/DNA-Sequence-Matching-Tool.git
 cd DNA-Sequence-Matching-Tool
 
 # Build and run Spring Boot
-./gradlew bootRun
+./gradlew :api:bootRun
 # Server starts at http://localhost:8080
 # Swagger UI at http://localhost:8080/swagger-ui.html
 # H2 console is disabled by default. For local debugging only:
-# SPRING_PROFILES_ACTIVE=dev ./gradlew bootRun
+# SPRING_PROFILES_ACTIVE=dev ./gradlew :api:bootRun
 ```
 
 ### Open the Frontend
@@ -180,12 +166,16 @@ docker compose up --build
 
 | Test Suite | Count | Framework | Coverage |
 |-----------|-------|-----------|----------|
-| `AlgorithmsTest` | 40+ | JUnit 5 Parameterized | All 6 algorithms, edge cases, cross-validation |
-| `MatcherServiceTest` | 20+ | Mockito | Service dispatch, DNA utilities, history persistence |
-| `ApiControllerIntegrationTest` | 12 | MockMvc + SpringBootTest | All endpoints, validation, FASTA upload |
+| `AlgorithmsTest` (core) | 62 | JUnit 5 Parameterized | All 6 algorithms, edge cases, cross-validation |
+| `OnlineAlgorithmProperties` (core) | 5 × 1,000 cases | jqwik | Every algorithm vs a `String.indexOf` oracle on random, N-containing, low-entropy and periodic text; packed text = String text; multi-pattern Aho-Corasick |
+| `PackedSequenceProperties` (core) | 6 | jqwik | 2-bit round trip, N mask, reverse complement, sub-sequences |
+| `FastaReaderTest` (core) | 6 | jqwik | Round trip over line widths, CRLF, gzip; comments, limits, malformed input |
+| `StrandedSearchProperties` (core) | 3 | jqwik | Both-strand hits vs brute force, palindromes, coordinates |
+| `MatcherServiceTest` (api) | 23 | Mockito | Service dispatch, DNA utilities, history persistence |
+| `ApiControllerIntegrationTest` (api) | 20 | MockMvc + SpringBootTest | All endpoints, validation, FASTA upload |
 
 ### Cross-Validation
-All 6 algorithms are cross-validated: the test verifies that every algorithm returns the **exact same set of match positions** on the same input.
+Every algorithm must return the **exact same set of match positions** as a brute-force oracle. Property tests generate thousands of inputs per run, including adversarial periodic text (`ATATAT…`, `AAAA…`).
 
 ---
 

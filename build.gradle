@@ -1,40 +1,23 @@
 plugins {
-    id 'java'
-    id 'org.springframework.boot' version '4.0.5'
-    id 'io.spring.dependency-management' version '1.1.7'
+    id 'org.springframework.boot' version '4.0.5' apply false
+    id 'io.spring.dependency-management' version '1.1.7' apply false
 }
 
-group = 'com.example'
-version = '0.0.1-SNAPSHOT'
-description = 'DNA'
+subprojects {
+    apply plugin: 'java'
+    group = 'com.example'
+    version = '0.0.1-SNAPSHOT'
 
-// Build with the installed supported JDK and emit Java 17-compatible bytecode.
-// No exact Java 17 toolchain download is required on a newer JDK.
-tasks.withType(JavaCompile).configureEach {
-    options.release = 17
-}
+    repositories {
+        mavenCentral()
+    }
 
-repositories {
-    mavenCentral()
-}
+    // Build with the installed supported JDK and emit Java 17-compatible bytecode.
+    tasks.withType(JavaCompile).configureEach {
+        options.release = 17
+    }
 
-dependencies {
-    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
-    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
-    implementation 'org.springframework.boot:spring-boot-starter-validation'
-    runtimeOnly    'com.h2database:h2'
-    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.6'
-
-    testImplementation 'org.springframework.boot:spring-boot-starter-test'
-    testImplementation 'org.springframework.boot:spring-boot-webmvc-test'
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-}
-
-tasks.named('test') {
-    useJUnitPlatform()
-}
-
-// Bundle the frontend so the default browser workflow needs no cross-origin access.
-tasks.named('processResources') {
-    from('frontend') { into 'static' }
+    tasks.named('test') {
+        useJUnitPlatform()
+    }
 }

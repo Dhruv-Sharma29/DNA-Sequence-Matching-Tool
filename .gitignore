@@ -27,3 +27,5 @@ out/
 
 # Logs
 *.log
+# jqwik failure database
+.jqwik-database

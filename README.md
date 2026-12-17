@@ -58,6 +58,9 @@
 GenomeScan/
 ├── core/                         # Plain Java library, no Spring (jqwik property tests)
 │   └── src/main/java/com/example/dna/core/
+│       ├── index/
+│       │   ├── SuffixArray.java          # Prefix doubling, O(n log n) radix sort
+│       │   └── FmIndex.java              # BWT + C + Occ checkpoints + sampled SA
 │       ├── io/
 │       │   ├── PackedSequence.java       # 2 bits/base + N-run mask, exact coordinates
 │       │   ├── FastaReader.java          # Streaming multi-record FASTA / FASTA.gz
@@ -170,6 +173,8 @@ docker compose up --build
 | `OnlineAlgorithmProperties` (core) | 5 × 1,000 cases | jqwik | Every algorithm vs a `String.indexOf` oracle on random, N-containing, low-entropy and periodic text; packed text = String text; multi-pattern Aho-Corasick |
 | `PackedSequenceProperties` (core) | 6 | jqwik | 2-bit round trip, N mask, reverse complement, sub-sequences |
 | `FastaReaderTest` (core) | 6 | jqwik | Round trip over line widths, CRLF, gzip; comments, limits, malformed input |
+| `SuffixArrayProperties` (core) | 3 | jqwik | Prefix doubling vs sorting every suffix directly, incl. long repeats |
+| `FmIndexProperties` (core) | 7 | jqwik | Count and locate vs an `indexOf` oracle, across Occ/SA-sample boundaries; no hits across N runs; both strands vs online search |
 | `StrandedSearchProperties` (core) | 3 | jqwik | Both-strand hits vs brute force, palindromes, coordinates |
 | `MatcherServiceTest` (api) | 23 | Mockito | Service dispatch, DNA utilities, history persistence |
 | `ApiControllerIntegrationTest` (api) | 20 | MockMvc + SpringBootTest | All endpoints, validation, FASTA upload |

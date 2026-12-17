@@ -1,9 +1,10 @@
-# Keep the build context to sources: no local build output, genomes, indexes or results.
+# Keep the build context to sources: no local build output, downloaded genomes or indexes.
+# (The demo image downloads and checks the genomes itself; results/ is bundled for the Benchmarks page.)
 **/build
 **/.gradle
 .git
-data
-results
+data/genomes
+data/indexes
 screenshots
 validation
 docs

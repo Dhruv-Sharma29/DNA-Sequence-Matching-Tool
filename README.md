@@ -76,7 +76,16 @@ with one command (`make results`); machine, method and caveats are in
 
 ## Quick start
 
-Requires JDK 17+. Genomes are downloaded from NCBI and checked against the sha256 in
+**Just the web app, with Docker only.** The image downloads E. coli and human chr21 from NCBI,
+checks them and builds their indexes (a few minutes the first time):
+
+```bash
+git clone https://github.com/Dhruv-Sharma29/DNA-Sequence-Matching-Tool.git
+cd DNA-Sequence-Matching-Tool
+docker build -t genomescan . && docker run -p 8080:8080 genomescan   # then open http://localhost:8080
+```
+
+**Everything else** requires JDK 17+. Genomes are downloaded from NCBI and checked against the sha256 in
 [data/genomes.yaml](data/genomes.yaml) (E. coli K-12 and human chr21); they are not committed.
 
 ```bash
@@ -126,6 +135,55 @@ Endpoints, the 200-or-job rule and limits: [docs/02-api.md](docs/02-api.md).
 ```
 
 Benchmarks and plots: [docs/04-benchmarks.md](docs/04-benchmarks.md).
+
+---
+
+## Reproduce a result
+
+After the quick start (`scripts/fetch-genomes.sh` and `make indexes`):
+
+**One CRISPR result.** The 30 validation guides on E. coli with up to 4 mismatches give the
+same 49 sites that Cas-OFFinder 2.4.1 reports ([docs/03-correctness.md](docs/03-correctness.md)):
+
+```bash
+./gradlew :cli:installDist
+cli/build/install/genomescan/bin/genomescan crispr data/indexes/ecoli \
+  --guides data/guides/ecoli-validation.tsv -k 4 -o sites.tsv
+diff sites.tsv results/casoffinder-ecoli/genomescan.tsv && echo "identical: $(($(wc -l < sites.tsv) - 1)) sites"
+```
+
+**One plot.** `make plots` redraws every figure in `results/plots/` from the committed
+measurements (needs matplotlib); `make results` reruns the measurements themselves, in about
+25 minutes, before redrawing.
+
+---
+
+## Case study
+
+**The problem.** v2 searched short strings by scanning them. Checking a CRISPR guide means
+searching a whole genome, with mismatches, on both strands, many times over; scanning reads
+every base for every question (123 ms for one exact 20-mer on 46 Mb).
+
+**The approach.** Read the genome once into an FM-index, then answer each question from the
+index in time that depends on the pattern, not the genome. [docs/06-algorithms.md](docs/06-algorithms.md)
+explains it on a worked example.
+
+| Decision | Choice | Why | Instead of |
+|---|---|---|---|
+| Core | Plain Java 17 library, no Spring | JMH is the standard way to benchmark Java; the CLI, API and benchmarks share one core | Rust: faster, but a new language and new algorithms at once |
+| Index | FM-index, Occ every 128 rows, SA every 32 positions | A memory/speed trade-off that can be measured: 0.69 bytes per base | A plain suffix array: simpler, 4 bytes per base |
+| Suffix sorting | SA-IS, with prefix doubling kept as an independent check | Linear time; two implementations test each other | A library |
+| Mismatches | Backtracking with BWA's lower bound | Fits k ≤ 4 on 20-base guides | Seed-and-verify |
+| Where indexes are built | Offline, then memory-mapped by the server | Building chr21 takes about 4 s and under 1 GB; serving both genomes fits in a 512 MB container | Building at startup |
+| Coordinates | 0-based, half-open inside; 1-based only in TSV | One rule everywhere, converted only at the edges | — |
+
+**How it was checked.** Every search path against brute force, CRISPR mode against
+Cas-OFFinder, and deliberately planted bugs to prove the tests catch them
+([docs/03-correctness.md](docs/03-correctness.md)).
+
+**What's next.** DNA/RNA bulges and off-target scores such as CFD, then a public deployment.
+
+<!-- TODO: in your own words: what was hardest, and what you would do differently. -->
 
 ---
 

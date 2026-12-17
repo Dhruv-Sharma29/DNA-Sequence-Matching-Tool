@@ -14,8 +14,9 @@ and quick start.
 | 03 | [Correctness](03-correctness.md) | Every check, the test suites, the Cas-OFFinder comparison and how to repeat it | Anyone asking "why trust these results?" |
 | 04 | [Benchmarks](04-benchmarks.md) | Every timing with its method, machine and caveats; the figures; how to regenerate them | Reviewers of the performance claims |
 | 05 | [Learn mode](05-learn-mode.md) | The v2 teaching web app, the six online algorithms, screenshots | Students and teachers |
+| 06 | [How the index works](06-algorithms.md) | Suffix array, BWT, backward search, the 0.69 bytes/base layout, mismatches and CRISPR, on a worked example | Anyone who wants the algorithms, not just the results |
 
-First time: README → 01 → 03 → 04. 02 and 05 are reference.
+First time: README → 01 → 03 → 04; 06 explains the algorithms. 02 and 05 are reference.
 
 Outside `docs/`: [data/genomes.yaml](../data/genomes.yaml) (genome accessions and checksums),
 [results/](../results/) (raw benchmark and comparison outputs),

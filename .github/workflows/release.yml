@@ -1,0 +1,54 @@
+name: Release
+
+# Runs only when a version tag is pushed (git tag v3.0.0 && git push origin v3.0.0):
+# tests, then a GitHub release with the CLI, and the demo image on GitHub Container Registry.
+on:
+  push:
+    tags: [ 'v*' ]
+
+permissions:
+  contents: write   # create the release
+  packages: write   # push to ghcr.io
+
+jobs:
+  cli:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+      - name: Test and package the CLI
+        run: chmod +x gradlew && ./gradlew test :cli:distZip
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" cli/build/distributions/genomescan-*.zip \
+            --title "GenomeScan $GITHUB_REF_NAME" \
+            --notes "The genomescan command line (index, search, crispr) for Java 17 or later: unzip, then run bin/genomescan. The web app with E. coli and human chr21 built in: docker run -p 8080:8080 ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/genomescan:$GITHUB_REF_NAME, then open http://localhost:8080. Usage and results: README."
+
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Image name (registry names are lower case)
+        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/genomescan" >> "$GITHUB_ENV"
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and push the demo image (downloads and indexes E. coli and chr21)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ${{ env.IMAGE }}:${{ github.ref_name }}
+            ${{ env.IMAGE }}:latest
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.description=GenomeScan: FM-index genome search with E. coli and human chr21 built in
+            org.opencontainers.image.licenses=MIT

@@ -1,6 +1,8 @@
 services:
   backend:
-    build: .
+    build:
+      context: .
+      target: app   # genomes come from the mounted ./data/indexes, not the image
     ports:
       - "127.0.0.1:8080:8080"   # localhost only: the public entry point is nginx on :3000
     environment:

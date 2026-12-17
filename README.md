@@ -1,215 +1,128 @@
-# 🧬 GenomeScan v2.0
-
-<div align="center">
-
-![GenomeScan Banner](https://img.shields.io/badge/GenomeScan-DNA%20Pattern%20Matching-008B8B?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTEyIDJhMTAgMTAgMCAxIDAgMCAyMEExMCAxMCAwIDAgMCAxMiAyeiIvPjwvc3ZnPg==)
+# 🧬 GenomeScan v3
 
 [![Java](https://img.shields.io/badge/Java-17+-ED8B00?style=flat-square&logo=openjdk&logoColor=white)](https://openjdk.org/)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.x-6DB33F?style=flat-square&logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
-[![Gradle](https://img.shields.io/badge/Gradle-Build-02303A?style=flat-square&logo=gradle&logoColor=white)](https://gradle.org/)
 [![Tests](https://github.com/Dhruv-Sharma29/DNA-Sequence-Matching-Tool/actions/workflows/ci.yml/badge.svg)](https://github.com/Dhruv-Sharma29/DNA-Sequence-Matching-Tool/actions)
-[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker&logoColor=white)](/)
 [![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
 
-</div>
+**An FM-index genome search engine written from scratch in Java: exact, k-mismatch and
+CRISPR off-target search on real genomes, with every result checked against brute force
+and every speed claim measured with JMH.**
+
+GenomeScan indexes a genome once (SA-IS suffix array → 2-bit BWT → FM-index, about
+0.69 bytes per base) and then answers each query in microseconds, independent of genome
+size. It searches both strands, never matches across N runs, and finds CRISPR off-target
+sites with up to 4 mismatches. A command-line tool and a REST API with background jobs
+share one core library; the original v2 web app stays on as a step-by-step "Learn mode".
+
+![Queries until the index pays for itself](results/plots/crossover.png)
+
+Building the index costs about as much as 20–36 Boyer-Moore searches (1–46 Mb genomes);
+from then on each search is thousands of times faster. Details in [results/README.md](results/README.md).
 
 ---
 
-## 📌 Overview
+## What this is, and what it isn't
 
-**GenomeScan** is a full-stack DNA sequence pattern matching application implementing **6 string-matching algorithms** with a Spring Boot REST API backend, H2 database persistence, and an interactive dark/light-themed frontend featuring step-by-step algorithm visualization, Chart.js benchmarks, and FASTA file upload.
+**It is** a from-scratch implementation of the data structures behind read aligners such
+as BWA and Bowtie, built to be measured and verified:
 
----
+- **Suffix array** by SA-IS (linear time), cross-checked against an independent
+  prefix-doubling builder and against sorting every suffix directly.
+- **FM-index**: 2-bit packed BWT, occurrence checkpoints, sampled suffix array; saved as
+  a versioned file that the server memory-maps instead of reading into its heap.
+- **k-mismatch search** by backtracking over the index, pruned with a lower bound on the
+  mismatches the rest of the pattern still needs (the D array from BWA's paper).
+- **CRISPR mode**: spacer + 3′ PAM (e.g. SpCas9 `NGG`), ≤ k spacer mismatches, both strands.
+- **Six online algorithms** (Naive, KMP, Boyer-Moore, Rabin-Karp, Z, Aho-Corasick) as
+  baselines and teaching material.
 
-## ✨ Features
-
-| Tab | Description |
-|-----|-------------|
-| 🔬 **Matcher** | Run any of 6 algorithms on custom genome + pattern input |
-| 📊 **Benchmark** | Compare all 6 algorithms with Chart.js bar charts + scaling analysis |
-| 🎬 **Visualize** | Step-by-step algorithm visualization with play/pause/step controls |
-| 🧬 **DNA Utils** | Bioinformatics tools: complement, reverse complement, GC content, translation, Hamming/Edit distance, k-mer frequency, mutation detection |
-| 📁 **FASTA Upload** | Drag-and-drop FASTA file parsing for real bioinformatics workflows |
-| 🕐 **History** | Persistent search history stored in H2 database |
-| ⚡ **KMP / LPS** | Visualize the KMP Failure Function and Rabin-Karp rolling hash |
-| 🗺️ **Flow** | Request flow diagram, design patterns, and architecture overview |
-| 📚 **Algorithms** | Reference cards for all 6 algorithms with complexity and use cases |
-
----
-
-## 🧠 Algorithms Implemented
-
-| Algorithm | Time (worst) | Time (best) | Space | Best For |
-|-----------|-------------|-------------|-------|----------|
-| **Naive** | O(n·m) | O(n) | O(1) | Small text, simple use |
-| **KMP** (Knuth-Morris-Pratt) | O(n+m) | O(n+m) | O(m) | Repetitive patterns, streaming |
-| **Rabin-Karp** | O(n·m) | O(n+m) | O(1) | Multi-pattern search |
-| **Boyer-Moore** | O(n·m) | O(n/m) | O(σ+m) | Long patterns, large text |
-| **Z-Algorithm** | O(n+m) | O(n+m) | O(n+m) | Clean code, cache-friendly |
-| **Aho-Corasick** ★ | O(n+m+z) | O(n+m+z) | O(m×σ) | Simultaneous multi-pattern search |
-
-> ★ **Aho-Corasick** is a trie-based automaton with failure links (generalized KMP). It searches for multiple patterns in a single pass — used in gene motif discovery and intrusion detection systems.
+**It isn't** a replacement for established tools. BWA, Bowtie and Cas-OFFinder are far
+more optimized and feature-complete; GenomeScan was not benchmarked against BWA or Bowtie.
+It was compared with **Cas-OFFinder 2.4.1** for correctness: on E. coli, 30 guides,
+NGG, ≤ 4 mismatches, both tools report the same 49 sites
+([validation/README.md](validation/README.md)). It does not yet handle DNA/RNA bulges or
+compute off-target scores such as CFD.
 
 ---
 
-## 🏗️ Project Structure
+## Results (JMH, Apple M4)
 
-```
-GenomeScan/
-├── core/                         # Plain Java library, no Spring (jqwik property tests)
-│   ├── src/jmh/                      # JMH benchmarks (./gradlew :core:jmh)
-│   └── src/main/java/com/example/dna/core/
-│       ├── crispr/
-│       │   ├── CrisprSearch.java         # Spacer + PAM, ≤k spacer mismatches, both strands
-│       │   └── OffTargetFormat.java      # BED6 (0-based) and TSV (1-based) output
-│       ├── index/
-│       │   ├── SuffixArray.java          # SA-IS (linear) + prefix doubling (reference)
-│       │   ├── FmIndex.java              # 2-bit BWT + Occ + sampled SA; save/mmap load
-│       │   └── MismatchSearch.java       # k-mismatch backtracking with lower-bound pruning
-│       ├── io/
-│       │   ├── PackedSequence.java       # 2 bits/base + N-run mask, exact coordinates
-│       │   ├── FastaReader.java          # Streaming multi-record FASTA / FASTA.gz
-│       │   └── FastaRecord.java
-│       ├── online/
-│       │   ├── StringMatchingStrategy.java   # Strategy Pattern interface
-│       │   ├── NaiveStrategy.java · KmpStrategy.java · RabinKarpStrategy.java
-│       │   ├── BoyerMooreStrategy.java · ZAlgorithmStrategy.java
-│       │   ├── AhoCorasickStrategy.java      # ★ Trie + failure links
-│       │   └── MatchResult.java              # positions, comparisons, time
-│       └── search/
-│           └── StrandedSearch.java       # Both strands, + strand coordinates
-│
-├── cli/                          # `genomescan` command line (picocli): index, search, crispr
-├── api/                          # Spring Boot REST API, depends on core
-│   └── src/main/java/com/example/dna/
-│       ├── config/                       # AlgorithmConfig (core algorithms as beans), RequestLimitFilter
-│       ├── genome/GenomeRegistry.java    # Loads data/indexes/<genome>/*.fmi (memory-mapped)
-│       ├── job/JobService.java           # Sync/async search jobs, SSE progress
-│       ├── controller/                   # SearchController (v3), ApiController + FileController (v2)
-│       ├── dto/                          # Validated request DTOs + input limits
-│       ├── exception/                    # GlobalExceptionHandler
-│       ├── model/ · repository/          # SearchHistory (JPA, in-memory H2)
-│       └── service/MatcherService.java   # Strategy dispatch
-│
-├── data/genomes.yaml             # Reference genome accessions + sha256 (FASTA not committed)
-├── data/guides/                  # CRISPR guide sets used for validation
-├── scripts/fetch-genomes.sh      # Download from NCBI and verify checksums
-├── Makefile                      # make results: benchmarks + stats + every plot
-├── scripts/plots.py              # Draws results/plots/*.png from the JSON results
-├── results/                      # JMH + stats JSON, plots, machine specs; Cas-OFFinder outputs
-├── validation/                   # Cas-OFFinder comparison script + procedure
-├── frontend/                     # index.html, script.js, style.css (served by api)
-├── Dockerfile                    # Multi-stage build of :api
-├── docker-compose.yml            # Backend + nginx frontend
-├── .github/workflows/ci.yml      # Build & test both modules
-├── settings.gradle               # Multi-module: core, api
-└── README.md
-```
+| E. coli K-12 (4.6 Mb) | FM-index | Boyer-Moore | KMP |
+|---|---|---|---|
+| One exact 20-mer search (locate) | **0.61 µs** | 10.3 ms | 12.9 ms |
+| One-time index build | 277 ms | — | — |
+| Memory | 0.69 bytes/base | text only | text only |
+
+- FM-index search time stays under 1 µs from 10 kb to 46 Mb; online search grows linearly.
+- Human chr21 (46.7 Mb): index built in 4.0 s (single run, under 1 GB of memory), 32 MB on disk.
+- A CRISPR guide with up to 4 mismatches takes ~8.4 ms on E. coli; each extra mismatch costs 5–10×.
+- The default sampling (Occ every 128 rows, SA every 32 positions) sits at the knee of the
+  memory/speed curve.
+
+All figures and tables regenerate with one command (`make results`); machine, method and
+caveats are in [results/README.md](results/README.md).
+
+| | |
+|---|---|
+| ![Scaling](results/plots/scaling.png) | ![Memory vs speed](results/plots/sampling-tradeoff.png) |
+| ![Mismatches](results/plots/mismatch-k.png) | ![Online algorithms on adversarial text](results/plots/online-adversarial.png) |
 
 ---
 
-## 🎨 Design Patterns Used
+## Correctness
 
-| Pattern | Where | Purpose |
-|---------|-------|---------|
-| **Strategy** | `StringMatchingStrategy` interface | Pluggable algorithm dispatch without switch-case |
-| **MVC** | Controller → Service → Algorithm | Separation of concerns |
-| **Repository** | `SearchHistoryRepository` | Data access abstraction with Spring Data JPA |
-| **DTO** | `MatchRequest`, `ApiResponse`, etc. | Type-safe request/response with validation |
-| **Template Method** | JPA entity lifecycle | Auto-generated SQL from method names |
+Every search path is compared with a brute-force answer:
 
----
+| Check | Data | Result |
+|---|---|---|
+| Online algorithms, FM-index, k-mismatch, both strands | jqwik property tests: thousands of random, N-containing, periodic and adversarial inputs per run | Identical hit sets |
+| SA-IS vs prefix doubling vs sorting every suffix | Random and periodic text, with and without sentinel | Identical |
+| FM-index vs Naive | E. coli K-12, 204 patterns, both strands | 160,642 hits identical |
+| CRISPR vs brute-force scan | E. coli, 30 guides, NGG, ≤ 4 mismatches | 49/49 sites identical |
+| CRISPR vs **Cas-OFFinder 2.4.1** | Same 30 guides | 49/49 identical, 0 found by one tool only |
+| Exact and CRISPR around N runs | Human chr21 (6.6 M N in 49 runs) | Identical to `indexOf` / brute force |
 
-## 🔌 API Endpoints
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| `POST` | `/api/match` | Run pattern matching with selected algorithm |
-| `POST` | `/api/benchmark` | Benchmark all 6 algorithms |
-| `POST` | `/api/dna/utils` | Bioinformatics utilities |
-| `POST` | `/api/upload/fasta` | Upload and parse FASTA files |
-| `GET` | `/api/history` | Get search history |
-| `DELETE` | `/api/history` | Clear search history |
-| `GET` | `/api/health` | Health check |
-| `GET` | `/swagger-ui.html` | Interactive API documentation |
-
-> All endpoints use typed DTOs with `@Valid` bean validation. Errors are handled by `@ControllerAdvice`.
+Deliberately planted bugs (an Occ off-by-one, a missing N-row correction, wrong S/L
+typing in SA-IS, over-pruning in the mismatch search) each made several tests fail.
 
 ---
 
-## 🚀 Getting Started
+## Quick start
 
-### Prerequisites
-- JDK 17+ (Gradle runs on the installed JDK; compilation targets Java 17)
-- Gradle (or use the included `gradlew` wrapper)
-
-### Run the Backend
+Requires JDK 17+. Genomes are downloaded from NCBI and checked against the sha256 in
+[data/genomes.yaml](data/genomes.yaml) (E. coli K-12 and human chr21); they are not committed.
 
 ```bash
-# Clone the repo
 git clone https://github.com/Dhruv-Sharma29/DNA-Sequence-Matching-Tool.git
 cd DNA-Sequence-Matching-Tool
-
-# Build and run Spring Boot
-./gradlew :api:bootRun
-# Server starts at http://localhost:8080
-# Swagger UI at http://localhost:8080/swagger-ui.html
-# H2 console is disabled by default. For local debugging only:
-# SPRING_PROFILES_ACTIVE=dev ./gradlew :api:bootRun
+scripts/fetch-genomes.sh        # NC_000913.3 (E. coli) and NC_000021.9 (chr21), ~52 MB
+make indexes                    # data/indexes/{ecoli,chr21}/*.fmi
 ```
 
-### Open the Frontend
-
-Open `http://localhost:8080` after starting the backend. Gradle bundles the frontend into the application, and its API requests use the same origin. The Docker frontend on port 3000 proxies `/api/` to the backend.
-The UI auto-checks `GET /api/health` and shows the green **API Connected** dot when the backend is up.
-
-### Run Tests
-
-```bash
-./gradlew test
-# Algorithms, service, integration, and CORS tests; see generated reports for counts
-```
-
-### Docker
-
-```bash
-docker compose up --build
-# Backend: http://localhost:8080
-# Frontend: http://localhost:3000
-```
-
----
-
-## 🧬 Command line: index once, search many times
+### Command line
 
 ```bash
 ./gradlew :cli:installDist
 alias genomescan=cli/build/install/genomescan/bin/genomescan
 
-scripts/fetch-genomes.sh                                  # E. coli K-12 from NCBI, checksum-verified
 genomescan index data/genomes/NC_000913.3.fasta idx/      # one .fmi file per FASTA record
 genomescan search idx/ GAATTC                             # exact, both strands
 genomescan search idx/ GACGCATAAAGATGAGACGC -k 2          # up to 2 mismatches
 genomescan crispr idx/ --guides data/guides/ecoli-validation.tsv --pam NGG -k 4 --format bed
 ```
 
-CRISPR mode reports every site where a spacer matches with at most k mismatches
-and is directly followed by the PAM (3′ PAM, e.g. SpCas9 `NGG`), on both strands.
-The PAM must match; mismatches are only counted in the spacer, and shown in lower
-case in the TSV `target` column. N in the genome never matches. No off-target
-score (such as CFD) is computed yet.
+CRISPR output lists every site where the spacer matches with at most k mismatches and is
+directly followed by the PAM. The PAM must match; mismatches are counted only in the
+spacer and shown in lower case in the TSV `target` column. N in the genome never matches.
+BED coordinates are 0-based with an exclusive end, as BED defines; TSV is 1-based.
 
-Coordinates: BED is 0-based with an exclusive end, as the BED format defines;
-TSV is 1-based and inclusive, as genome browsers display positions.
-
----
-
-## 🌐 REST API v3: indexed genomes
+### REST API
 
 ```bash
-scripts/fetch-genomes.sh && make indexes          # data/indexes/{ecoli,chr21}/*.fmi
 GENOMESCAN_GENOMES_DIR=data/indexes ./gradlew :api:bootRun
-# or: docker compose up   (mounts data/indexes read-only; API docs at localhost:8080/swagger-ui.html)
+# or: docker compose up --build      (nginx on :3000, API on localhost:8080, indexes mounted read-only)
+# API docs: http://localhost:8080/swagger-ui.html
 ```
 
 | Endpoint | What it does |
@@ -219,160 +132,147 @@ GENOMESCAN_GENOMES_DIR=data/indexes ./gradlew :api:bootRun
 | `POST /api/crispr` | `{genome, guides: [{id, spacer}], pam: "NGG", maxMismatches 0-4}` |
 | `GET /api/jobs/{id}` | Job status and progress |
 | `GET /api/jobs/{id}/events` | Server-sent events: `progress` while running, then `done` |
-| `GET /api/jobs/{id}/results` | `?page&size` (JSON, ≤1000 rows/page), or `?format=tsv\|bed` download |
+| `GET /api/jobs/{id}/results` | `?page&size` (JSON, ≤ 1000 rows/page), or `?format=tsv\|bed` download |
 
-Small requests (patterns × 10^k ≤ 100) run immediately and return **200** with the
-first page of results. Larger ones return **202** with a job ID and a `Location`
-header; follow the SSE stream or poll, then fetch results.
+Small requests (patterns × 10^k ≤ 100) run immediately and return **200** with the first
+page of results. Larger ones return **202** with a job ID; follow the SSE stream or poll,
+then fetch the results.
 
 ```bash
 curl -s localhost:8080/api/crispr -H 'Content-Type: application/json' \
-  -d '{"genome":"ecoli","guides":[{"id":"g1","spacer":"GTTCAGGCTCGCGGGTAGCC"}],"maxMismatches":2}'
+  -d '{"genome":"chr21","guides":[{"id":"g1","spacer":"GGCCCCACAGAGCTGGGGTC"}],"maxMismatches":2}'
 ```
 
-Limits: up to 100 patterns (8–64 bases, k ≤ length/5) or 100 guides per request,
-100,000 result rows per job, POST bodies up to 12 MB, 60 searches per minute per
-client. Jobs are kept in memory (the latest 200) and are lost on restart. JSON
-coordinates are 0-based with an exclusive end; TSV is 1-based; BED is 0-based.
+Limits: 100 patterns (8–64 bases, k ≤ length / 5) or 100 guides per request, 100,000 rows
+per job, 12 MB request bodies, 60 searches per minute per client. Jobs live in memory (the
+latest 200) and are lost on restart.
+
+### Benchmarks and tests
+
+```bash
+./gradlew test       # 170 tests; the E. coli and chr21 validations run once the genomes are fetched
+make results         # JMH suite + stats + all plots (~25 min; needs matplotlib)
+make plots           # plots only, from the committed results
+```
 
 ---
 
-## ⚡ Index performance (JMH)
+## Learn mode: the v2 web app
 
-![Queries until the index pays for itself](results/plots/crossover.png)
+The browser app from v2 is still served at `http://localhost:8080` (or `:3000` with Docker).
+It is a teaching tool for the online algorithms on short sequences; it does not yet use the
+v3 genome search.
 
-| E. coli K-12 | FM-index | Boyer-Moore | KMP |
+| Tab | What it does |
+|---|---|
+| 🔬 Matcher | Run one of the six algorithms on your own text and pattern |
+| 📊 Benchmark | Compare the six on one input (single-run timings; see `results/` for real benchmarks) |
+| 🎬 Visualize | Step through an algorithm with play / pause / step controls |
+| 🧬 DNA Utils | Complement, reverse complement, GC content, Hamming / edit distance, k-mers, mutations. Translation runs in the browser only, from the first ATG |
+| 📁 FASTA Upload | Parse FASTA files (the API also accepts `.gz`; the browser picker does not) |
+| 🕐 History | Recent searches, stored in an in-memory H2 database (cleared on restart; `DELETE /api/history` needs no login) |
+| ⚡ KMP / LPS | The KMP failure function and Rabin-Karp rolling hash |
+| 📚 Algorithms | Reference cards with complexity and use cases |
+
+| | |
+|---|---|
+| ![Matcher](screenshots/matcher.png) | ![Visualization](screenshots/visualize.png) |
+| ![KMP LPS](screenshots/kmp-lps.png) | ![DNA Utils](screenshots/dna-utils.png) |
+
+The v2 endpoints (`/api/match`, `/api/benchmark`, `/api/dna/utils`, `/api/upload/fasta`,
+`/api/history`) remain available. Their `comparisons` count means character comparisons in
+the search phase (Rabin-Karp counts only checks after a hash match; Aho-Corasick counts one
+automaton step per text base) and `timeNs` is a single wall-clock run.
+
+### Online algorithms
+
+| Algorithm | Worst case | Best case | Space |
 |---|---|---|---|
-| One exact 20-mer query (locate) | **0.63 µs** | 10.3 ms | 12.9 ms |
-| One-time build | 264 ms | — | — |
-| Memory | 0.69 bytes/base | text only | text only |
+| Naive | O(n·m) | O(n) | O(1) |
+| KMP | O(n+m) | O(n+m) | O(m) |
+| Boyer-Moore (bad-character rule only) | O(n·m) | O(n/m) | O(σ+m) |
+| Rabin-Karp | O(n·m) | O(n+m) | O(1) |
+| Z-Algorithm | O(n+m) | O(n+m) | O(n+m) |
+| Aho-Corasick (several patterns at once) | O(n+m+z) | O(n+m+z) | O(m·σ) |
 
-- From 1 to 46 Mb, the index pays for itself after about **20–36 queries**.
-- FM-index query time stays under 1 µs from 10 kb to 46 Mb; online search grows linearly.
-- CRISPR guide with up to 4 mismatches on E. coli: ~8.5 ms (each extra mismatch costs 5–10×).
-
-All figures (scaling, memory/speed trade-off, mismatches, worst cases of the online
-algorithms) regenerate with `make results`; tables, machine and caveats are in
-[results/README.md](results/README.md).
+On text built to defeat them, Naive and Boyer-Moore each make 20 comparisons per base for
+a 20-base pattern, while KMP never exceeds 2 (`results/plots/online-adversarial.png`).
 
 ---
 
-## 🧪 Testing
+## From v2 to v3
 
-| Test Suite | Count | Framework | Coverage |
-|-----------|-------|-----------|----------|
-| `AlgorithmsTest` (core) | 62 | JUnit 5 Parameterized | All 6 algorithms, edge cases, cross-validation |
-| `OnlineAlgorithmProperties` (core) | 5 × 1,000 cases | jqwik | Every algorithm vs a `String.indexOf` oracle on random, N-containing, low-entropy and periodic text; packed text = String text; multi-pattern Aho-Corasick |
-| `PackedSequenceProperties` (core) | 6 | jqwik | 2-bit round trip, N mask, reverse complement, sub-sequences |
-| `FastaReaderTest` (core) | 6 | jqwik | Round trip over line widths, CRLF, gzip; comments, limits, malformed input |
-| `SuffixArrayProperties` (core) | 7 | jqwik | SA-IS and prefix doubling vs sorting every suffix directly and vs each other, incl. long repeats and no-sentinel input |
-| `MismatchSearchProperties` (core) | 6 | jqwik | k-mismatch search vs scoring every window, both strands: plain patterns, periodic text, spacer + IUPAC PAM, k = 0 equals exact search |
-| `CrisprSearchTest` / `EcoliCrisprValidationTest` (core) | 3 + 1 | JUnit 5 | Strand, coordinates, lower-case mismatches, BED/TSV; all 30 E. coli guides (NGG, ≤4 mismatches) identical to an independent brute-force scan |
-| Cas-OFFinder 2.4.1 comparison | 30 guides | `validation/` | E. coli, NGG, ≤4 mismatches: 49/49 sites identical, 0 only in one tool ([validation/README.md](validation/README.md)) |
-| `SearchApiTest` / `RequestLimitFilterTest` (api) | 5 + 2 | MockMvc | v3 search and CRISPR on a planted test genome: 200 vs 202 job, polling, paging, TSV/BED, SSE, validation errors; rate and body limits |
-| `GenomeScanTest` (cli) | 2 | JUnit 5 | FASTA → index directory → search / crispr output, error messages |
-| `FmIndexFileTest` (core) | 3 | jqwik | Save → memory-map → query equals the in-memory index; bad magic, version, truncation rejected |
-| `FmIndexProperties` (core) | 7 | jqwik | Count and locate vs an `indexOf` oracle, across Occ/SA-sample boundaries; no hits across N runs; both strands vs online search |
-| `EcoliValidationTest` (core) | 1 | JUnit 5 | FM-index vs Naive on the real E. coli K-12 genome (NC_000913.3), 204 patterns, both strands. Skipped unless `scripts/fetch-genomes.sh` has run |
-| `Chr21ValidationTest` (core) | 1 | JUnit 5 | Human chr21 (46.7 Mb, 6.6 M N in 49 runs): exact search next to N-run edges vs `indexOf`, CRISPR k ≤ 4 vs brute force. Skipped unless the genome is fetched |
-| `StrandedSearchProperties` (core) | 3 | jqwik | Both-strand hits vs brute force, palindromes, coordinates |
-| `MatcherServiceTest` (api) | 23 | Mockito | Service dispatch, DNA utilities, history persistence |
-| `ApiControllerIntegrationTest` (api) | 20 | MockMvc + SpringBootTest | All endpoints, validation, FASTA upload |
+v2 was a course project: six textbook algorithms on short strings in a Spring Boot app.
+An audit before v3 found bugs that its tests did not catch. Each now has a regression test:
 
-### Cross-Validation
-Every algorithm must return the **exact same set of match positions** as a brute-force oracle. Property tests generate thousands of inputs per run, including adversarial periodic text (`ATATAT…`, `AAAA…`).
+| v2 bug | Effect | Fix |
+|---|---|---|
+| Input cleaning deleted `N` and other non-ACGT letters | Every position after an N was reported at the wrong coordinate | Non-ACGT symbols are kept in place as N; they never match |
+| Commas were stripped before reaching Aho-Corasick | Multi-pattern search was unreachable through the API | `patterns: [...]` in the request |
+| "Comparisons" meant different things per algorithm | The benchmark ranked algorithms by inconsistent numbers | One definition, documented |
+| `ALL` saved search history twice | Duplicated history rows | Saved once |
+| Edit distance built a full (n+1)×(m+1) table, no input cap | Two 50 kb inputs could exhaust memory | Two-row DP and request size caps |
+| 500 errors returned exception messages | Internal details leaked to clients | Logged on the server only |
+
+v3 then added the `core` library (no Spring), the FM-index, CRISPR mode, the CLI, the
+genome API, the benchmark suite and the validations above.
 
 ---
 
-## 🏛️ Architecture
+## Project structure
 
 ```
-Browser (frontend/)
-    │
-    │  POST /api/match  →  MatchRequest DTO (@Valid)
-    ▼
-ApiController.java            ← HTTP layer, zero algo logic
-    │
-    ▼
-MatcherService.java           ← Strategy Pattern dispatch
-    │                           (Map<String, StringMatchingStrategy>)
-    ▼
-StringMatchingStrategy        ← 6 implementations (Spring @Component)
-    │
-    ├── NaiveStrategy
-    ├── KmpStrategy
-    ├── RabinKarpStrategy
-    ├── BoyerMooreStrategy
-    ├── ZAlgorithmStrategy
-    └── AhoCorasickStrategy
-    │
-    ▼
-MatchResult.java              ← { positions, comparisons, timeNs }
-    │
-    ├──→ SearchHistoryRepository  ← Save to H2 database
-    │
-    ▼
-JSON Response → Frontend renders (Cards, charts, strand viewer)
+├── core/                     Plain Java library, no Spring
+│   ├── src/main/.../io/          PackedSequence (2 bits/base + N mask), FastaReader (FASTA / .gz)
+│   ├── src/main/.../index/       SuffixArray (SA-IS, prefix doubling), FmIndex, MismatchSearch
+│   ├── src/main/.../crispr/      CrisprSearch, OffTargetFormat (BED / TSV)
+│   ├── src/main/.../online/      The six online algorithms
+│   ├── src/main/.../search/      StrandedSearch (both strands, + strand coordinates)
+│   └── src/jmh/                  JMH benchmarks and BenchStats
+├── cli/                      `genomescan` command line (picocli): index, search, crispr
+├── api/                      Spring Boot: v3 genome search (GenomeRegistry, JobService,
+│                             SearchController, request limits) and the v2 endpoints
+├── frontend/                 Learn mode (HTML, JS, CSS), served by the API
+├── data/                     genomes.yaml (accessions + sha256), guides/ (validation guides)
+├── scripts/                  fetch-genomes.sh, plots.py
+├── results/                  JMH and stats JSON, plots, Cas-OFFinder comparison outputs
+├── validation/               Cas-OFFinder comparison script and procedure
+├── Makefile                  make indexes | results | plots
+├── Dockerfile, docker-compose.yml, nginx.conf
+└── settings.gradle           Modules: core, api, cli
 ```
 
----
-
-## 📖 Algorithm Notes
-
-**KMP Failure Function (LPS Array)**
-The LPS (Longest Proper Prefix = Suffix) array lets KMP skip redundant comparisons. On mismatch at index `i`, jump to `lps[i-1]` instead of restarting from zero.
-
-**Rabin-Karp Rolling Hash**
-Polynomial hash with DNA alphabet (BASE=4):
-`H = Σ (4^i × val(c)) mod 10⁹+7`
-where A=1, T=2, C=3, G=4
-
-**Aho-Corasick Automaton**
-Builds a trie from all patterns, then constructs failure links (similar to KMP's LPS but on a trie). Searches text in a single pass, finding all pattern occurrences simultaneously. Time: O(n + m + z) where z = total matches.
+Main design decisions: the core library is independent of Spring so the CLI, API and
+benchmarks share it; indexes are built offline and memory-mapped by the server;
+coordinates are 0-based with an exclusive end internally, 1-based only in TSV output.
 
 ---
 
-## 📸 Screenshots
+## Configuration
 
-### 🔬 Matcher
-![Matcher](screenshots/matcher.png)
+- `GENOMESCAN_GENOMES_DIR`: directory with one subdirectory of `.fmi` files per genome.
+- `CORS_ALLOWED_ORIGINS`: exact comma-separated origins if the frontend is hosted
+  elsewhere (wildcards are rejected). Same-origin only by default.
+- The H2 console is off by default; the `dev` Spring profile enables it for local debugging.
+- Behind the bundled nginx, the rate limit uses the client address from `X-Forwarded-For`.
+  Docker binds the API port to localhost, so remote clients reach it only through nginx;
+  processes on the host itself could still set that header.
 
-### 📊 Benchmark
-![Benchmark](screenshots/benchmark.png)
+## Data sources
 
-### 🎬 Visualization
-![Visualization](screenshots/visualize.png)
+- *Escherichia coli* str. K-12 substr. MG1655, complete genome: NCBI RefSeq
+  [NC_000913.3](https://www.ncbi.nlm.nih.gov/nuccore/NC_000913.3)
+- *Homo sapiens* chromosome 21, GRCh38.p14: NCBI RefSeq
+  [NC_000021.9](https://www.ncbi.nlm.nih.gov/nuccore/NC_000021.9)
+- Cas-OFFinder 2.4.1, bioconda build, used only for validation:
+  [github.com/snugel/cas-offinder](https://github.com/snugel/cas-offinder)
 
-### 🧬 DNA Utils
-![DNA Utils](screenshots/dna-utils.png)
+## Authors
 
-### ⚡ KMP / LPS
-![KMP LPS](screenshots/kmp-lps.png)
+[**Dhruv Sharma**](https://github.com/Dhruv-Sharma29) ·
+[**Vansh Chowdhury**](https://github.com/itsvnsh) ·
+[**Arnav Chauhan**](https://github.com/ArnavChauhan07)
 
-### 🗺️ Flow
-![Flow](screenshots/flow.png)
-
-### 📚 Algorithms Reference
-![Algorithms](screenshots/algorithms.png)
-
----
-
-## 👨‍💻 Author
-
-[**Dhruv Sharma** ](https://github.com/Dhruv-Sharma29)
-
-[**Vansh Chowdhury** ](https://github.com/itsvnsh)
-
-[**Arnav Chauhan** ](https://github.com/ArnavChauhan07)
-
----
-
-## 📄 License
+## License
 
 [MIT](LICENSE)
-
-## Runtime configuration and benchmark scope
-
-CORS defaults to same-origin use. To host the frontend on another origin, set `CORS_ALLOWED_ORIGINS` to exact comma-separated origins (for example `http://localhost:5500`). Wildcards are rejected. The H2 console is off by default; the explicit `dev` Spring profile enables it for local debugging.
-
-Reported `timeNs` includes allocation, pattern preprocessing, and scanning for every strategy, including Aho-Corasick automaton construction. Values are single-run wall-clock measurements subject to JVM warm-up and noise, rather than a rigorous statistical microbenchmark.

@@ -68,8 +68,8 @@ dominated by JIT and GC noise (±86% at 100 kb), so those points are not reliabl
 | 32 | 4 | 1.94 | 0.33 |
 | 128 | 16 | 0.81 | 0.49 |
 | **128** | **32** | **0.69** | **0.64** (default) |
-| 128 | 128 | 0.59 | 1.52 |
-| 1024 | 128 | 0.48 | 3.93 |
+| 128 | 128 | 0.59 | 1.53 |
+| 1024 | 128 | 0.48 | 3.96 |
 
 SA sampling drives locate time (each hit walks up to SA − 1 steps); Occ spacing drives
 the cost of every step. Beyond Occ 128 the extra memory saved is small and queries slow
@@ -79,13 +79,13 @@ quickly, which is why 128/32 is the default.
 
 | k | 0 | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|---|
-| CRISPR guide, 20 nt + NGG (µs) | 6.7 | 22 | 223 | 1,768 | 8,484 |
-| Plain 20-mer (µs) | 8 | 25 | 215 | 1,723 | 10,138 |
+| CRISPR guide, 20 nt + NGG (µs) | 6.5 | 22 | 220 | 1,741 | 8,424 |
+| Plain 20-mer (µs) | 7.8 | 25 | 220 | 1,735 | 10,473 |
 
 Each extra mismatch costs roughly 5–10× more, because the search tree branches three
 ways at every position where a mismatch is still affordable. The NGG PAM barely helps:
 it only fixes two of 23 positions, and `N` lets every base through. At k = 4 a guide
-takes ~8.5 ms, still fast enough to screen many guides interactively on a bacterial
+takes ~8.4 ms, still fast enough to screen many guides interactively on a bacterial
 genome.
 
 ### Online algorithms on adversarial text (`plots/online-adversarial.png`, 1 Mb)
@@ -93,8 +93,8 @@ genome.
 Comparisons per text base (from `stats.json`): Naive reaches 20 on `A…A` with pattern
 `A×19 C`; Boyer-Moore (bad-character rule only) reaches 20 on `A…A` with `C A×19`;
 KMP never exceeds 2. Time does not follow comparisons one to one: Naive's worst case
-costs only 1.3× its random-text time (4.2 vs 3.3 ms) because its comparisons are cheap
-and predictable, while Boyer-Moore's worst case is 3–13× its usual time. Rabin-Karp
+costs only 1.3× its random-text time (4.3 vs 3.3 ms) because its comparisons are cheap
+and predictable, while Boyer-Moore's worst case takes 3–14× its time on E. coli or `ATAT` text. Rabin-Karp
 counts no character comparisons when no hash matches, but its rolling hash makes it
 the slowest on random text (9 ms).
 
@@ -107,7 +107,7 @@ Across the two runs, the other 113 results changed by a median of 1.0% (max 11.8
 ## Week 4 results (earlier run, kept for reference)
 
 These came from the Week 4 run; `jmh-core.json` now holds the Week 7 run, whose E. coli
-numbers agree within a few percent except the FM-index build (322 ± 56 → 264 ms).
+numbers agree within a few percent except the FM-index build (322 ± 56 → 277 ± 27 ms).
 That difference was not traced to a cause; single-shot build timings vary between runs.
 
 Mean ± 99.9% confidence interval as reported by JMH (10 measurements: 2 forks × 5).
